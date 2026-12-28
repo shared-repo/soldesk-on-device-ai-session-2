@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 8. HTTP와 MQTT 통신 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 8. HTTP와 MQTT 통신 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> C++ 습관이 남은 코드입니다. 습도가 60 이상인
+횟수를 세려고 합니다. 고칠 곳을 모두 찾고, 그 가운데 고치지 않아도
+<strong>오류가 나지 않는 것</strong>이 무엇인지 말해 보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>humid_count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> humidity <span class="kw">in</span> [<span class="dv">45</span>, <span class="dv">62</span>, <span class="dv">71</span>]:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> humidity <span class="op">&gt;=</span> <span class="dv">60</span> <span class="op">&amp;&amp;</span> humidity <span class="op">&lt;=</span> <span class="dv">100</span>:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">++</span>humid_count</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;습한 횟수: </span><span class="sc">{</span>humid_count<span class="sc">}</span><span class="ss">&quot;</span>)  <span class="op">//</span> 결과</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p>세 군데입니다.</p>
+<ul>
+<li><code>&amp;&amp;</code>를 <code>and</code>로 고칩니다.</li>
+<li><code>// 결과</code>를 <code># 결과</code>로 고칩니다.
+<code>//</code>는 몫을 구하는 연산자이므로, Python은 <code>결과</code>를
+변수 이름으로 읽고 <code>NameError</code>를 냅니다.</li>
+<li><code>++humid_count</code>를 <code>humid_count += 1</code>로
+고칩니다. 이것은 고치지 않아도 오류가 나지 않습니다. 대신
+<code>습한 횟수: 0</code>이라는 틀린 답이 나옵니다.</li>
+</ul>
+<p>모두 고치면 <code>습한 횟수: 2</code>가 나옵니다.</p>
+<p><strong>문제 2.</strong> URL
+<code>http://192.168.0.23:8080/data?id=3#top</code>에 대해 답하세요.</p>
+<ol type="1">
+<li>요청을 받는 장치의 IP 주소와 포트는 무엇인가요?</li>
+<li>서버로 보내지 않는 부분은 어디인가요?</li>
+<li><code>404 Not Found</code>가 왔을 때와
+<code>503 Service Unavailable</code>이 왔을 때, 먼저 확인할 곳은 각각
+어디인가요?</li>
+<li>응답의 본문이 UTF-8로 적은 <code>습도 45%</code>라면
+<code>Content-Length</code>는 얼마인가요?</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li>IP 주소는 <code>192.168.0.23</code>, 포트는 <code>8080</code>입니다.
+사설 주소이므로 같은 공유기에 연결된 장치에서만 접속할 수 있습니다.</li>
+<li><code>#</code> 뒤의 <code>top</code>입니다. 경로
+<code>/data</code>와 쿼리 <code>id=3</code>은 서버로 갑니다.</li>
+<li>404는 첫 자리가 4이므로 요청한 쪽을 봅니다. 경로
+<code>/data</code>가 맞는지 확인합니다. 503은 처음 보는 코드이지만 첫
+자리가 5이므로 서버를 확인합니다.</li>
+<li>10입니다. 한글 두 글자가 6바이트이고, 공백, <code>4</code>,
+<code>5</code>, <code>%</code>가 1바이트씩입니다. 다음 코드로 확인할 수
+있습니다.</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(<span class="st">&quot;습도 45%&quot;</span>.encode(<span class="st">&quot;utf-8&quot;</span>)))</span></code></pre></div>
+<pre class="text"><code>10</code></pre>
+<p><strong>문제 3.</strong> ESP32 웹 서버의 센서 값을 읽는 코드입니다.
+문제점을 두 가지 이상 찾고 고치는 방법을 말해 보세요.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> requests.get(<span class="st">&quot;http://192.168.0.23/sensor&quot;</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> r.json()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(data[<span class="st">&quot;temp_c&quot;</span>])</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ConnectionError</span>:</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;ESP32에 연결하지 못했습니다&quot;</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li><code>timeout</code>이 없습니다. ESP32가 대답하지 않으면 끝없이
+기다릴 수 있습니다. <code>timeout=5</code>를 붙입니다.</li>
+<li><code>except ConnectionError</code>는 <code>requests</code>의 예외를
+처리하지 못합니다. <code>requests.exceptions.ConnectionError</code>라고
+적습니다.</li>
+<li>상태 코드를 확인하지 않습니다. 404가 와도 <code>r.json()</code>을
+부릅니다. 그 앞에 <code>r.raise_for_status()</code>를 적고
+<code>HTTPError</code>도 처리합니다.</li>
+<li>측정에 실패하면 온도가 <code>None</code>일 수 있습니다. 값을 쓰기
+전에 <code>None</code>인지 확인합니다.</li>
+</ol>
+<p>모두 고친 모양이 8.2의 <code>fetch_json()</code>입니다.</p>
+<p><strong>문제 4.</strong> 다음 구독 프로그램에는 두 가지 문제가
+있습니다. 누군가 같은 토픽에 <code>hello</code>를 발행하자 끝나
+버렸습니다. 또 Wi-Fi가 잠깐 끊겼다가 돌아온 뒤에는 메시지를 받지
+못했습니다. 원인과 고치는 방법을 말해 보세요.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_message(client, userdata, message):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> json.loads(message.payload.decode(<span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(data[<span class="st">&quot;temp_c&quot;</span>])</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id<span class="op">=</span><span class="st">&quot;pykim01sub&quot;</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>client.on_message <span class="op">=</span> on_message</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>client.<span class="ex">connect</span>(BROKER, PORT)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;sensor&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>client.loop_forever()</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<ul>
+<li><strong>끝나 버린 까닭</strong>: <code>hello</code>는 JSON이
+아니어서 <code>json.JSONDecodeError</code>가 났습니다. 콜백 안에서
+처리하지 않은 예외는 <code>loop_forever()</code> 밖으로 나와 프로그램을
+끝냅니다. 8.4의 <code>parse_payload()</code>로 읽고,
+<code>None</code>이면 건너뜁니다.</li>
+<li><strong>받지 못한 까닭</strong>: <code>subscribe()</code>를 처음에
+한 번만 불렀습니다. <code>loop_forever()</code>가 다시 연결해도 구독은
+이어지지 않을 수 있습니다. <code>on_connect</code> 콜백을 만들어 그
+안에서 구독합니다. 연결될 때마다 다시 구독합니다.</li>
+</ul>
+<p><strong>문제 5.</strong> 다음 상황에서 무엇이 잘못되었는지 말해
+보세요.</p>
+<ol type="1">
+<li><code>client.publish(TOPIC_PREFIX + &quot;cmd&quot;, json.dumps({&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;on&quot;}), retain=True)</code>로
+경보 명령을 보냈다.</li>
+<li>발행 프로그램과 구독 프로그램이 모두
+<code>client_id=&quot;pykim01&quot;</code>을 쓴다.</li>
+<li><code>client.publish(TOPIC_PREFIX + &quot;sensor&quot;, {&quot;temp_c&quot;: 24.3})</code>으로
+발행했다.</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li>브로커가 명령을 보관합니다. ESP32가 다시 연결할 때마다 옛 명령을 또
+실행하므로 <code>cmd</code>에는 <code>retain=True</code>를 쓰지
+않습니다. 이미 보냈다면 같은 토픽에 길이가 0인 페이로드를 retained로
+발행해 지웁니다.</li>
+<li>두 프로그램이 서로를 번갈아 끊습니다. <code>pykim01pub</code>,
+<code>pykim01sub</code>처럼 역할을 붙여 다르게 짓습니다.</li>
+<li>딕셔너리는 페이로드로 쓸 수 없어 <code>TypeError</code>가 납니다.
+<code>json.dumps({&quot;temp_c&quot;: 24.3})</code>으로 문자열을 만들어
+발행합니다.</li>
+</ol>
+</body>
+</html>

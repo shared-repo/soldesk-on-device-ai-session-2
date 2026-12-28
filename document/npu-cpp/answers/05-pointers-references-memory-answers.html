@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 5. 포인터, 참조, 메모리 기초 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 5. 포인터, 참조, 메모리 기초 — 확인 문제
+정답과 해설</h1>
+<p class="subtitle">임베디드·엣지 개발을 위한 C++ 기초 (npu-cpp)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li><code>int* p;</code>라고만 적으면 <code>p</code>는
+<code>nullptr</code>이다.</li>
+<li><code>const int* values</code>로 받은 함수는
+<code>values[0] = 25;</code>를 할 수 없다.</li>
+<li><code>int&amp; r = a;</code> 다음에 <code>r = b;</code>라고 적으면
+<code>r</code>은 <code>b</code>의 다른 이름이 된다.</li>
+<li><code>delete p;</code>를 하면 <code>p</code>는
+<code>nullptr</code>이 된다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1은 X, 2는 O, 3은 X, 4는 X</p>
+<p><strong>해설:</strong> 1. 초기화하지 않은 포인터에는 어떤 주소가 들어
+있는지 정해져 있지 않습니다. 2. <code>const int*</code>는 가리키는 값을
+바꾸지 않겠다는 약속이므로 컴파일 오류가 납니다. 3. 참조는 옮길 수
+없습니다. <code>a</code>에 <code>b</code>의 값이 들어갑니다. 4. 가리키던
+자리가 해제될 뿐이고, <code>p</code>에는 옛 주소가 남습니다.</p>
+</blockquote>
+<p><strong>문제 2.</strong> 상자와 화살표를 그리며 다음 프로그램의
+출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// trace.cpp</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> a <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> b <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">*</span> p <span class="op">=</span> <span class="op">&amp;</span>a<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">*</span> q <span class="op">=</span> p<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>q <span class="op">+=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> <span class="op">&amp;</span>b<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>p <span class="op">=</span> <span class="op">*</span>q<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> a <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> b <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> <span class="op">*</span>p <span class="op">+</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>15 15 16</code></p>
+<p><strong>해설:</strong> <code>q</code>는 <code>p</code>에 든
+주소(<code>a</code>의 주소)를 베껴 <code>a</code>를 가리키므로
+<code>*q += 5;</code>로 <code>a</code>가 15가 됩니다. <code>p</code>를
+<code>b</code>로 옮겨도 <code>q</code>는 여전히 <code>a</code>를
+가리킵니다. <code>*p = *q;</code>는 <code>a</code>의 값 15를
+<code>b</code>에 넣습니다. <code>*p + 1</code>은 <code>b</code>의 값에
+1을 더한 16입니다.</p>
+</blockquote>
+<p><strong>문제 3.</strong> 다음 프로그램의 출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// adjust.cpp</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> adjust<span class="op">(</span><span class="dt">int</span> first<span class="op">,</span> <span class="dt">int</span><span class="op">&amp;</span> second<span class="op">,</span> <span class="at">const</span> <span class="dt">int</span><span class="op">*</span> values<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    first <span class="op">+=</span> values<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    second <span class="op">+=</span> values<span class="op">[</span><span class="dv">1</span><span class="op">];</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> temps<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">};</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> living <span class="op">=</span> <span class="dv">24</span><span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> greenhouse <span class="op">=</span> <span class="dv">30</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    adjust<span class="op">(</span>living<span class="op">,</span> greenhouse<span class="op">,</span> temps <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> living <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> greenhouse <span class="op">&lt;&lt;</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>24 33</code></p>
+<p><strong>해설:</strong> <code>first</code>는 값으로 받은 복사본이므로
+<code>living</code>은 24 그대로입니다. <code>second</code>는
+<code>greenhouse</code>의 다른 이름입니다. <code>temps + 1</code>은 1번
+칸을 가리키므로 <code>values[1]</code>은 그다음 칸인 3이고, 30 + 3 =
+33입니다.</p>
+</blockquote>
+<p><strong>문제 4.</strong> 다음 함수의 매개변수를 값, 참조,
+<code>const</code> 참조, 포인터 가운데 무엇으로 받으면 좋을까요?</p>
+<ol type="1">
+<li>문자열 벡터의 원소를 모두 출력한다.</li>
+<li>온도 하나를 받아 28도 이상인지 알려 준다.</li>
+<li>벡터의 모든 온도에 0.5를 더해 바로잡는다.</li>
+<li>가리키는 온도를 출력하되, 온도가 없으면 &quot;없음&quot;을 출력한다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1은 <code>const</code> 참조, 2는 값, 3은 참조,
+4는 포인터</p>
+<p><strong>해설:</strong> 1. 크고 읽기만 하므로 복사를 없애고
+<code>const</code>를 붙입니다. 2. <code>double</code> 하나는 작으므로
+복사하는 편이 간단합니다. 3. 받은 벡터를 고쳐야 합니다. 4. &quot;없음&quot;을
+<code>nullptr</code>로 나타낼 수 있는 것은 포인터입니다.</p>
+</blockquote>
+<p><strong>문제 5.</strong> 다음 함수에서 메모리를 잘못 다루는 곳 두
+군데를 찾아보세요. <code>size</code>는 1 이상이라고 봅니다. 실행하지
+말고 읽습니다. 컴파일하면 둘 중 하나는 경고로 알려 줍니다.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> showLast<span class="op">(</span><span class="dt">int</span> size<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span><span class="op">*</span> temps <span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span>size<span class="op">]{};</span>  <span class="co">// {}를 붙이면 모두 0으로 시작한다</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>size <span class="op">&gt;</span> <span class="dv">100</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;너무 많습니다</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> temps<span class="op">[</span>size <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">&lt;&lt;</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">delete</span> temps<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>size</code>가 100보다 크면
+<code>delete</code>를 하지 않고 끝나 메모리가 샌다. <code>new[]</code>로
+만들었으므로 <code>delete temps;</code>가 아니라
+<code>delete[] temps;</code>로 적어야 한다.</p>
+<p><strong>해설:</strong> 중간에 <code>return</code>이 있으면 아래의
+해제를 건너뜁니다. 짝이 틀린 <code>delete</code>는
+<code>-Wmismatched-new-delete</code> 경고가 나오지만, 누수는 경고가
+나오지 않습니다. <code>std::vector&lt;int&gt; temps(size);</code>로
+바꾸면 두 실수가 모두 없어집니다.</p>
+</blockquote>
+</body>
+</html>

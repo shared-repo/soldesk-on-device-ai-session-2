@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 9. Python·ESP32 연동 기초 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 9. Python·ESP32 연동 기초 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> 다음을 <code>npu_node</code>에 보내면 응답의
+<code>ok</code>와 <code>error</code>는 무엇일까요? 까닭도 말해
+보세요.</p>
+<ol type="1">
+<li><code>{&quot;cmd&quot;: &quot;alarm&quot;, &quot;on&quot;: true}</code></li>
+<li><code>{&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: &quot;true&quot;}</code></li>
+<li><code>{&quot;cmd&quot;: &quot;set_threshold&quot;, &quot;temp_high_c&quot;: 29, &quot;humidity_high&quot;: 120}</code></li>
+<li><code>alarm on</code></li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<p>넷 모두 <code>ok</code>는 <code>false</code>입니다.</p>
+<ol type="1">
+<li><code>bad_value</code>입니다. 경보 명령에는 <code>mode</code> 키가
+있어야 합니다. <code>on</code>은 부저 끄기 명령의 키입니다.</li>
+<li><code>bad_value</code>입니다. <code>on</code>의 값은 참·거짓이어야
+하는데 문자열 <code>&quot;true&quot;</code>를 보냈습니다. Python에서
+<code>True</code>를 넣고 <code>json.dumps()</code>로 바꾸면 됩니다.</li>
+<li><code>bad_value</code>입니다. 습도가 0~100을 벗어났습니다. 하나라도
+틀리면 아무 값도 바꾸지 않으므로 온도 임계값도 그대로입니다.</li>
+<li><code>invalid_json</code>입니다. JSON이 아니므로 무슨 명령인지도 알
+수 없습니다. 그래서 응답의 <code>cmd</code>는 빈 문자열입니다.</li>
+</ol>
+<p><strong>문제 2.</strong> 다음 <code>append_row()</code>로 새 파일에
+기록했더니 열 이름이 한 번도 나오지 않았습니다. 까닭을 말하고 고쳐
+보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> append_row(csv_path, row):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_path, <span class="st">&quot;a&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>FIELDNAMES, extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> csv_path.exists():</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>            writer.writeheader()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        writer.writerow(row)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p><code>&quot;a&quot;</code>로 여는 순간 없던 파일이 만들어집니다. 그다음에 부른
+<code>exists()</code>는 늘 <code>True</code>이므로
+<code>writeheader()</code>가 실행되지 않습니다. 파일을 열기 전에 확인해
+변수에 담아 둡니다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> append_row(csv_path, row):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    is_new <span class="op">=</span> <span class="kw">not</span> csv_path.exists()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_path, <span class="st">&quot;a&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>FIELDNAMES, extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> is_new:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            writer.writeheader()</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        writer.writerow(row)</span></code></pre></div>
+<p><strong>문제 3.</strong> 다음 프로그램의 출력은 두 줄입니다. 무엇이
+나올까요?</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># quiz9.py</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> {<span class="st">&quot;temp_c&quot;</span>: <span class="va">None</span>, <span class="st">&quot;humidity&quot;</span>: <span class="dv">52</span>, <span class="st">&quot;alarm&quot;</span>: <span class="va">True</span>, <span class="st">&quot;uptime_ms&quot;</span>: <span class="dv">5012</span>}</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;quiz9.csv&quot;</span>, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>[<span class="st">&quot;temp_c&quot;</span>, <span class="st">&quot;humidity&quot;</span>, <span class="st">&quot;alarm_mode&quot;</span>],</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                            extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    writer.writeheader()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    writer.writerow(message)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;quiz9.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(f.read().strip())</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<pre class="text"><code>temp_c,humidity,alarm_mode
+,52,</code></pre>
+<ul>
+<li><code>temp_c</code>의 <code>None</code>은 빈 칸이 됩니다.</li>
+<li>메시지에 없는 <code>alarm_mode</code>도 빈 칸이 됩니다.</li>
+<li><code>fieldnames</code>에 없는 <code>alarm</code>과
+<code>uptime_ms</code>는 버려집니다.
+<code>extrasaction=&quot;ignore&quot;</code>가 없으면 <code>ValueError</code>가
+납니다.</li>
+</ul>
+<p><strong>문제 4.</strong> 어느 PC에서 <code>sensor_logger.py</code>는
+<code>npu_node</code>의 센서 값을 잘 받았습니다. 그런데 보드에
+<code>http_sensor</code>를 다시 올리고 <code>poll_http.py</code>를
+실행하면 늘 시간 초과가 납니다. PC와 ESP32는 같은 Wi-Fi에 연결되어 있고,
+<code>BASE_URL</code>도 시리얼 모니터의 주소와 같습니다. 무엇을 의심할
+수 있나요? MQTT는 왜 되었을까요?</p>
+<p><strong>정답과 해설</strong></p>
+<p>공유기의 AP 격리를 의심할 수 있습니다. 이 기능이 켜져 있으면 같은
+Wi-Fi의 기기끼리는 통신하지 못하고 인터넷으로만 나갈 수 있습니다.</p>
+<p>HTTP는 PC가 ESP32에 직접 요청하므로 막힙니다. MQTT는 PC와 ESP32가
+저마다 인터넷의 브로커에 연결하고, 서로 직접 연결하지 않으므로
+동작합니다.</p>
+<p><strong>문제 5.</strong> 명령을 보내는 코드입니다. 콜백은 모두
+등록했다고 봅니다. 부저는 울리는데 응답은 받지 못합니다. 문제점을 두
+가지 찾고 고치는 방법을 말해 보세요.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>client.<span class="ex">connect</span>(BROKER, PORT)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>client.loop_start()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>client.publish(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;cmd&quot;</span>, json.dumps({<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;on&quot;</span>}), retain<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="dv">1</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;ack&quot;</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="dv">5</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<ul>
+<li><strong>명령을 보낸 뒤에 <code>ack</code>를 구독했습니다.</strong>
+ESP32는 명령을 받자마자 응답합니다. 1초 뒤에 구독했으므로 응답은 이미
+지나갔습니다. <code>ack</code>는 retained가 아니라서 나중에 구독해도
+받지 못합니다. <code>on_connect()</code>에서 구독하고,
+<code>is_connected()</code>로 연결을 확인한 뒤 명령을 보냅니다.</li>
+<li><strong><code>retain=True</code>로 보냈습니다.</strong> 명령이
+브로커에 남아 ESP32가 다시 연결할 때마다 경보가 켜집니다.
+<code>retain=True</code>를 지웁니다. 이미 보냈다면 같은 토픽에 길이가
+0인 페이로드를 retained로 발행해 지웁니다.</li>
+</ul>
+</body>
+</html>

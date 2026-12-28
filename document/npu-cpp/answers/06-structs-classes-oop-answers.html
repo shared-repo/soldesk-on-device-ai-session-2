@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 6. 구조체와 클래스 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 6. 구조체와 클래스 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·엣지 개발을 위한 C++ 기초 (npu-cpp)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li><code>class</code>에서 <code>public:</code>도
+<code>private:</code>도 적지 않은 멤버는 밖에서 쓸 수 있다.</li>
+<li><code>const MovingAverage&amp;</code>로 받은 객체에는
+<code>add(20)</code>을 부를 수 없다.</li>
+<li><code>virtual double read() const = 0;</code>은 0을 돌려주는
+함수이다.</li>
+<li><code>std::unique_ptr</code>이 가진 객체는 <code>delete</code>를
+적지 않아도 해제된다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1은 X, 2는 O, 3은 X, 4는 O</p>
+<p><strong>해설:</strong> 1. <code>class</code>는 적지 않으면
+<code>private</code>입니다. 2. <code>add</code>는 객체를 바꾸므로
+<code>const</code>가 없고, <code>const</code> 참조로는
+<code>const</code> 멤버 함수만 부를 수 있습니다. 3. 본문을 정하지
+않았다는 표시입니다. 4. <code>std::unique_ptr</code>이 없어질 때
+소멸자가 해제합니다.</p>
+</blockquote>
+<p><strong>문제 2.</strong> 다음 프로그램의 출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// trace.cpp</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> Reading <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> temperature <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> warmUp<span class="op">(</span>Reading reading<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    reading<span class="op">.</span>temperature <span class="op">+=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> coolDown<span class="op">(</span>Reading<span class="op">&amp;</span> reading<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    reading<span class="op">.</span>temperature <span class="op">-=</span> <span class="fl">2.0</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    Reading living<span class="op">{</span><span class="fl">24.0</span><span class="op">};</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    Reading other <span class="op">=</span> living<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    other<span class="op">.</span>temperature <span class="op">=</span> <span class="fl">30.0</span><span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    warmUp<span class="op">(</span>living<span class="op">);</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    coolDown<span class="op">(</span>living<span class="op">);</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> living<span class="op">.</span>temperature <span class="op">&lt;&lt;</span> <span class="st">&quot; &quot;</span> <span class="op">&lt;&lt;</span> other<span class="op">.</span>temperature <span class="op">&lt;&lt;</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>22 30</code></p>
+<p><strong>해설:</strong> <code>other</code>는 복사한 상자이므로 30으로
+바꿔도 <code>living</code>은 24입니다. <code>warmUp</code>은 값으로 받아
+복사본만 고칩니다. <code>coolDown</code>은 참조로 받아
+<code>living</code>을 22로 고칩니다.</p>
+</blockquote>
+<p><strong>문제 3.</strong> 6.2와 6.3의 두 클래스를 쓰는 코드입니다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>FanController office<span class="op">(</span><span class="fl">28.0</span><span class="op">,</span> <span class="fl">25.0</span><span class="op">);</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>MovingAverage average<span class="op">();</span></span></code></pre></div>
+<ol type="1">
+<li>첫 줄에서 클래스, 객체, 생성자에 넘긴 인자는 각각 무엇인가요?</li>
+<li>둘째 줄은 객체를 만들지 않습니다. 이유는 무엇이고 어떻게
+고칠까요?</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1. 클래스는 <code>FanController</code>, 객체는
+<code>office</code>, 인자는 <code>28.0</code>과 <code>25.0</code>이다.
+2. <code>MovingAverage</code>를 돌려주는 함수 <code>average</code>의
+선언이 된다. 괄호를 지워 <code>MovingAverage average;</code>로
+적는다.</p>
+<p><strong>해설:</strong> <code>자료형 이름(인자);</code>는 객체를
+만들며 생성자에 값을 넘기는 줄입니다. 넘길 값이 없으면 괄호도 적지
+않습니다.</p>
+</blockquote>
+<p><strong>문제 4.</strong> 다음 프로그램의 출력을 순서대로 적어
+보세요.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// order.cpp</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;iostream&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Room <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">explicit</span> Room<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> name<span class="op">)</span> <span class="op">:</span> <span class="va">name_</span><span class="op">(</span>name<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="va">name_</span> <span class="op">&lt;&lt;</span> <span class="st">&quot; 만듦</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">~</span>Room<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="va">name_</span> <span class="op">&lt;&lt;</span> <span class="st">&quot; 없어짐</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>string <span class="va">name_</span><span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> visit<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    Room bedroom<span class="op">(</span><span class="st">&quot;침실&quot;</span><span class="op">);</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;방문</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    Room living<span class="op">(</span><span class="st">&quot;거실&quot;</span><span class="op">);</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    visit<span class="op">();</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    Room greenhouse<span class="op">(</span><span class="st">&quot;온실&quot;</span><span class="op">);</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong></p>
+<pre class="text"><code>거실 만듦
+침실 만듦
+방문
+침실 없어짐
+온실 만듦
+온실 없어짐
+거실 없어짐</code></pre>
+<p><strong>해설:</strong> <code>bedroom</code>은 <code>visit</code>
+함수의 지역 변수이므로 함수가 끝날 때 없어집니다. <code>main</code>이
+끝날 때는 나중에 만든 온실부터 없어집니다.</p>
+</blockquote>
+<p><strong>문제 5.</strong> 6.5의 <code>sensors.cpp</code>에 다음
+클래스를 넣고 <code>main</code>에서
+<code>LightSensor light(&quot;거실 밝기&quot;, 288.5);</code>로 객체를 만들었더니
+컴파일되지 않습니다. 고칠 곳 두 군데를 찾아보세요.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LightSensor <span class="op">:</span> <span class="kw">public</span> Sensor <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span><span class="op">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    LightSensor<span class="op">(</span><span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> name<span class="op">,</span> <span class="dt">double</span> value<span class="op">)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">:</span> Sensor<span class="op">(</span>name<span class="op">),</span> <span class="va">value_</span><span class="op">(</span>value<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> read<span class="op">()</span> <span class="kw">override</span> <span class="op">{</span> <span class="cf">return</span> <span class="va">value_</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span><span class="op">:</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> <span class="va">value_</span><span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>read()</code> 뒤에 <code>const</code>가
+빠졌다. <code>unit()</code>을 재정의하지 않았다.</p>
+<p><strong>해설:</strong> 기반 클래스의 함수는
+<code>read() const</code>이므로 <code>const</code>가 없으면 재정의가
+아니며, <code>override</code>가 이것을 오류로 알려 줍니다. 순수 가상
+함수 <code>unit()</code>이 남아 있으면 <code>LightSensor</code>도 추상
+클래스여서 객체를 만들 수 없습니다.</p>
+</blockquote>
+</body>
+</html>

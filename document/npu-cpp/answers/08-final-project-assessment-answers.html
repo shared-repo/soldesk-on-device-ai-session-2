@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 8. 종합 실습 및 평가 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 8. 종합 실습 및 평가 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·엣지 개발을 위한 C++ 기초 (npu-cpp)</p>
+</header>
+<p>집에서 풀어도 됩니다. 문제에 나오는 파일은 8.1에서 완성한 일곱
+파일입니다.</p>
+<p><strong>문제 1.</strong> 다음과 같이 바꾸려면 각각 어느 파일을 고쳐야
+할까요? 파일은 하나씩입니다.</p>
+<ol type="1">
+<li>팬을 켜는 기준을 29도에서 30도로 올린다.</li>
+<li>평균을 구하는 온도의 개수를 세 개에서 네 개로 늘린다.</li>
+<li>메시지의 <code>avg</code>를 <code>average</code>로 바꾼다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1. <code>main.cpp</code> 2.
+<code>moving_average.h</code> 3. <code>monitor.cpp</code></p>
+<p><strong>해설:</strong> 1. <code>runMonitor</code>에서
+<code>FanController fan(29.0, 26.0);</code>으로 객체를 만들 때 기준을
+넘깁니다. 2. <code>SIZE</code>를 4로 바꿉니다. <code>isFull</code>도
+<code>SIZE</code>와 비교하므로 <code>(준비 중)</code>은 저절로 세 줄에
+붙습니다. 3. 형식은 <code>makeMessage</code>의
+<code>std::snprintf</code>에 있습니다.</p>
+</blockquote>
+<p><strong>문제 2.</strong> <code>makeMessage</code>에서
+<code>std::snprintf(message, size, ...)</code>의 <code>size</code>를
+<code>sizeof(message)</code>로 바꾸면 <code>auto</code>의 첫 줄은 어떻게
+될까요? 교재 기준 환경에서 <code>(준비 중)</code> 앞까지 적고, 까닭을
+말해 보세요.</p>
+<blockquote>
+<p><strong>정답:</strong> <code>0: 30.0</code></p>
+<p><strong>해설:</strong> <code>makeMessage</code> 안의
+<code>message</code>는 배열이 아니라 포인터입니다. 교재 기준 환경에서
+포인터의 크기는 8이므로 일곱 글자와 널 문자만 들어갑니다. 빌드할 때
+<code>-Wsizeof-pointer-memaccess</code> 등의 경고도 나옵니다.</p>
+</blockquote>
+<p><strong>문제 3.</strong> <code>parseMode</code>에서
+<code>&quot;on&quot;</code>과 <code>&quot;off&quot;</code>를 비교하는 두 줄에
+<code>== 0</code>을 빠뜨렸습니다. <code>&quot;auto&quot;</code>를 비교하는 줄은
+맞습니다. <code>on</code> 명령과 <code>of</code> 명령에서 팬은 각각
+어떻게 될까요?</p>
+<blockquote>
+<p><strong>정답:</strong> <code>on</code>에서는 여덟 줄이 모두
+<code>fan off</code>, <code>of</code>에서는 여덟 줄이 모두
+<code>fan on</code>이 된다.</p>
+<p><strong>해설:</strong> <code>std::strcmp</code>는 다를 때 0이 아닌
+값을 돌려주므로 조건의 뜻이 반대가 됩니다. <code>&quot;on&quot;</code>은 첫
+비교에서 0이라 지나가고, <code>&quot;off&quot;</code>와 다르므로
+<code>Off</code>가 됩니다. <code>&quot;of&quot;</code>는 <code>&quot;on&quot;</code>과
+다르므로 바로 <code>On</code>이 됩니다. 철자가 틀린 명령에 팬이 켜지는데
+경고는 나오지 않습니다.</p>
+</blockquote>
+<p><strong>문제 4.</strong> 두 학습자가
+<code>moving_average.cpp</code>의 <code>isFull</code>에서 실수하고 다음
+메시지를 보았습니다. 빌드 명령에는 소스 파일 네 개를 모두 적었습니다.
+각각 컴파일 오류인지 링크 오류인지 고르고, 무엇을 고칠지 말해
+보세요.</p>
+<ol type="1">
+<li><code>undefined reference to `MovingAverage::isFull() const&#39;</code></li>
+<li><code>error: no declaration matches &#39;bool MovingAverage::isFull()&#39;</code></li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1. 링크 오류.
+<code>moving_average.cpp</code>에 <code>isFull</code>의 정의를 적는다.
+2. 컴파일 오류. 정의의 괄호 뒤에 <code>const</code>를 붙인다.</p>
+<p><strong>해설:</strong> 1번은 선언만 있고 정의가 없을 때 나옵니다.
+파일을 명령에서 빠뜨렸다면 <code>add</code>와 <code>getAverage</code>도
+함께 나왔을 것입니다. 2번은 헤더의 선언에 있는 <code>const</code>가
+정의에 없어서 서로 맞지 않는다는 뜻입니다.</p>
+</blockquote>
+</body>
+</html>

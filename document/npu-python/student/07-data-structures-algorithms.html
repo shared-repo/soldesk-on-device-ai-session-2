@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 7. 자료구조와 알고리즘 기초, 생활 데이터 분석</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 7. 자료구조와 알고리즘 기초, 생활 데이터
+분석</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#학습-목표" id="toc-학습-목표">학습 목표</a></li>
+<li><a href="#71-시간-복잡도big-o와-실행-시간-측정-실습" id="toc-71-시간-복잡도big-o와-실행-시간-측정-실습">7.1 시간
+복잡도(Big-O)와 실행 시간 측정 [실습]</a></li>
+<li><a href="#72-탐색과-정렬-선형-탐색-이진-탐색-sorted와-key-지출-상위-5개-고르기-실습" id="toc-72-탐색과-정렬-선형-탐색-이진-탐색-sorted와-key-지출-상위-5개-고르기-실습">7.2
+탐색과 정렬: 선형 탐색, 이진 탐색, <code>sorted</code>와
+<code>key</code>, 지출 상위 5개 고르기 [실습]</a></li>
+<li><a href="#73-스택과-큐-list와-collectionsdeque-실습" id="toc-73-스택과-큐-list와-collectionsdeque-실습">7.3 스택과 큐:
+<code>list</code>와 <code>collections.deque</code> [실습]</a></li>
+<li><a href="#74-순환-버퍼와-이동-평균-dequemaxlen로-최근-온도-값-유지하기-실습" id="toc-74-순환-버퍼와-이동-평균-dequemaxlen로-최근-온도-값-유지하기-실습">7.4
+순환 버퍼와 이동 평균: <code>deque(maxlen=...)</code>로 최근 온도 값
+유지하기 [실습]</a></li>
+<li><a href="#75-생활-데이터-분석-미니-프로젝트-제공-csv를-읽어-주어진-질문-3개에-답하고-py-프로그램으로-완성하기-프로젝트" id="toc-75-생활-데이터-분석-미니-프로젝트-제공-csv를-읽어-주어진-질문-3개에-답하고-py-프로그램으로-완성하기-프로젝트">7.5
+생활 데이터 분석 미니 프로젝트: 제공 CSV를 읽어 주어진 질문 3개에 답하고
+<code>.py</code> 프로그램으로 완성하기 [프로젝트]</a></li>
+<li><a href="#요약" id="toc-요약">요약</a></li>
+<li><a href="#확인-문제" id="toc-확인-문제">확인 문제</a></li>
+<li><a href="#선택-심화-과제-튀는-값에-덜-흔들리는-중앙값" id="toc-선택-심화-과제-튀는-값에-덜-흔들리는-중앙값">선택 심화 과제:
+튀는 값에 덜 흔들리는 중앙값</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">참고 문헌</a></li>
+</ul>
+</nav>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>시간 복잡도로 코드의 효율을 비교할 수 있다.</li>
+<li>정렬·탐색과 스택·큐·순환 버퍼를 지출 기록과 센서 데이터 처리에
+적용할 수 있다.</li>
+<li>CSV 파일을 읽어 정한 질문에 답하는 분석 프로그램을 완성할 수
+있다.</li>
+</ul>
+<p>6장에서는 한 달 기록을 파일에서 읽어 요일별·분류별로 비교했습니다. 이
+장의 앞부분에서는 값을 찾고, 늘어놓고, 차례로 처리하는 방법을 배웁니다.
+같은 답을 내는 코드라도 하는 일의 양은 크게 다를 수 있습니다.
+뒷부분에서는 배운 것을 모아, 한 달 기록에 대한 질문 세 개에 답하는
+프로그램을 완성합니다.</p>
+<p>일을 처리하는 순서와 방법을 <strong>알고리즘</strong>이라고 하고,
+값을 담아 두는 방식을 <strong>자료구조</strong>라고 합니다. 리스트와
+딕셔너리도 자료구조입니다.</p>
+<h3 id="시작하기-전에">시작하기 전에</h3>
+<ol type="1">
+<li>6장에서 쓴 <code>ch06_expenses.csv</code>가 <code>npu-python</code>
+폴더 <strong>바로 아래에</strong> 있는지 확인합니다. 내용은 고치지
+않습니다.</li>
+<li><code>npu-python</code> 폴더를 VS Code로 열고, 새 파일
+<code>ch07.ipynb</code>를 만듭니다.</li>
+<li>오른쪽 위의 <strong>Select Kernel</strong>에서
+<code>npu-python-312</code>를 고릅니다.</li>
+<li><code>python</code> 코드 블록 하나를 셀 하나에 입력하고 위에서부터
+차례로 실행합니다. 앞 장의 변수와 함수는 이어서 쓰지 않습니다.</li>
+</ol>
+<p>이 장의 값은 모두 연습용으로 만든 가상의 값입니다. 이 장에서 만드는
+파일의 이름은 모두 <code>ch07</code>로 시작합니다.</p>
+<p>시간이 모자라면 제목이나 단계에 &quot;(선택)&quot;이 붙은 곳을 건너뛰어도
+됩니다. 뒤의 내용은 그대로 이어집니다. &quot;만나는 문제&quot; 표는 외우지 말고
+막혔을 때 찾아봅니다.</p>
+<h2 id="71-시간-복잡도big-o와-실행-시간-측정-실습">7.1 시간
+복잡도(Big-O)와 실행 시간 측정 [실습]</h2>
+<h3 id="걸음-세기-몇-번-비교했을까">걸음 세기: 몇 번 비교했을까</h3>
+<p>책꽂이에서 책 한 권을 찾는다고 해 보겠습니다. 왼쪽 끝부터 한 권씩
+보면, 책이 많을수록 오래 걸립니다. 얼마나 걸리는지는 사람마다 다르지만
+<strong>몇 권을 확인했는지</strong>는 누가 세어도 같습니다.</p>
+<p>코드도 이렇게 비교합니다. 여기서는 <strong>비교 한 번을 한
+걸음</strong>으로 정합니다. 값을 찾을 때까지 몇 걸음을 가는지 세는
+함수를 만듭니다.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_find_steps(values, target):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> value <span class="kw">in</span> values:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> value <span class="op">==</span> target:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> steps</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> steps</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> [<span class="dv">9000</span>, <span class="dv">4500</span>, <span class="dv">12000</span>, <span class="dv">1600</span>]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_find_steps(prices, <span class="dv">9000</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_find_steps(prices, <span class="dv">1600</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_find_steps(prices, <span class="dv">7000</span>))</span></code></pre></div>
+<pre class="text"><code>1
+4
+4</code></pre>
+<p>맨 앞의 값은 한 걸음에 찾았고, 맨 뒤의 값은 네 걸음이 걸렸습니다.
+없는 값은 끝까지 가 봐야 없다는 것을 압니다. 효율을 비교할 때는 이렇게
+<strong>가장 오래 걸리는 경우</strong>를 주로 봅니다.</p>
+<h3 id="실습-자료가-2배가-되면-몇-걸음이-될까">실습: 자료가 2배가 되면
+몇 걸음이 될까</h3>
+<p><strong>1. 리스트에 없는 값 <code>-1</code>을 찾습니다.</strong>
+원소가 1,000개, 2,000개, 4,000개일 때의 걸음 수를 먼저 적어 보고
+실행하세요.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">4000</span>]:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(size))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">:,}</span><span class="ss">개 → </span><span class="sc">{</span>get_find_steps(numbers, <span class="op">-</span><span class="dv">1</span>)<span class="sc">:,}</span><span class="ss">걸음&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>1,000개 → 1,000걸음
+2,000개 → 2,000걸음
+4,000개 → 4,000걸음</code></pre>
+<p><code>list(range(size))</code>는 0부터 <code>size</code> 앞까지의
+정수를 담은 리스트입니다. 자료가 2배가 되면 걸음도
+<strong>2배</strong>가 됩니다.</p>
+<p><strong>2. 이번에는 둘씩 짝짓습니다.</strong> 지출 기록에서 금액이
+같은 두 건을 찾으려면 어떻게 할까요? 한 가지 방법은 모든 짝을 만들어
+비교하는 것입니다. 기록이 세 건일 때의 짝을 번호로 출력합니다.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> first <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> second <span class="kw">in</span> <span class="bu">range</span>(first <span class="op">+</span> <span class="dv">1</span>, <span class="dv">3</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(first, second)</span></code></pre></div>
+<pre class="text"><code>0 1
+0 2
+1 2</code></pre>
+<p><code>for</code> 블록 안에 <code>for</code>가 또 있습니다. 이런
+모양을 <strong>이중 반복문</strong>이라고 합니다. 바깥 반복이 한 번 돌
+때마다 안쪽 반복이 처음부터 끝까지 돕니다. 안쪽을
+<code>first + 1</code>부터 시작했으므로 자기 자신과 짝짓거나 같은 짝을
+두 번 만들지 않습니다.</p>
+<p><strong>3. 짝을 비교하는 걸음을 셉니다.</strong> 100개일 때
+4,950걸음입니다. 200개이면 몇 걸음일까요? 예상을 적고 실행하세요.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_pair_steps(size):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> first <span class="kw">in</span> <span class="bu">range</span>(size):</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> second <span class="kw">in</span> <span class="bu">range</span>(first <span class="op">+</span> <span class="dv">1</span>, size):</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>            steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> steps</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">400</span>]:</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">}</span><span class="ss">개 → </span><span class="sc">{</span>get_pair_steps(size)<span class="sc">:,}</span><span class="ss">걸음&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>100개 → 4,950걸음
+200개 → 19,900걸음
+400개 → 79,800걸음</code></pre>
+<p>2배로 늘렸는데 걸음은 약 <strong>4배</strong>가 되었습니다. 자료도
+2배, 자료 하나가 만나는 상대도 2배가 되기 때문입니다.</p>
+<p><strong>4. 절반씩 버리면 어떻게 될까요?</strong> 1과 100 사이의 숫자
+맞히기를 떠올려 보세요. &quot;50보다 큰가요?&quot;라고 물으면 한 번에 절반이
+사라집니다. 남은 것이 없을 때까지 몇 번 버리는지 셉니다.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_half_steps(size):</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> size <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        size <span class="op">=</span> size <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> steps</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">4000</span>]:</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">:,}</span><span class="ss">개 → </span><span class="sc">{</span>get_half_steps(size)<span class="sc">}</span><span class="ss">걸음&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>1,000개 → 10걸음
+2,000개 → 11걸음
+4,000개 → 12걸음</code></pre>
+<p>함수 안에서 <code>size</code>를 바꿔도 밖의 <code>size</code>는
+그대로입니다. 그래서 출력에는 처음 개수가 나왔습니다.</p>
+<p>자료가 2배가 되어도 걸음은 <strong>1걸음</strong>만 늘었습니다.
+2,000개를 한 번 반으로 나누면 1,000개이기 때문입니다.</p>
+<h3 id="big-o-늘어나는-모양에-붙인-이름">Big-O: 늘어나는 모양에 붙인
+이름</h3>
+<p>자료가 늘어날 때 일의 양이 어떻게 늘어나는지를 <strong>시간
+복잡도</strong>라고 합니다. 시간 복잡도는 <strong>Big-O</strong>(빅
+오)라는 표기로 적습니다.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>은
+자료의 개수입니다.</p>
+<table>
+<thead>
+<tr>
+<th>자료가 2배가 되면 걸음은</th>
+<th>표기</th>
+<th>이 장의 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>그대로</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></td>
+<td><code>values[0]</code>, <code>len(values)</code></td>
+</tr>
+<tr>
+<td>1걸음쯤 늘어난다</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></td>
+<td>절반씩 버리기, 7.2의 이진 탐색</td>
+</tr>
+<tr>
+<td>2배가 된다</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></td>
+<td>처음부터 하나씩 찾기, <code>max()</code>, <code>sum()</code></td>
+</tr>
+<tr>
+<td>2배보다 조금 더 된다</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></td>
+<td><code>sorted()</code></td>
+</tr>
+<tr>
+<td>4배가 된다</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math></td>
+<td>모든 짝 비교하기</td>
+</tr>
+</tbody>
+</table>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>⁡</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math>은
+&quot;절반으로 몇 번 나눌 수 있는가&quot;라고 읽으면 됩니다. 계산할 일은 없습니다.
+표기보다 <strong>첫 열</strong>을 기억하세요.</p>
+<p>Big-O는 정확한 걸음 수가 아니라 늘어나는 모양입니다. 리스트를 두 번
+훑으면
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mn>2</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">2n</annotation></semantics></math>걸음이지만,
+자료가 2배가 될 때 2배가 되는 것은 같으므로
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>입니다.
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>도
+&quot;아주 빠르다&quot;가 아니라 &quot;자료가 늘어도 그대로&quot;라는 뜻입니다. 자료가 몇
+개뿐이면
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>인
+코드가 더 빠를 수도 있습니다.</p>
+<blockquote>
+<p><strong>해 보기 (3분)</strong>: 한 달 기록은 62건입니다. 두 달이 되어
+124건이 되면, 처음부터 하나씩 찾는 걸음과 모든 짝을 비교하는 걸음은 각각
+약 몇 배가 될까요? <code>get_pair_steps(62)</code>와
+<code>get_pair_steps(124)</code>로 확인하세요.</p>
+</blockquote>
+<details>
+<summary>답 확인하기</summary>
+
+<p>하나씩 찾기는 2배, 모든 짝 비교하기는 약 4배입니다.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_pair_steps(<span class="dv">62</span>), get_pair_steps(<span class="dv">124</span>))</span></code></pre></div>
+<pre class="text"><code>1891 7626</code></pre>
+</details>
+
+<h3 id="시간-재기-timeperf_counter">시간 재기:
+<code>time.perf_counter()</code></h3>
+<p>이제 걸린 시간을 실제로 재어 걸음 수의 예상과 맞는지 봅니다. 4.3에서
+쓴 <code>time.perf_counter()</code>로 할 일의 앞뒤에서 시계를 읽고, 두
+값의 차이를 구합니다.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span></code></pre></div>
+<p>100만 개 리스트에서 없는 값을 찾는 일을 다섯 번 잽니다. 짧은
+시간이므로 1,000을 곱해 밀리초로 바꿉니다. 1초는 1,000밀리초입니다.
+<code>found</code>에는 있으면 <code>True</code>, 없으면
+<code>False</code>가 들어가지만 여기서는 시간만 봅니다.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1000000</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> count <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> <span class="op">-</span><span class="dv">1</span> <span class="kw">in</span> numbers</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> time.perf_counter()</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>(end <span class="op">-</span> start) <span class="op">*</span> <span class="dv">1000</span><span class="sc">:.2f}</span><span class="ss">밀리초&quot;</span>)</span></code></pre></div>
+<p>실행할 때마다 다릅니다. 다음은 한 PC에서 나온 예입니다.</p>
+<pre class="text"><code>4.46밀리초
+3.92밀리초
+3.81밀리초
+3.79밀리초
+3.85밀리초</code></pre>
+<p>같은 일을 했는데 값이 흔들립니다. PC에서 함께 돌아가는 다른
+프로그램이 끼어들기 때문입니다. 그래서 여러 번 재고, 방해를 가장 적게
+받은 <strong>가장 작은 값</strong>을 씁니다. 숫자는 PC마다 다르므로 옆
+사람과 비교하지 않습니다.</p>
+<h3 id="실습-크기를-2배로-늘리며-재기">실습: 크기를 2배로 늘리며
+재기</h3>
+<p><strong>1. 다섯 번 재어 가장 작은 값을 돌려주는 함수를
+만듭니다.</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_best_ms(values, target):</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    times <span class="op">=</span> []</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> count <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>        found <span class="op">=</span> target <span class="kw">in</span> values</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>        end <span class="op">=</span> time.perf_counter()</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>        times.append((end <span class="op">-</span> start) <span class="op">*</span> <span class="dv">1000</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">min</span>(times)</span></code></pre></div>
+<p><strong>2. 크기를 2배씩 늘리며 잽니다.</strong> 몇 밀리초인지보다
+<strong>몇 배가 되는지</strong>를 보세요.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">500000</span>, <span class="dv">1000000</span>, <span class="dv">2000000</span>]:</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(size))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">:&gt;9,}</span><span class="ss">개 </span><span class="sc">{</span>get_best_ms(numbers, <span class="op">-</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">밀리초&quot;</span>)</span></code></pre></div>
+<p>실행할 때마다 다릅니다. 다음은 예입니다.</p>
+<pre class="text"><code>  500,000개 1.9683밀리초
+1,000,000개 3.7872밀리초
+2,000,000개 7.5772밀리초</code></pre>
+<p>자료가 2배가 될 때마다 시간도 약 2배가 됩니다.
+<code>target in values</code>는 한 줄이지만 속에서는 <strong>처음부터
+하나씩 비교</strong>합니다. 코드가 짧다고 일이 적은 것은 아닙니다.</p>
+<p><strong>3. 리스트를 집합으로 바꿔 봅니다.</strong> 3.3에서 배운
+집합도 <code>in</code>으로 값이 있는지 확인합니다.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">500000</span>, <span class="dv">1000000</span>, <span class="dv">2000000</span>]:</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    number_set <span class="op">=</span> <span class="bu">set</span>(<span class="bu">range</span>(size))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">:&gt;9,}</span><span class="ss">개 </span><span class="sc">{</span>get_best_ms(number_set, <span class="op">-</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">밀리초&quot;</span>)</span></code></pre></div>
+<p>실행할 때마다 다릅니다. 다음은 예입니다.</p>
+<pre class="text"><code>  500,000개 0.0000밀리초
+1,000,000개 0.0000밀리초
+2,000,000개 0.0000밀리초</code></pre>
+<p><code>0.0000</code>은 시간이 전혀 안 걸렸다는 뜻이 아닙니다. 너무
+짧아 이 자릿수에는 보이지 않는 것입니다. <code>0.0001</code>처럼 나올
+수도 있습니다. 자료를 늘려도 시간이 따라 늘지 않는다는 점이
+중요합니다.</p>
+<p>집합은 값을 보고 <strong>있을 자리를 바로 계산해</strong> 그 자리만
+확인합니다. 그래서 <code>in</code>이 평균
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>입니다.
+딕셔너리에서 키를 찾을 때도 같습니다. 여러 번 &quot;있나, 없나&quot;를 물어야
+한다면 리스트보다 집합이나 딕셔너리가 알맞습니다.</p>
+<p><strong>4. (선택) 2번 셀에서 찾는 값 <code>-1</code>을
+<code>0</code>으로 바꿔 실행합니다.</strong> 자료를 늘려도 시간이 거의
+그대로일 것입니다. 왜 그럴까요? 확인했으면 <code>-1</code>로
+되돌립니다.</p>
+<details>
+<summary>답 확인하기</summary>
+
+<p>0은 리스트의 맨 앞에 있습니다. 첫 걸음에 찾으므로 뒤에 몇 개가 있든
+상관없습니다. 효율을 비교하려면 맨 뒤의 값이나 없는 값을 찾아야
+합니다.</p>
+</details>
+
+<h3 id="시간을-잴-때-만나는-문제">시간을 잴 때 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>생기는 일</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>리스트를 만드는 줄이 <code>start</code>와 <code>end</code> 사이에
+있다</td>
+<td>찾는 시간이 아니라 준비하는 시간까지 잰다</td>
+<td>준비는 <code>start</code> 앞에서 끝낸다</td>
+</tr>
+<tr>
+<td><code>-1 in set(numbers)</code>처럼 재는 줄에서 집합을 만든다</td>
+<td>집합을 만드느라
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>이
+된다</td>
+<td>집합을 미리 만들어 둔다</td>
+</tr>
+<tr>
+<td><code>start</code>와 <code>end</code> 사이에 <code>print()</code>가
+있다</td>
+<td>화면에 출력하는 시간이 섞인다</td>
+<td>출력은 <code>end</code> 뒤에서 한다</td>
+</tr>
+<tr>
+<td><code>start</code>와 <code>end</code>가 다른 셀에 있다</td>
+<td>다음 셀을 누를 때까지 기다린 시간도 들어간다</td>
+<td>한 셀에 둔다</td>
+</tr>
+<tr>
+<td>한 번만 쟀다</td>
+<td>우연히 느렸던 값을 믿게 된다</td>
+<td>여러 번 재고 가장 작은 값을 쓴다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="72-탐색과-정렬-선형-탐색-이진-탐색-sorted와-key-지출-상위-5개-고르기-실습">7.2
+탐색과 정렬: 선형 탐색, 이진 탐색, <code>sorted</code>와
+<code>key</code>, 지출 상위 5개 고르기 [실습]</h2>
+<p><code>ch07.ipynb</code>에 이어서 작성합니다. 이제 한 달 지출 기록에서
+값을 찾고 늘어놓습니다.</p>
+<h3 id="한-달-기록-준비하기">한 달 기록 준비하기</h3>
+<p>6.2에서 만든 두 함수를 다시 만듭니다. 6장의 노트북에서 <strong>복사해
+붙여 넣어도 됩니다</strong>. <code>import</code>는 따로 한 셀에
+둡니다.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_record(row):</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> row[<span class="st">&quot;amount&quot;</span>] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;칸이 모자랍니다&quot;</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    amount <span class="op">=</span> <span class="bu">int</span>(row[<span class="st">&quot;amount&quot;</span>].replace(<span class="st">&quot;,&quot;</span>, <span class="st">&quot;&quot;</span>))</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> amount <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;금액이 음수입니다&quot;</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (row[<span class="st">&quot;date&quot;</span>], row[<span class="st">&quot;category&quot;</span>], row[<span class="st">&quot;item&quot;</span>], amount)</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_records(path):</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> []</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>    skipped <span class="op">=</span> []</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>                record <span class="op">=</span> get_record(row)</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> e:</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>                skipped.append((row[<span class="st">&quot;item&quot;</span>], <span class="bu">str</span>(e)))</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>                records.append(record)</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> records, skipped</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>records, skipped <span class="op">=</span> get_records(<span class="st">&quot;ch06_expenses.csv&quot;</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> [record[<span class="dv">0</span>] <span class="cf">for</span> record <span class="kw">in</span> records]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>amounts <span class="op">=</span> [record[<span class="dv">3</span>] <span class="cf">for</span> record <span class="kw">in</span> records]</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss">건, 합계 </span><span class="sc">{</span><span class="bu">sum</span>(amounts)<span class="sc">:,}</span><span class="ss">원, 건너뜀 </span><span class="sc">{</span><span class="bu">len</span>(skipped)<span class="sc">}</span><span class="ss">건&quot;</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dates[:<span class="dv">4</span>])</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(amounts[:<span class="dv">4</span>])</span></code></pre></div>
+<pre class="text"><code>62건, 합계 549,500원, 건너뜀 0건
+[&#39;2026-11-01&#39;, &#39;2026-11-02&#39;, &#39;2026-11-02&#39;, &#39;2026-11-02&#39;]
+[13000, 1600, 9000, 4500]</code></pre>
+<p>6장과 같은 62건, 549,500원입니다. 다르면 파일을 고치지 않았는지
+확인하세요.</p>
+<h3 id="선형-탐색-앞에서부터-하나씩">선형 탐색: 앞에서부터 하나씩</h3>
+<p>앞에서부터 하나씩 비교하며 찾는 방법을 <strong>선형
+탐색</strong>이라고 합니다. 7.1에서 걸음을 센 방법입니다. 이번에는 찾은
+<strong>위치</strong>와 걸음 수를 함께 돌려줍니다.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_linear_position(values, target):</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(values)):</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>        steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> values[i] <span class="op">==</span> target:</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> i, steps</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, steps</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> target <span class="kw">in</span> [<span class="st">&quot;2026-11-02&quot;</span>, <span class="st">&quot;2026-11-30&quot;</span>, <span class="st">&quot;2026-11-19&quot;</span>]:</span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(target, get_linear_position(dates, target))</span></code></pre></div>
+<pre class="text"><code>2026-11-02 (1, 2)
+2026-11-30 (60, 61)
+2026-11-19 (None, 62)</code></pre>
+<p><code>range(len(values))</code>는 0부터 마지막 인덱스까지를 차례로
+줍니다. 값과 함께 위치가 필요할 때 씁니다.</p>
+<p>11월 19일에는 기록이 없습니다. 그래서 62건을 모두 보고 나서
+<code>None</code>을 돌려주었습니다. 11월 30일은 두 건인데, 먼저 만난
+앞의 것을 찾았습니다.</p>
+<h3 id="이진-탐색-절반씩-버리기">이진 탐색: 절반씩 버리기</h3>
+<p>날짜는 이미 순서대로 놓여 있습니다. 순서를 알면 모두 볼 필요가
+없습니다. <strong>가운데 값을 보고 절반을 버리는</strong> 일을
+되풀이하는 방법을 <strong>이진 탐색</strong>이라고 합니다. 숫자 맞히기와
+같은 방법입니다.</p>
+<p>찾을 범위를 변수 두 개로 나타냅니다. <code>lo</code>는 범위의
+시작이고, <code>hi</code>는 범위의 끝 <strong>바로 다음</strong>입니다.
+슬라이싱 <code>values[lo:hi]</code>와 같은 뜻입니다. 코드를 보기 전에
+<code>[3, 8, 12, 20, 25, 31, 40]</code>에서 25를 찾는 과정을 따라가
+봅니다.</p>
+<table>
+<thead>
+<tr>
+<th>걸음</th>
+<th><code>lo</code></th>
+<th><code>hi</code></th>
+<th>남은 범위</th>
+<th><code>mid</code></th>
+<th>가운데 값</th>
+<th>할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>3, 8, 12, 20, 25, 31, 40</td>
+<td>3</td>
+<td>20</td>
+<td>25보다 작다. 20까지 버린다</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>7</td>
+<td>25, 31, 40</td>
+<td>5</td>
+<td>31</td>
+<td>25보다 크다. 31부터 버린다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>25</td>
+<td>4</td>
+<td>25</td>
+<td>찾았다</td>
+</tr>
+</tbody>
+</table>
+<p><code>mid</code>는 가운데 위치이며 <code>(lo + hi) // 2</code>로
+구합니다. 인덱스는 정수여야 하므로 <code>/</code>가 아니라
+<code>//</code>를 씁니다. 표를 코드로 옮깁니다.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_binary_position(values, target):</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    steps <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    lo <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    hi <span class="op">=</span> <span class="bu">len</span>(values)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> lo <span class="op">&lt;</span> hi:</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>        steps <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        mid <span class="op">=</span> (lo <span class="op">+</span> hi) <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> values[mid] <span class="op">==</span> target:</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> mid, steps</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> values[mid] <span class="op">&lt;</span> target:</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>            lo <span class="op">=</span> mid <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>            hi <span class="op">=</span> mid</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, steps</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>small <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">20</span>, <span class="dv">25</span>, <span class="dv">31</span>, <span class="dv">40</span>]</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_binary_position(small, <span class="dv">25</span>))</span></code></pre></div>
+<pre class="text"><code>(4, 3)</code></pre>
+<ul>
+<li>가운데 값이 찾는 값보다 작으면 왼쪽 절반에는 답이 없습니다.
+<code>lo</code>를 <code>mid</code>의 다음 칸으로 옮깁니다.</li>
+<li>가운데 값이 더 크면 오른쪽 절반을 버립니다. <code>hi</code>는 범위에
+들어가지 않는 자리이므로 <code>mid</code>를 그대로 넣습니다.</li>
+<li><code>lo</code>와 <code>hi</code>가 같아지면 남은 값이 없습니다.
+반복이 끝나고 <code>None</code>을 돌려줍니다.</li>
+</ul>
+<h3 id="실습-이진-탐색-시험하기">실습: 이진 탐색 시험하기</h3>
+<p>이진 탐색은 짧지만 경계를 틀리기 쉽습니다. 경험 많은 프로그래머도
+자주 틀린다고 알려져 있습니다. 답을 아는 값으로 꼭 시험합니다.</p>
+<p><strong>1. 모든 값과 없는 값을 찾습니다.</strong> 첫 줄에 0부터 6까지
+차례로 나오고, 둘째 줄이 모두 <code>None</code>이면 맞습니다. 없는 값은
+가장 작은 값보다 작은 1, 사이에 있는 10, 가장 큰 값보다 큰 50입니다.
+마지막 줄은 빈 리스트와 원소가 하나인 리스트입니다.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([get_binary_position(small, value)[<span class="dv">0</span>] <span class="cf">for</span> value <span class="kw">in</span> small])</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([get_binary_position(small, value)[<span class="dv">0</span>] <span class="cf">for</span> value <span class="kw">in</span> [<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">50</span>]])</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_binary_position([], <span class="dv">3</span>), get_binary_position([<span class="dv">3</span>], <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>[0, 1, 2, 3, 4, 5, 6]
+[None, None, None]
+(None, 0) (0, 1)</code></pre>
+<p>함수가 <code>(위치, 걸음 수)</code>를 돌려주므로 <code>[0]</code>을
+붙여 위치만 꺼냈습니다.</p>
+<p><strong>2. 한 달 기록에서 날짜를 찾습니다.</strong>
+<code>2026-11-02</code>처럼 월과 일을 두 자리로 맞춰 적은 날짜는,
+문자열로 비교해도 날짜 순서와 같습니다. 선형 탐색과 걸음 수를
+비교하세요.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> target <span class="kw">in</span> [<span class="st">&quot;2026-11-02&quot;</span>, <span class="st">&quot;2026-11-30&quot;</span>, <span class="st">&quot;2026-11-19&quot;</span>]:</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(target, get_linear_position(dates, target)[<span class="dv">1</span>], get_binary_position(dates, target)[<span class="dv">1</span>])</span></code></pre></div>
+<pre class="text"><code>2026-11-02 2 4
+2026-11-30 61 5
+2026-11-19 62 6</code></pre>
+<p>기록이 없는 19일을 확인하는 데 62걸음과 6걸음입니다. 앞쪽에 있는 11월
+2일은 선형 탐색이 더 빨리 찾았습니다. 늘 이진 탐색이 이기는 것은
+아닙니다.</p>
+<p><strong>3. 100만 개에서 비교합니다.</strong> 이진 탐색은 몇 걸음일지
+7.1의 결과로 짐작해 보세요. 1,000개에 10걸음이었습니다.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>big_numbers <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1000000</span>))</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;선형 탐색 </span><span class="sc">{</span>get_linear_position(big_numbers, <span class="op">-</span><span class="dv">1</span>)[<span class="dv">1</span>]<span class="sc">:,}</span><span class="ss">걸음&quot;</span>)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;이진 탐색 </span><span class="sc">{</span>get_binary_position(big_numbers, <span class="op">-</span><span class="dv">1</span>)[<span class="dv">1</span>]<span class="sc">:,}</span><span class="ss">걸음&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>선형 탐색 1,000,000걸음
+이진 탐색 20걸음</code></pre>
+<blockquote>
+<p><strong>알아 두기</strong>: 같은 날짜가 여러 건이면 우리가 만든 이진
+탐색은 그 가운데 하나를 찾습니다. 첫 건이라는 보장은 없습니다.</p>
+</blockquote>
+<h3 id="실습-정렬되지-않은-자료에-쓰면">실습: 정렬되지 않은 자료에
+쓰면</h3>
+<p>날짜와 달리 금액은 순서대로 놓여 있지 않습니다. 5일에 낸 음악 구독료
+10,900원을 두 방법으로 찾습니다. 결과를 예상해 보세요.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;선형 탐색&quot;</span>, get_linear_position(amounts, <span class="dv">10900</span>))</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;이진 탐색&quot;</span>, get_binary_position(amounts, <span class="dv">10900</span>))</span></code></pre></div>
+<pre class="text"><code>선형 탐색 (8, 9)
+이진 탐색 (None, 6)</code></pre>
+<p>이진 탐색은 분명히 있는 값을 <strong>없다고 답했습니다</strong>.
+오류도 나지 않았습니다. 정렬되지 않은 자료에서는 버린 절반에 답이 있을
+수 있습니다.</p>
+<p>정렬한 새 리스트에서 찾으면 어떨까요?</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>sorted_amounts <span class="op">=</span> <span class="bu">sorted</span>(amounts)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sorted_amounts[:<span class="dv">3</span>])</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_binary_position(sorted_amounts, <span class="dv">10900</span>))</span></code></pre></div>
+<pre class="text"><code>[1600, 1600, 1600]
+(44, 6)</code></pre>
+<p>이번에는 찾았습니다. 다만 이 위치는 <strong>정렬한
+리스트에서의</strong> 위치입니다. 원래 기록의 몇 번째인지는 알 수
+없습니다.</p>
+<p>이진 탐색은 정렬을 해 주지 않습니다. <strong>정렬된 자료</strong>가
+미리 있어야 합니다. 한 번 찾으려고 정렬부터 하면 선형 탐색보다 일이
+많습니다. 어떤 방법을 쓸지는 이렇게 고릅니다.</p>
+<table>
+<thead>
+<tr>
+<th>상황</th>
+<th>알맞은 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자료가 적거나 한 번만 찾는다</td>
+<td>선형 탐색</td>
+</tr>
+<tr>
+<td>같은 자료에 &quot;있나, 없나&quot;를 여러 번 묻는다</td>
+<td>집합이나 딕셔너리로 바꿔 <code>in</code></td>
+</tr>
+<tr>
+<td>이미 정렬된 큰 자료에서 찾는다</td>
+<td>이진 탐색</td>
+</tr>
+</tbody>
+</table>
+<p>실제 프로그램에서는 이진 탐색을 직접 만들기보다 표준 라이브러리의
+<code>bisect</code> 모듈을 쓰기도 합니다. 여기서는 이름만 알아
+두세요.</p>
+<h3 id="sorted와-key-무엇으로-늘어놓을까"><code>sorted()</code>와
+<code>key</code>: 무엇으로 늘어놓을까</h3>
+<p>3.1의 <code>sorted()</code>에 4.2에서 배운 <code>key=</code>를 더하면
+기록을 통째로 정렬할 수 있습니다. <code>key=</code>에는 <strong>비교할
+값을 꺼내는 함수</strong>를 넘깁니다. 기록 네 건으로 연습합니다.</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>sample_records <span class="op">=</span> [</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-02&quot;</span>, <span class="st">&quot;식비&quot;</span>, <span class="st">&quot;점심&quot;</span>, <span class="dv">9000</span>),</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-03&quot;</span>, <span class="st">&quot;식비&quot;</span>, <span class="st">&quot;저녁&quot;</span>, <span class="dv">12000</span>),</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-06&quot;</span>, <span class="st">&quot;카페&quot;</span>, <span class="st">&quot;커피&quot;</span>, <span class="dv">4500</span>),</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-11&quot;</span>, <span class="st">&quot;식비&quot;</span>, <span class="st">&quot;점심&quot;</span>, <span class="dv">9000</span>),</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="kw">in</span> <span class="bu">sorted</span>(sample_records, key<span class="op">=</span><span class="kw">lambda</span> record: record[<span class="dv">3</span>], reverse<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(record)</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-03&#39;, &#39;식비&#39;, &#39;저녁&#39;, 12000)
+(&#39;2026-11-02&#39;, &#39;식비&#39;, &#39;점심&#39;, 9000)
+(&#39;2026-11-11&#39;, &#39;식비&#39;, &#39;점심&#39;, 9000)
+(&#39;2026-11-06&#39;, &#39;카페&#39;, &#39;커피&#39;, 4500)</code></pre>
+<p>금액으로 비교했지만 결과는 <strong>기록 전체</strong>입니다.
+<code>reverse=True</code>는 큰 것부터 늘어놓습니다. 원래 리스트의 순서는
+바뀌지 않습니다.</p>
+<p>9,000원이 두 건입니다. 원래 앞에 있던 2일의 기록이 결과에서도 앞에
+있습니다. Python의 정렬은 비교하는 값이 같으면 <strong>원래 순서를
+지킵니다</strong>. 이런 정렬을 <strong>안정 정렬</strong>이라고
+합니다.</p>
+<h3 id="실습-지출-상위-5개-고르기">실습: 지출 상위 5개 고르기</h3>
+<p><strong>1. 금액이 큰 것부터 <code>count</code>건을 돌려주는 함수
+<code>get_top_records(some_records, count=5)</code>를 만듭니다.</strong>
+정렬한 다음 3.1의 슬라이싱으로 앞부분만 꺼냅니다. 먼저
+<code>sample_records</code>에서 두 건을 골라 시험하세요. 저녁 12,000원,
+2일의 점심 9,000원이 나와야 합니다.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb41"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_top_records(some_records, count<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>    ordered <span class="op">=</span> <span class="bu">sorted</span>(some_records, key<span class="op">=</span><span class="kw">lambda</span> record: record[<span class="dv">3</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ordered[:count]</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="kw">in</span> get_top_records(sample_records, <span class="dv">2</span>):</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(record)</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-03&#39;, &#39;식비&#39;, &#39;저녁&#39;, 12000)
+(&#39;2026-11-02&#39;, &#39;식비&#39;, &#39;점심&#39;, 9000)</code></pre>
+</details>
+
+<p><strong>2. 한 달 기록에서 상위 5개를 고릅니다.</strong> 1번의 함수를
+만들었거나 완성 코드를 실행했어야 이어집니다. 실행하기 전에 어떤 지출이
+나올지 짐작해 보세요. 순위는 <code>rank</code> 변수로 붙입니다.</p>
+<div class="sourceCode" id="cb43"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>rank <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> date, category, item, amount <span class="kw">in</span> get_top_records(records):</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>rank<span class="sc">}</span><span class="ss">위 </span><span class="sc">{</span>amount<span class="sc">:&gt;6,}</span><span class="ss">원 </span><span class="sc">{</span>date<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>category<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>item<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    rank <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div>
+<details>
+<summary>출력 확인하기</summary>
+
+<pre class="text"><code>1위 47,000원 2026-11-21 쇼핑 운동화
+2위 40,000원 2026-11-14 여가 연극
+3위 29,000원 2026-11-07 쇼핑 티셔츠
+4위 26,300원 2026-11-08 식비 장보기
+5위 24,800원 2026-11-22 식비 장보기</code></pre>
+</details>
+
+<p><strong>3. 다른 방법으로 확인합니다.</strong> 1위는
+<code>max()</code>로 구한 것과 같아야 합니다. 기록이 다섯 건보다 적어도
+오류가 없는지도 봅니다.</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_top_records(records)[<span class="dv">0</span>] <span class="op">==</span> <span class="bu">max</span>(records, key<span class="op">=</span><span class="kw">lambda</span> record: record[<span class="dv">3</span>]))</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(get_top_records(sample_records)))</span></code></pre></div>
+<pre class="text"><code>True
+4</code></pre>
+<p>슬라이싱은 끝이 넘어가도 있는 만큼만 꺼냅니다. 그래서 네 건만
+나왔습니다.</p>
+<h3 id="선택-실습-금액을-문자열로-두고-정렬하면">(선택) 실습: 금액을
+문자열로 두고 정렬하면</h3>
+<p><code>int()</code>로 바꾸지 않고 정렬하면 어떻게 될까요?</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>([<span class="st">&quot;9000&quot;</span>, <span class="st">&quot;47000&quot;</span>, <span class="st">&quot;13000&quot;</span>], reverse<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>([<span class="dv">9000</span>, <span class="dv">47000</span>, <span class="dv">13000</span>], reverse<span class="op">=</span><span class="va">True</span>))</span></code></pre></div>
+<pre class="text"><code>[&#39;9000&#39;, &#39;47000&#39;, &#39;13000&#39;]
+[47000, 13000, 9000]</code></pre>
+<p>문자열은 첫 글자부터 비교하므로 <code>&quot;9000&quot;</code>이
+<code>&quot;47000&quot;</code>보다 앞에 옵니다. 오류가 나지 않으니 상위 5개가
+이상하면 자료형부터 확인하세요. 우리 기록은
+<code>get_record()</code>에서 이미 정수로 바꿨습니다.</p>
+<h3 id="선택-기준-두-개로-정렬하기">(선택) 기준 두 개로 정렬하기</h3>
+<p><code>key=</code>의 함수가 튜플을 돌려주면 앞의 값부터 비교하고,
+같으면 다음 값을 비교합니다. 분류의 글자 순서로 묶고, 같은 분류 안에서는
+금액이 큰 것부터 늘어놓습니다. 숫자 앞에 <code>-</code>를 붙이면 큰 값이
+앞에 옵니다.</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="kw">in</span> <span class="bu">sorted</span>(sample_records, key<span class="op">=</span><span class="kw">lambda</span> record: (record[<span class="dv">1</span>], <span class="op">-</span>record[<span class="dv">3</span>])):</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(record)</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-03&#39;, &#39;식비&#39;, &#39;저녁&#39;, 12000)
+(&#39;2026-11-02&#39;, &#39;식비&#39;, &#39;점심&#39;, 9000)
+(&#39;2026-11-11&#39;, &#39;식비&#39;, &#39;점심&#39;, 9000)
+(&#39;2026-11-06&#39;, &#39;카페&#39;, &#39;커피&#39;, 4500)</code></pre>
+<h3 id="탐색과-정렬에서-만나는-문제">탐색과 정렬에서 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>생기는 일</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정렬되지 않은 자료에 이진 탐색을 썼다</td>
+<td>있는 값도 없다고 답할 수 있다</td>
+<td>선형 탐색을 쓰거나 먼저 정렬한다</td>
+</tr>
+<tr>
+<td><code>lo = mid + 1</code>을 <code>lo = mid</code>로 적었다</td>
+<td>범위가 줄지 않아 끝나지 않을 수 있다</td>
+<td>실행 중단 버튼으로 멈추고 <code>+ 1</code>을 넣는다</td>
+</tr>
+<tr>
+<td><code>while lo &lt;= hi</code>로 적었다</td>
+<td>없는 값을 찾을 때 끝나지 않거나, 가장 큰 값보다 큰 값이면
+<code>IndexError: list index out of range</code>가 난다</td>
+<td>멈추지 않으면 실행 중단 버튼을 누른다. <code>hi</code>가 끝의
+다음이면 <code>lo &lt; hi</code>로 적는다</td>
+</tr>
+<tr>
+<td><code>mid = (lo + hi) / 2</code>로 적었다</td>
+<td><code>TypeError: list indices must be integers or slices, not float</code></td>
+<td><code>//</code>를 쓴다</td>
+</tr>
+<tr>
+<td><code>top = records.sort()</code>로 적고 <code>top[:5]</code>를
+했다</td>
+<td><code>TypeError: &#39;NoneType&#39; object is not subscriptable</code></td>
+<td><code>sorted(records, ...)</code>를 쓴다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-스택과-큐-list와-collectionsdeque-실습">7.3 스택과 큐:
+<code>list</code>와 <code>collections.deque</code> [실습]</h2>
+<p><code>ch07.ipynb</code>에 이어서 작성합니다. 여러 개를 모아 두었다가
+하나씩 꺼낼 때, <strong>어느 쪽에서 꺼내는지</strong>에 따라 두 가지로
+나눕니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>스택</th>
+<th>큐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>꺼내는 순서</td>
+<td><strong>마지막에</strong> 넣은 것부터</td>
+<td><strong>먼저</strong> 넣은 것부터</td>
+</tr>
+<tr>
+<td>비유</td>
+<td>쌓아 둔 쟁반</td>
+<td>줄 서서 기다리는 사람들</td>
+</tr>
+<tr>
+<td>생활 속 예</td>
+<td>실행 취소, 뒤로 가기</td>
+<td>번호표, 인쇄를 기다리는 문서</td>
+</tr>
+</tbody>
+</table>
+<h3 id="스택-리스트의-append와-pop">스택: 리스트의
+<code>append()</code>와 <code>pop()</code></h3>
+<p>리스트는 끝에 넣는 <code>append()</code>와 끝에서 꺼내는
+<code>pop()</code>이 있어 그대로 스택으로 쓸 수 있습니다. 메모장의 실행
+취소를 흉내 냅니다.</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>actions <span class="op">=</span> []</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> action <span class="kw">in</span> [<span class="st">&quot;제목 쓰기&quot;</span>, <span class="st">&quot;날짜 쓰기&quot;</span>, <span class="st">&quot;사진 넣기&quot;</span>]:</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    actions.append(action)</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(actions)</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;취소:&quot;</span>, actions.pop())</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;취소:&quot;</span>, actions.pop())</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(actions)</span></code></pre></div>
+<pre class="text"><code>[&#39;제목 쓰기&#39;, &#39;날짜 쓰기&#39;, &#39;사진 넣기&#39;]
+취소: 사진 넣기
+취소: 날짜 쓰기
+[&#39;제목 쓰기&#39;]</code></pre>
+<p>마지막에 한 일부터 취소됩니다. 처음에 한 &quot;제목 쓰기&quot;가 가장 나중까지
+남았습니다. 리스트를 만드는 줄과 꺼내는 줄을 같은 셀에 두었으므로 다시
+실행해도 결과가 같습니다.</p>
+<h3 id="큐-deque의-append와-popleft">큐: <code>deque</code>의
+<code>append()</code>와 <code>popleft()</code></h3>
+<p>큐는 뒤에 넣고 <strong>앞에서</strong> 꺼냅니다. 이럴 때는 표준
+라이브러리 <code>collections</code> 모듈의 <code>deque</code>(데크)를
+씁니다. 양쪽 끝에서 넣고 꺼낼 수 있는 자료구조입니다.</p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span></code></pre></div>
+<p>가게에서 번호표를 뽑고 기다리는 손님을 차례로 부릅니다.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>waiting <span class="op">=</span> deque()</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ticket <span class="kw">in</span> [<span class="st">&quot;1번&quot;</span>, <span class="st">&quot;2번&quot;</span>, <span class="st">&quot;3번&quot;</span>]:</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>    waiting.append(ticket)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(waiting)</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="bu">len</span>(waiting) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;호출:&quot;</span>, waiting.popleft(), <span class="st">&quot;남은 사람&quot;</span>, <span class="bu">len</span>(waiting))</span></code></pre></div>
+<pre class="text"><code>deque([&#39;1번&#39;, &#39;2번&#39;, &#39;3번&#39;])
+호출: 1번 남은 사람 2
+호출: 2번 남은 사람 1
+호출: 3번 남은 사람 0</code></pre>
+<p><code>popleft()</code>는 맨 왼쪽, 곧 가장 먼저 들어온 값을 꺼냅니다.
+출력하면 <code>deque([...])</code> 모양으로 보입니다.
+<code>deque([1, 2, 3])</code>처럼 리스트를 넣어 만들 수도 있습니다.</p>
+<p>꺼낼 때마다 개수가 줄어드는 반복에는 <code>for</code>보다
+<code>while</code>이 알맞습니다. 조건 <code>len(waiting) &gt; 0</code>은
+<code>while waiting:</code>으로 줄여 쓸 수 있습니다. 비어 있으면 거짓,
+하나라도 있으면 참입니다. 이제부터는 줄여 쓰겠습니다.</p>
+<h3 id="리스트의-pop0으로-하면">리스트의 <code>pop(0)</code>으로
+하면</h3>
+<p>리스트에서도 <code>pop(0)</code>으로 맨 앞을 꺼낼 수 있습니다. 결과는
+같습니다. 하지만 하는 일이 다릅니다. 리스트에서 맨 앞을 꺼내면 뒤의
+원소를 <strong>모두 한 칸씩</strong> 앞으로 옮깁니다.
+<code>deque</code>는 옮기지 않습니다.</p>
+<p>모두 꺼내는 시간을 비교합니다. 4만 개와 8만 개로 재며, 몇 초쯤 걸릴
+수 있습니다.</p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_list_ms(size):</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>    line <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(size))</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> line:</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>        line.pop(<span class="dv">0</span>)</span>
+<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> time.perf_counter()</span>
+<span id="cb56-7"><a href="#cb56-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (end <span class="op">-</span> start) <span class="op">*</span> <span class="dv">1000</span></span>
+<span id="cb56-8"><a href="#cb56-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-9"><a href="#cb56-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_deque_ms(size):</span>
+<span id="cb56-10"><a href="#cb56-10" aria-hidden="true" tabindex="-1"></a>    line <span class="op">=</span> deque(<span class="bu">range</span>(size))</span>
+<span id="cb56-11"><a href="#cb56-11" aria-hidden="true" tabindex="-1"></a>    start <span class="op">=</span> time.perf_counter()</span>
+<span id="cb56-12"><a href="#cb56-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> line:</span>
+<span id="cb56-13"><a href="#cb56-13" aria-hidden="true" tabindex="-1"></a>        line.popleft()</span>
+<span id="cb56-14"><a href="#cb56-14" aria-hidden="true" tabindex="-1"></a>    end <span class="op">=</span> time.perf_counter()</span>
+<span id="cb56-15"><a href="#cb56-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (end <span class="op">-</span> start) <span class="op">*</span> <span class="dv">1000</span></span>
+<span id="cb56-16"><a href="#cb56-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb56-17"><a href="#cb56-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> size <span class="kw">in</span> [<span class="dv">40000</span>, <span class="dv">80000</span>]:</span>
+<span id="cb56-18"><a href="#cb56-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>size<span class="sc">:,}</span><span class="ss">개 리스트 </span><span class="sc">{</span>get_list_ms(size)<span class="sc">:.1f}</span><span class="ss">밀리초, deque </span><span class="sc">{</span>get_deque_ms(size)<span class="sc">:.1f}</span><span class="ss">밀리초&quot;</span>)</span></code></pre></div>
+<p>실행할 때마다 다릅니다. 다음은 한 PC에서 나온 예입니다.</p>
+<pre class="text"><code>40,000개 리스트 119.5밀리초, deque 1.0밀리초
+80,000개 리스트 488.7밀리초, deque 2.0밀리초</code></pre>
+<p>자료가 2배가 되자 리스트는 약 4배, <code>deque</code>는 약 2배가
+되었습니다. 리스트는 꺼낼 때마다 남은 원소를 옮기므로 전체로는
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>,
+<code>deque</code>는
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>입니다.
+배수는 PC와 크기에 따라 달라질 수 있습니다. 몇십 개라면
+<code>pop(0)</code>도 틀린 코드는 아닙니다. 계속 쌓이고 꺼내는 자료라면
+<code>deque</code>를 씁니다.</p>
+<h3 id="실습-들어온-순서대로-명령-처리하기">실습: 들어온 순서대로 명령
+처리하기</h3>
+<p>가상의 방 온도 조절기에 명령을 보낸다고 해 보겠습니다. 명령이
+한꺼번에 여러 개 들어오면 큐에 넣어 두고 차례로 처리합니다. 명령 하나는
+딕셔너리로 적습니다.</p>
+<p><strong>1. 명령 세 개를 넣고 처리합니다.</strong> 마지막 온도는 몇
+도가 될까요?</p>
+<div class="sourceCode" id="cb58"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>commands <span class="op">=</span> deque()</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>commands.append({<span class="st">&quot;name&quot;</span>: <span class="st">&quot;온도&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="dv">24</span>})</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>commands.append({<span class="st">&quot;name&quot;</span>: <span class="st">&quot;바람&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="st">&quot;약&quot;</span>})</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>commands.append({<span class="st">&quot;name&quot;</span>: <span class="st">&quot;온도&quot;</span>, <span class="st">&quot;value&quot;</span>: <span class="dv">21</span>})</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>heater <span class="op">=</span> {<span class="st">&quot;온도&quot;</span>: <span class="dv">18</span>, <span class="st">&quot;바람&quot;</span>: <span class="st">&quot;꺼짐&quot;</span>}</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> commands:</span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>    command <span class="op">=</span> commands.popleft()</span>
+<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>    heater[command[<span class="st">&quot;name&quot;</span>]] <span class="op">=</span> command[<span class="st">&quot;value&quot;</span>]</span>
+<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;처리: </span><span class="sc">{</span>command[<span class="st">&#39;name&#39;</span>]<span class="sc">}</span><span class="ss"> → </span><span class="sc">{</span>command[<span class="st">&#39;value&#39;</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(heater)</span></code></pre></div>
+<pre class="text"><code>처리: 온도 → 24
+처리: 바람 → 약
+처리: 온도 → 21
+{&#39;온도&#39;: 21, &#39;바람&#39;: &#39;약&#39;}</code></pre>
+<p>사람이 24도로 했다가 21도로 바꿨습니다. 들어온 순서대로 처리했으므로
+마지막 뜻인 21도가 남았습니다. f-string 안에서 키를 적을 때는 바깥의
+큰따옴표와 헷갈리지 않게 작은따옴표를 썼습니다.</p>
+<p><strong>2. <code>popleft()</code>를 <code>pop()</code>으로 바꿔
+실행합니다.</strong> 큐가 스택이 됩니다. 온도는 몇 도가 되나요?
+확인했으면 <code>popleft()</code>로 되돌리고 다시 실행합니다.</p>
+<details>
+<summary>답 확인하기</summary>
+
+<p>24도가 됩니다. 나중에 들어온 21도를 먼저 처리하고, 처음의 24도를
+마지막에 처리하기 때문입니다. 오류 없이 틀린 결과가 나옵니다. 명령처럼
+<strong>순서에 뜻이 있는 일</strong>은 큐로 처리합니다.</p>
+</details>
+
+<p><strong>3. (선택) 처리하는 동안에도 명령이 들어옵니다.</strong> 받는
+일은 <code>append()</code>만 하고, 처리하는 일은
+<code>popleft()</code>만 합니다. 1분마다 새 주문을 받고 하나씩 처리하는
+카페입니다. <code>arrivals</code>에는 1분마다 들어온 주문을
+적었습니다.</p>
+<div class="sourceCode" id="cb60"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>arrivals <span class="op">=</span> [[<span class="st">&quot;커피&quot;</span>, <span class="st">&quot;차&quot;</span>], [<span class="st">&quot;케이크&quot;</span>], [], [<span class="st">&quot;커피&quot;</span>]]</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>orders <span class="op">=</span> deque()</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>minute <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> new_orders <span class="kw">in</span> arrivals:</span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> order <span class="kw">in</span> new_orders:</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>        orders.append(order)</span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> orders:</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>minute<span class="sc">}</span><span class="ss">분 </span><span class="sc">{</span>orders<span class="sc">.</span>popleft()<span class="sc">}</span><span class="ss"> 완성, 기다리는 주문 </span><span class="sc">{</span><span class="bu">list</span>(orders)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>    minute <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div>
+<pre class="text"><code>1분 커피 완성, 기다리는 주문 [&#39;차&#39;]
+2분 차 완성, 기다리는 주문 [&#39;케이크&#39;]
+3분 케이크 완성, 기다리는 주문 []
+4분 커피 완성, 기다리는 주문 []</code></pre>
+<p>새 주문이 없는 3분에도 기다리던 주문을 처리했습니다. 이렇게 큐는 받는
+속도와 처리하는 속도가 다를 때 사이에서 기다리는 자리가 됩니다.</p>
+<h3 id="비어-있는데-꺼내면">비어 있는데 꺼내면</h3>
+<p>빈 스택이나 큐에서 꺼내면 6.1에서 본 <code>IndexError</code>가
+납니다. 리스트와 <code>deque</code>의 설명은 조금 다릅니다.</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> empty <span class="kw">in</span> [[], deque()]:</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>        empty.pop()</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">IndexError</span> <span class="im">as</span> e:</span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;이유:&quot;</span>, e)</span></code></pre></div>
+<pre class="text"><code>이유: pop from empty list
+이유: pop from an empty deque</code></pre>
+<p>앞의 예제처럼 <code>while</code>이나 <code>if</code>로 비어 있는지
+먼저 확인하면 이 예외를 막을 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>마지막 줄</th>
+<th>원인</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IndexError: pop from an empty deque</code></td>
+<td>빈 <code>deque</code>에서 꺼냈다</td>
+<td><code>while waiting:</code>이나 <code>if waiting:</code>으로
+확인한다</td>
+</tr>
+<tr>
+<td><code>RuntimeError: deque mutated during iteration</code></td>
+<td><code>for</code>로 도는 중에 같은 <code>deque</code>에서 꺼내거나
+넣었다</td>
+<td><code>while waiting:</code>으로 바꾼다</td>
+</tr>
+<tr>
+<td><code>TypeError: sequence index must be integer, not &#39;slice&#39;</code></td>
+<td><code>waiting[:3]</code>처럼 <code>deque</code>에 슬라이싱을
+썼다</td>
+<td><code>list(waiting)[:3]</code>으로 적는다</td>
+</tr>
+<tr>
+<td><code>NameError: name &#39;deque&#39; is not defined</code></td>
+<td><code>from collections import deque</code>를 실행하지 않았다</td>
+<td><code>import</code> 셀을 실행한다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="74-순환-버퍼와-이동-평균-dequemaxlen로-최근-온도-값-유지하기-실습">7.4
+순환 버퍼와 이동 평균: <code>deque(maxlen=...)</code>로 최근 온도 값
+유지하기 [실습]</h2>
+<p><code>ch07.ipynb</code>에 이어서 작성합니다. 이제 5장과 6장에서 다룬
+방의 온도로 넘어갑니다. 값은 모두 가상이고, 5분마다 한 번씩 잰 것으로
+정합니다.</p>
+<h3 id="순환-버퍼-최근-값만-남기기">순환 버퍼: 최근 값만 남기기</h3>
+<p>온도를 하루 종일 재면 값이 계속 쌓입니다. 지금 상태를 알려면 최근 몇
+개면 충분합니다. 정해진 개수만 담고, 가득 차면 <strong>가장 오래된
+값부터 새 값으로 바꾸는</strong> 저장 공간을 <strong>순환
+버퍼</strong>라고 합니다. 의자가 세 개인 대기실에서, 새 사람이 오면 가장
+오래 앉은 사람이 일어나는 것과 같습니다.</p>
+<p><code>deque</code>를 만들 때 <code>maxlen=</code>으로 최대 개수를
+정하면 됩니다. 넷째 온도를 넣으면 어떻게 될지 예상하고 실행하세요.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>recent <span class="op">=</span> deque(maxlen<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> temp <span class="kw">in</span> [<span class="fl">20.5</span>, <span class="fl">20.7</span>, <span class="fl">21.0</span>, <span class="fl">21.4</span>, <span class="fl">21.9</span>]:</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>    recent.append(temp)</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">list</span>(recent))</span></code></pre></div>
+<pre class="text"><code>[20.5]
+[20.5, 20.7]
+[20.5, 20.7, 21.0]
+[20.7, 21.0, 21.4]
+[21.0, 21.4, 21.9]</code></pre>
+<p>넷째 값 21.4가 들어오자 가장 오래된 20.5가 빠졌습니다. 오류도 없고,
+지우는 코드도 적지 않았습니다. 리스트로 만들려면 개수를 확인하고
+<code>pop(0)</code>을 하는 코드가 따로 필요합니다.</p>
+<h3 id="이동-평균-최근-값들의-평균">이동 평균: 최근 값들의 평균</h3>
+<p>온도 센서의 값은 방의 온도가 그대로여도 조금씩 흔들립니다. 값 하나만
+보면 온도가 오르는 중인지 잠깐 흔들린 것인지 알기 어렵습니다. 그래서
+<strong>최근 몇 개의 평균</strong>을 봅니다. 새 값이 들어올 때마다
+평균을 내는 범위가 한 칸씩 옮겨 가므로 <strong>이동 평균</strong>이라고
+합니다. 평균에 넣는 개수를 <strong>창 크기</strong>라고
+부르겠습니다.</p>
+<div class="sourceCode" id="cb66"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_moving_averages(temps, size):</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    recent <span class="op">=</span> deque(maxlen<span class="op">=</span>size)</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>    averages <span class="op">=</span> []</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> temp <span class="kw">in</span> temps:</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>        recent.append(temp)</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>        averages.append(<span class="bu">sum</span>(recent) <span class="op">/</span> <span class="bu">len</span>(recent))</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> averages</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_moving_averages([<span class="dv">20</span>, <span class="dv">22</span>, <span class="dv">24</span>, <span class="dv">26</span>], <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>[20.0, 21.0, 22.0, 24.0]</code></pre>
+<p>손으로 확인해 봅니다.</p>
+<table>
+<thead>
+<tr>
+<th>새 값</th>
+<th><code>recent</code></th>
+<th>계산</th>
+<th>평균</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>20</td>
+<td>20 ÷ 1</td>
+<td>20.0</td>
+</tr>
+<tr>
+<td>22</td>
+<td>20, 22</td>
+<td>42 ÷ 2</td>
+<td>21.0</td>
+</tr>
+<tr>
+<td>24</td>
+<td>20, 22, 24</td>
+<td>66 ÷ 3</td>
+<td>22.0</td>
+</tr>
+<tr>
+<td>26</td>
+<td>22, 24, 26</td>
+<td>72 ÷ 3</td>
+<td>24.0</td>
+</tr>
+</tbody>
+</table>
+<p>창 크기 <code>size</code>가 아니라
+<strong><code>len(recent)</code>로</strong> 나눕니다. 처음에는 값이 세
+개가 되지 않기 때문입니다. <code>size</code>로 나누면 첫 평균이 20 ÷ 3,
+곧 6.7도가 됩니다. 한 개만 있어도 평균을 낼 수 있지만, 처음 몇 개는 적은
+값으로 구한 것이라 흔들림이 덜 줄어듭니다.</p>
+<p><code>recent</code>를 함수 안에서 새로 만들었으므로, 여러 번 불러도
+앞의 값이 섞이지 않습니다.</p>
+<h3 id="실습-1단계-흔들리는-온도에-써-보기">실습 1단계: 흔들리는 온도에
+써 보기</h3>
+<p><strong>1. 원래 값과 이동 평균을 나란히 출력하는 함수를
+만듭니다.</strong> 앞의 여섯 번은 21도쯤에서 흔들리고, 뒤의 여섯 번은
+난방을 켜서 23도쯤이 된 가상의 기록입니다.</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_averages(temps, averages):</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temps)):</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>temps[i]<span class="sc">:.1f}</span><span class="ss"> → </span><span class="sc">{</span>averages[i]<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>room_temps <span class="op">=</span> [<span class="fl">21.0</span>, <span class="fl">21.4</span>, <span class="fl">20.8</span>, <span class="fl">21.2</span>, <span class="fl">20.9</span>, <span class="fl">21.3</span>, <span class="fl">23.1</span>, <span class="fl">22.7</span>, <span class="fl">23.2</span>, <span class="fl">22.8</span>, <span class="fl">23.1</span>, <span class="fl">22.9</span>]</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>show_averages(room_temps, get_moving_averages(room_temps, <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>21.0 → 21.0
+21.4 → 21.2
+20.8 → 21.1
+21.2 → 21.1
+20.9 → 21.0
+21.3 → 21.1
+23.1 → 21.8
+22.7 → 22.4
+23.2 → 23.0
+22.8 → 22.9
+23.1 → 23.0
+22.9 → 22.9</code></pre>
+<p><strong>2. 결과를 읽습니다.</strong> 셋째 값부터 여섯째 값까지를
+보세요. 원래 값은 20.8에서 21.3 사이를 오갔고, 이동 평균은 21.0에서 21.1
+사이에 머물렀습니다. 흔들림이 줄었습니다. 난방을 켠 일곱째 값에서는
+어떤가요? 원래 값은 바로 23.1이 되었는데 이동 평균은 21.8입니다.</p>
+<h3 id="실습-2단계-이동-평균은-늦게-따라갑니다">실습 2단계: 이동 평균은
+늦게 따라갑니다</h3>
+<p>온도가 20도에서 26도로 갑자기 바뀌었다고 해 보겠습니다. 이동 평균이
+26도가 되는 것은 26도를 몇 번 잰 뒤일까요?</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>step_temps <span class="op">=</span> [<span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">26</span>, <span class="dv">26</span>, <span class="dv">26</span>]</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>show_averages(step_temps, get_moving_averages(step_temps, <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>20.0 → 20.0
+20.0 → 20.0
+20.0 → 20.0
+26.0 → 22.0
+26.0 → 24.0
+26.0 → 26.0</code></pre>
+<p>세 번째 26이 들어와야 26.0이 됩니다. 그 전에는 창 안에 20도였던 옛
+값이 남아 있기 때문입니다. <strong>흔들림을 줄이는 대신 변화를 늦게
+알아챕니다.</strong> 5분마다 잰 값이라면, 26도가 처음 나온 때부터 10분
+뒤에야 26.0도가 됩니다.</p>
+<h3 id="실습-3단계-튀는-값이-하나-섞이면">실습 3단계: 튀는 값이 하나
+섞이면</h3>
+<p>센서가 한 번 잘못 읽어 40도가 나왔습니다. 이동 평균에서는 몇 번 동안
+영향이 보일까요?</p>
+<div class="sourceCode" id="cb72"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>spike_temps <span class="op">=</span> [<span class="dv">22</span>, <span class="dv">22</span>, <span class="dv">40</span>, <span class="dv">22</span>, <span class="dv">22</span>, <span class="dv">22</span>]</span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>show_averages(spike_temps, get_moving_averages(spike_temps, <span class="dv">3</span>))</span></code></pre></div>
+<pre class="text"><code>22.0 → 22.0
+22.0 → 22.0
+40.0 → 28.0
+22.0 → 28.0
+22.0 → 28.0
+22.0 → 22.0</code></pre>
+<p>튀는 값은 한 번이었는데 평균은 <strong>세 번</strong> 28도로
+나왔습니다. 40이 창에 남아 있는 동안 계속 계산에 들어갑니다. 이동 평균은
+튀는 값을 없애지 않고 여러 칸에 나눠 펼칩니다. 평균만 보면 28도였던
+것처럼 보이므로 원래 값도 함께 확인합니다.</p>
+<h3 id="실습-4단계-창-크기-바꿔-보기">실습 4단계: 창 크기 바꿔 보기</h3>
+<p><strong>1. 1단계의 온도를 창 크기 3과 6으로 비교합니다.</strong> 어느
+쪽이 덜 흔들리고, 어느 쪽이 더 늦게 따라갈까요?</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>small_window <span class="op">=</span> get_moving_averages(room_temps, <span class="dv">3</span>)</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>large_window <span class="op">=</span> get_moving_averages(room_temps, <span class="dv">6</span>)</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;원래   3개   6개&quot;</span>)</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(room_temps)):</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>room_temps[i]<span class="sc">:.1f}</span><span class="ss">  </span><span class="sc">{</span>small_window[i]<span class="sc">:.1f}</span><span class="ss">  </span><span class="sc">{</span>large_window[i]<span class="sc">:.1f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>원래   3개   6개
+21.0  21.0  21.0
+21.4  21.2  21.2
+20.8  21.1  21.1
+21.2  21.1  21.1
+20.9  21.0  21.1
+21.3  21.1  21.1
+23.1  21.8  21.4
+22.7  22.4  21.7
+23.2  23.0  22.1
+22.8  22.9  22.3
+23.1  23.0  22.7
+22.9  22.9  23.0</code></pre>
+<p><strong>2. 난방을 켠 일곱째 값부터 비교합니다.</strong> 창이 3개이면
+아홉째 값에서 23.0이 되었습니다. 6개이면 마지막 값에서야 23.0이
+됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>창 크기</th>
+<th>흔들림</th>
+<th>변화를 알아채기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작다</td>
+<td>많이 남는다</td>
+<td>빠르다</td>
+</tr>
+<tr>
+<td>크다</td>
+<td>많이 줄어든다</td>
+<td>늦다</td>
+</tr>
+</tbody>
+</table>
+<p>정답인 크기는 없습니다. 빨리 알아채야 하는지, 흔들림을 줄여야
+하는지에 따라 고릅니다. 창 크기는 <strong>개수</strong>이지 시간이
+아닙니다. 5분마다 재면 6개는 30분 동안 잰 여섯 번이고, 1분마다 재면 6분
+동안 잰 여섯 번입니다.</p>
+<p><strong>3. (선택) 6을 1로, 다시 12로 바꿔 실행합니다.</strong> 1로
+하면 무엇과 같아지나요? 확인했으면 6으로 되돌립니다.</p>
+<details>
+<summary>답 확인하기</summary>
+
+<p>1로 하면 원래 값과 같습니다. 최근 한 개의 평균은 그 값 자체입니다.
+12로 하면 처음부터 그때까지 잰 값 전체의 평균이 되어, 마지막 줄에서도
+22.0도입니다. 최근 온도인 23도쯤보다 1도쯤 낮습니다.</p>
+</details>
+
+<h3 id="실습-5단계-빠진-값-건너뛰기">실습 5단계: 빠진 값 건너뛰기</h3>
+<p>6.3에서처럼 온도를 재지 못해 <code>None</code>이 들어 있을 수
+있습니다. 그대로 넣으면 어떻게 될까요?</p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>gap_temps <span class="op">=</span> [<span class="fl">21.0</span>, <span class="fl">21.5</span>, <span class="va">None</span>, <span class="fl">22.0</span>, <span class="va">None</span>, <span class="fl">22.5</span>]</span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(get_moving_averages(gap_temps, <span class="dv">3</span>))</span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">TypeError</span> <span class="im">as</span> e:</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;이유:&quot;</span>, e)</span></code></pre></div>
+<pre class="text"><code>이유: unsupported operand type(s) for +: &#39;float&#39; and &#39;NoneType&#39;</code></pre>
+<p>0으로 바꾸면 오류는 사라집니다. 하지만 21.0, 21.5, 0의 평균은 약
+14.2도입니다. 방이 갑자기 추워진 것처럼 보입니다. <strong>빠진 값은
+0으로 바꾸지 말고 건너뜁니다.</strong></p>
+<p><strong>직접 만들어 보세요.</strong>
+<code>get_moving_averages()</code>를 바탕으로 새 함수
+<code>get_valid_averages(temps, size)</code>를 만듭니다.
+<code>None</code>이면 횟수만 세고 다음 값으로 넘어갑니다. 평균 리스트와
+건너뛴 횟수를 함께 돌려줍니다. <code>gap_temps</code>를 창 크기 3으로
+넣어 평균 네 개와 <code>2</code>가 나오면 맞습니다.</p>
+<blockquote>
+<p><strong>힌트</strong>: 2.2의 <code>continue</code>는 이번 회차의 남은
+줄을 건너뜁니다. 값이 <code>None</code>인지는 <code>is None</code>으로
+확인합니다.</p>
+</blockquote>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb78"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_valid_averages(temps, size):</span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>    recent <span class="op">=</span> deque(maxlen<span class="op">=</span>size)</span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>    averages <span class="op">=</span> []</span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>    skipped_count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb78-5"><a href="#cb78-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> temp <span class="kw">in</span> temps:</span>
+<span id="cb78-6"><a href="#cb78-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> temp <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb78-7"><a href="#cb78-7" aria-hidden="true" tabindex="-1"></a>            skipped_count <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb78-8"><a href="#cb78-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb78-9"><a href="#cb78-9" aria-hidden="true" tabindex="-1"></a>        recent.append(temp)</span>
+<span id="cb78-10"><a href="#cb78-10" aria-hidden="true" tabindex="-1"></a>        averages.append(<span class="bu">sum</span>(recent) <span class="op">/</span> <span class="bu">len</span>(recent))</span>
+<span id="cb78-11"><a href="#cb78-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> averages, skipped_count</span>
+<span id="cb78-12"><a href="#cb78-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-13"><a href="#cb78-13" aria-hidden="true" tabindex="-1"></a>valid_averages, skipped_count <span class="op">=</span> get_valid_averages(gap_temps, <span class="dv">3</span>)</span>
+<span id="cb78-14"><a href="#cb78-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(average, <span class="dv">1</span>) <span class="cf">for</span> average <span class="kw">in</span> valid_averages])</span>
+<span id="cb78-15"><a href="#cb78-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;건너뜀&quot;</span>, skipped_count)</span></code></pre></div>
+<pre class="text"><code>[21.0, 21.2, 21.5, 22.0]
+건너뜀 2</code></pre>
+<p><code>if temp is None:</code> 대신 <code>if not temp:</code>로 적으면
+0.0도까지 건너뜁니다. 마지막 평균 22.0은 21.5, 22.0, 22.5의 평균입니다.
+중간에 빠진 값이 있어, 세 번 잰 값이지만 실제로는 더 긴 시간에 걸쳐
+있습니다. 그래서 몇 번 건너뛰었는지도 함께 남깁니다.</p>
+</details>
+
+<h3 id="이동-평균에서-만나는-문제">이동 평균에서 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>문제</th>
+<th>생기는 일</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code>로 나눴다</td>
+<td>처음 몇 개의 평균이 너무 작다</td>
+<td><code>len(recent)</code>로 나눈다</td>
+</tr>
+<tr>
+<td><code>maxlen=</code>을 빠뜨렸다</td>
+<td>처음부터 모든 값의 평균이 된다</td>
+<td><code>deque(maxlen=size)</code>로 만든다</td>
+</tr>
+<tr>
+<td><code>deque</code>를 만드는 줄과 <code>append()</code>가 다른 셀에
+있다</td>
+<td>셀을 다시 실행하면 앞의 값이 섞인다</td>
+<td>같은 셀이나 함수 안에서 새로 만든다</td>
+</tr>
+<tr>
+<td><code>None</code>을 0으로 바꿨다</td>
+<td>평균이 크게 낮아진다</td>
+<td>건너뛰고 횟수를 남긴다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="75-생활-데이터-분석-미니-프로젝트-제공-csv를-읽어-주어진-질문-3개에-답하고-py-프로그램으로-완성하기-프로젝트">7.5
+생활 데이터 분석 미니 프로젝트: 제공 CSV를 읽어 주어진 질문 3개에 답하고
+<code>.py</code> 프로그램으로 완성하기 [프로젝트]</h2>
+<p>지금까지 배운 것을 모아 한 달 지출 기록에 대한 질문 세 개에 답합니다.
+먼저 <code>ch07.ipynb</code>에 이어서 질문마다 함수를 만들고 시험합니다.
+다 맞으면 <code>ch07_report.py</code>로 옮겨 명령 창에서 실행합니다.</p>
+<p><strong>완성 코드와 답은 접어 두었습니다.</strong> 먼저 직접 만들고,
+막히면 힌트를, 다 만들면 완성 코드를 펼쳐 비교하세요. 같은 답이 나온다면
+코드의 모양은 달라도 됩니다.</p>
+<h3 id="1단계-질문을-답할-수-있게-다듬기">1단계: 질문을 답할 수 있게
+다듬기</h3>
+<p>&quot;월말에 돈을 더 썼나?&quot;라는 질문에는 바로 답할 수 없습니다. 월말이
+며칠부터인지, &quot;더&quot;가 무엇보다 많다는 뜻인지 정하지 않았기 때문입니다.
+말의 뜻을 정하고, 가진 자료로 답할 수 있는지 확인합니다.</p>
+<table>
+<thead>
+<tr>
+<th>처음 떠올린 질문</th>
+<th>다듬은 질문</th>
+<th>쓸 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>큰돈은 어디에 썼나?</td>
+<td><strong>질문 1.</strong> 가장 큰 지출 5개는 무엇이고, 다섯 건의
+합계는 전체의 몇 %인가?</td>
+<td>정렬(7.2)</td>
+</tr>
+<tr>
+<td>유난히 많이 쓴 때가 있나?</td>
+<td><strong>질문 2.</strong> 이어진 7일의 합계가 가장 컸던 때는 며칠부터
+며칠까지이고, 얼마인가?</td>
+<td>순환 버퍼(7.4)</td>
+</tr>
+<tr>
+<td>월말에 더 썼나?</td>
+<td><strong>질문 3.</strong> 1~10일, 11~20일, 21~30일의 합계는 각각
+얼마인가?</td>
+<td>날짜 비교(7.2)</td>
+</tr>
+</tbody>
+</table>
+<p>질문 2에서는 정할 것이 하나 더 있습니다. 11월 19일에는 기록이
+없습니다. 이날은 <strong>0원을 쓴 날</strong>로 봅니다. 6.2에서 하루
+평균을 달력의 날 수로 나눈 것과 같은 까닭입니다.</p>
+<p>질문 3에서는 세 기간을 모두 10일로 맞췄습니다. 날 수가 같으므로
+합계를 바로 비교할 수 있습니다.</p>
+<p>실행하기 전에 세 질문의 답을 짐작해 적어 두세요. 상위 5개는 7.2에서
+보았으니 질문 1은 비율만 짐작합니다. 나중에 결과와 비교합니다.</p>
+<h3 id="2단계-답을-아는-작은-자료-만들기">2단계: 답을 아는 작은 자료
+만들기</h3>
+<p>62건의 답은 눈으로 확인하기 어렵습니다. 먼저 <strong>손으로 계산할 수
+있는 자료</strong>로 함수를 시험합니다. 나흘 동안의 기록 네 건입니다.
+3일에는 일부러 기록을 두지 않았습니다.</p>
+<div class="sourceCode" id="cb80"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>test_records <span class="op">=</span> [</span>
+<span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-01&quot;</span>, <span class="st">&quot;식비&quot;</span>, <span class="st">&quot;저녁&quot;</span>, <span class="dv">5000</span>),</span>
+<span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-02&quot;</span>, <span class="st">&quot;카페&quot;</span>, <span class="st">&quot;커피&quot;</span>, <span class="dv">3000</span>),</span>
+<span id="cb80-4"><a href="#cb80-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-04&quot;</span>, <span class="st">&quot;쇼핑&quot;</span>, <span class="st">&quot;책&quot;</span>, <span class="dv">6000</span>),</span>
+<span id="cb80-5"><a href="#cb80-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-04&quot;</span>, <span class="st">&quot;카페&quot;</span>, <span class="st">&quot;차&quot;</span>, <span class="dv">4000</span>),</span>
+<span id="cb80-6"><a href="#cb80-6" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb80-7"><a href="#cb80-7" aria-hidden="true" tabindex="-1"></a>test_days <span class="op">=</span> [<span class="st">&quot;2026-11-01&quot;</span>, <span class="st">&quot;2026-11-02&quot;</span>, <span class="st">&quot;2026-11-03&quot;</span>, <span class="st">&quot;2026-11-04&quot;</span>]</span>
+<span id="cb80-8"><a href="#cb80-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(test_records), <span class="bu">len</span>(test_days))</span></code></pre></div>
+<pre class="text"><code>4 4</code></pre>
+<p>종이에 답을 적어 봅니다. 앞으로 만들 함수는 이 답과 맞아야
+합니다.</p>
+<table>
+<thead>
+<tr>
+<th>물어볼 것</th>
+<th>손으로 구한 답</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 합계</td>
+<td>18,000원</td>
+</tr>
+<tr>
+<td>가장 큰 지출 2개</td>
+<td>책 6,000원, 저녁 5,000원. 합계 11,000원, 전체의 61.1%</td>
+</tr>
+<tr>
+<td>날마다의 합계</td>
+<td>5,000원, 3,000원, 0원, 10,000원</td>
+</tr>
+<tr>
+<td>이어진 2일의 합계가 가장 큰 때</td>
+<td>3일~4일, 10,000원</td>
+</tr>
+<tr>
+<td>1~2일, 3~4일의 합계</td>
+<td>8,000원, 10,000원</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3단계-질문-1에-답하기">3단계: 질문 1에 답하기</h3>
+<p>7.2의 <code>get_top_records()</code>를 이어서 씁니다.</p>
+<p><strong>1. 금액의 합계를 돌려주는
+<code>get_total(some_records)</code>를 만듭니다.</strong>
+<code>test_records</code>를 넣어 18000이 나오는지 봅니다.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb82"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_total(some_records):</span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>([amount <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> some_records])</span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_total(test_records))</span></code></pre></div>
+<pre class="text"><code>18000</code></pre>
+</details>
+
+<p><strong>2. 상위 지출과 비율을 출력하는
+<code>show_top(some_records, count=5)</code>를 만듭니다.</strong> 비율은
+&quot;상위 지출의 합계 ÷ 전체 합계 × 100&quot;입니다.
+<code>show_top(test_records, 2)</code>를 실행해 책, 저녁, 61.1%가
+나오는지 확인하세요.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb84"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_top(some_records, count<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a>    top_records <span class="op">=</span> get_top_records(some_records, count)</span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;[질문 1] 가장 큰 지출 </span><span class="sc">{</span>count<span class="sc">}</span><span class="ss">개&quot;</span>)</span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> top_records:</span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>amount<span class="sc">:&gt;6,}</span><span class="ss">원 </span><span class="sc">{</span>date<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>category<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>item<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>    top_total <span class="op">=</span> get_total(top_records)</span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>    percent <span class="op">=</span> top_total <span class="op">/</span> get_total(some_records) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  합계 </span><span class="sc">{</span>top_total<span class="sc">:,}</span><span class="ss">원, 전체의 </span><span class="sc">{</span>percent<span class="sc">:.1f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb84-9"><a href="#cb84-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb84-10"><a href="#cb84-10" aria-hidden="true" tabindex="-1"></a>show_top(test_records, <span class="dv">2</span>)</span></code></pre></div>
+<pre class="text"><code>[질문 1] 가장 큰 지출 2개
+   6,000원 2026-11-04 쇼핑 책
+   5,000원 2026-11-01 식비 저녁
+  합계 11,000원, 전체의 61.1%</code></pre>
+</details>
+
+<p><strong>3. 시험에 통과했으면 <code>show_top(records)</code>로 한 달
+기록에 답합니다.</strong> 1위가 7.2의 결과와 같은지 확인하세요.</p>
+<details>
+<summary>결과 확인하기</summary>
+
+<div class="sourceCode" id="cb86"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>show_top(records)</span></code></pre></div>
+<pre class="text"><code>[질문 1] 가장 큰 지출 5개
+  47,000원 2026-11-21 쇼핑 운동화
+  40,000원 2026-11-14 여가 연극
+  29,000원 2026-11-07 쇼핑 티셔츠
+  26,300원 2026-11-08 식비 장보기
+  24,800원 2026-11-22 식비 장보기
+  합계 167,100원, 전체의 30.4%</code></pre>
+<p>62건 가운데 5건이 전체 금액의 약 30%입니다.</p>
+</details>
+
+<h3 id="4단계-질문-2에-답하기">4단계: 질문 2에 답하기</h3>
+<p>두 부분으로 나눕니다. 먼저 날마다의 합계를 구하고, 그다음 이어진
+7일씩 더해 비교합니다.</p>
+<p><strong>1. 11월의 날짜 30개를 만듭니다.</strong>
+<code>day:02d</code>는 정수를 <strong>두 자리</strong>로 맞추고 빈자리를
+0으로 채웁니다. 기록의 날짜와 모양이 같아야 키로 쓸 수 있습니다.</p>
+<div class="sourceCode" id="cb88"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> [<span class="ss">f&quot;2026-11-</span><span class="sc">{</span>day<span class="sc">:02d}</span><span class="ss">&quot;</span> <span class="cf">for</span> day <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">31</span>)]</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(days), days[<span class="dv">0</span>], days[<span class="op">-</span><span class="dv">1</span>])</span></code></pre></div>
+<pre class="text"><code>30 2026-11-01 2026-11-30</code></pre>
+<p><strong>2. 날마다의 합계를 딕셔너리로 돌려주는
+<code>get_daily_totals(some_records, some_days)</code>를
+만듭니다.</strong> 6.2에서 요일별 합계를 구할 때처럼 모든 날을 0원으로
+먼저 넣습니다. <code>test_records</code>와 <code>test_days</code>를 넣어
+3일이 0으로 나오는지 확인하세요.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb90"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_daily_totals(some_records, some_days):</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> {day: <span class="dv">0</span> <span class="cf">for</span> day <span class="kw">in</span> some_days}</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> some_records:</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a>        totals[date] <span class="op">+=</span> amount</span>
+<span id="cb90-5"><a href="#cb90-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> totals</span>
+<span id="cb90-6"><a href="#cb90-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb90-7"><a href="#cb90-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_daily_totals(test_records, test_days))</span></code></pre></div>
+<pre class="text"><code>{&#39;2026-11-01&#39;: 5000, &#39;2026-11-02&#39;: 3000, &#39;2026-11-03&#39;: 0, &#39;2026-11-04&#39;: 10000}</code></pre>
+</details>
+
+<p><strong>3. 이어진 <code>size</code>일의 합계가 가장 큰 때를 찾는
+<code>get_busiest_days(daily_totals, size=7)</code>를 만듭니다.</strong>
+시작 날짜, 끝 날짜, 합계를 튜플로 돌려줍니다. 합계가 같은 때가 있으면
+먼저 나온 것을 고릅니다.</p>
+<blockquote>
+<p><strong>힌트</strong></p>
+<ul>
+<li><code>deque(maxlen=size)</code>에 <code>(날짜, 금액)</code>을 차례로
+넣습니다. 맨 앞 <code>recent[0]</code>의 날짜가 시작 날짜입니다.</li>
+<li>이동 평균과 달리, 아직 <code>size</code>일이 되지 않았으면 비교하지
+않고 넘어갑니다. 3일 동안의 합계와 7일 동안의 합계를 견줄 수는
+없습니다.</li>
+<li>창 안의 금액은 <code>sum([pair[1] for pair in recent])</code>로
+더합니다.</li>
+<li>3.3에서 합계가 가장 큰 분류를 찾은 방법과 같습니다. 지금까지의 가장
+큰 결과를 <code>best</code>에 두고, 더 큰 합계가 나오면 바꿉니다.
+<code>best</code>는 처음에 <code>None</code>입니다.</li>
+<li>바꿀 조건은 <code>best is None or 새 합계 &gt; best[2]</code>입니다.
+<code>or</code>는 왼쪽이 참이면 오른쪽을 확인하지 않으므로,
+<code>best</code>가 <code>None</code>일 때 <code>best[2]</code>에서
+오류가 나지 않습니다.</li>
+</ul>
+</blockquote>
+<p><code>test_records</code>를 <code>size=2</code>로 넣으면 이렇게
+움직여야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>넣은 날</th>
+<th><code>recent</code>의 날짜</th>
+<th>창의 합계</th>
+<th><code>best</code>의 합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1일</td>
+<td>1일</td>
+<td>아직 하루뿐이라 넘어간다</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>2일</td>
+<td>1일, 2일</td>
+<td>8,000원</td>
+<td>8,000원</td>
+</tr>
+<tr>
+<td>3일</td>
+<td>2일, 3일</td>
+<td>3,000원</td>
+<td>8,000원</td>
+</tr>
+<tr>
+<td>4일</td>
+<td>3일, 4일</td>
+<td>10,000원</td>
+<td>10,000원</td>
+</tr>
+</tbody>
+</table>
+<p><code>size=2</code>로 시험해 3일~4일, 10,000원이 나오는지 확인하세요.
+13,000원이 나왔다면 기록이 없는 3일을 빠뜨리고 2일과 4일을 이어진 날로
+본 것입니다.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb92"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_busiest_days(daily_totals, size<span class="op">=</span><span class="dv">7</span>):</span>
+<span id="cb92-2"><a href="#cb92-2" aria-hidden="true" tabindex="-1"></a>    recent <span class="op">=</span> deque(maxlen<span class="op">=</span>size)</span>
+<span id="cb92-3"><a href="#cb92-3" aria-hidden="true" tabindex="-1"></a>    best <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, amount <span class="kw">in</span> daily_totals.items():</span>
+<span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a>        recent.append((date, amount))</span>
+<span id="cb92-6"><a href="#cb92-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(recent) <span class="op">&lt;</span> size:</span>
+<span id="cb92-7"><a href="#cb92-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb92-8"><a href="#cb92-8" aria-hidden="true" tabindex="-1"></a>        window_total <span class="op">=</span> <span class="bu">sum</span>([pair[<span class="dv">1</span>] <span class="cf">for</span> pair <span class="kw">in</span> recent])</span>
+<span id="cb92-9"><a href="#cb92-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> best <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> window_total <span class="op">&gt;</span> best[<span class="dv">2</span>]:</span>
+<span id="cb92-10"><a href="#cb92-10" aria-hidden="true" tabindex="-1"></a>            best <span class="op">=</span> (recent[<span class="dv">0</span>][<span class="dv">0</span>], date, window_total)</span>
+<span id="cb92-11"><a href="#cb92-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best</span>
+<span id="cb92-12"><a href="#cb92-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb92-13"><a href="#cb92-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_busiest_days(get_daily_totals(test_records, test_days), size<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-03&#39;, &#39;2026-11-04&#39;, 10000)</code></pre>
+</details>
+
+<p><strong>4. 한 달 기록에 답합니다.</strong> 먼저 날마다의 합계를 모두
+더해 <code>get_total(records)</code>와 같은지 확인하고, 이어진 7일을
+찾습니다.</p>
+<details>
+<summary>결과 확인하기</summary>
+
+<div class="sourceCode" id="cb94"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a>daily_totals <span class="op">=</span> get_daily_totals(records, days)</span>
+<span id="cb94-2"><a href="#cb94-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(daily_totals.values()) <span class="op">==</span> get_total(records), daily_totals[<span class="st">&quot;2026-11-19&quot;</span>])</span>
+<span id="cb94-3"><a href="#cb94-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_busiest_days(daily_totals))</span></code></pre></div>
+<pre class="text"><code>True 0
+(&#39;2026-11-20&#39;, &#39;2026-11-26&#39;, 154300)</code></pre>
+<p><code>values()</code>는 딕셔너리의 값만 꺼냅니다.</p>
+<p>다른 방법으로도 확인합니다. 그 기간의 기록만 골라 더합니다.</p>
+<div class="sourceCode" id="cb96"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_total([record <span class="cf">for</span> record <span class="kw">in</span> records <span class="cf">if</span> <span class="st">&quot;2026-11-20&quot;</span> <span class="op">&lt;=</span> record[<span class="dv">0</span>] <span class="op">&lt;=</span> <span class="st">&quot;2026-11-26&quot;</span>]))</span></code></pre></div>
+<pre class="text"><code>154300</code></pre>
+</details>
+
+<h3 id="5단계-질문-3에-답하기">5단계: 질문 3에 답하기</h3>
+<p><strong>1. 정한 기간의 합계를 돌려주는
+<code>get_period_total(some_records, start, end)</code>를
+만듭니다.</strong> 시작 날짜와 끝 날짜를 모두 포함합니다. 날짜는 7.2에서
+본 것처럼 문자열로 비교할 수 있습니다. <code>test_records</code>의
+1일~2일은 8000, 3일~4일은 10000이어야 합니다.</p>
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb98"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_period_total(some_records, start, end):</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> get_total([record <span class="cf">for</span> record <span class="kw">in</span> some_records <span class="cf">if</span> start <span class="op">&lt;=</span> record[<span class="dv">0</span>] <span class="op">&lt;=</span> end])</span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_period_total(test_records, <span class="st">&quot;2026-11-01&quot;</span>, <span class="st">&quot;2026-11-02&quot;</span>))</span>
+<span id="cb98-5"><a href="#cb98-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_period_total(test_records, <span class="st">&quot;2026-11-03&quot;</span>, <span class="st">&quot;2026-11-04&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>8000
+10000</code></pre>
+</details>
+
+<p><strong>2. 세 기간의 합계를 구하고, 세 값을 더해 전체와
+비교합니다.</strong> 기간은 <code>(시작, 끝)</code> 튜플로 묶어 리스트에
+담습니다.</p>
+<div class="sourceCode" id="cb100"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> [</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-01&quot;</span>, <span class="st">&quot;2026-11-10&quot;</span>),</span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-11&quot;</span>, <span class="st">&quot;2026-11-20&quot;</span>),</span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-21&quot;</span>, <span class="st">&quot;2026-11-30&quot;</span>),</span>
+<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(periods))</span></code></pre></div>
+<pre class="text"><code>3</code></pre>
+<details>
+<summary>결과 확인하기</summary>
+
+<div class="sourceCode" id="cb102"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>period_totals <span class="op">=</span> [get_period_total(records, start, end) <span class="cf">for</span> start, end <span class="kw">in</span> periods]</span>
+<span id="cb102-2"><a href="#cb102-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(period_totals)</span>
+<span id="cb102-3"><a href="#cb102-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;세 기간의 합 </span><span class="sc">{</span><span class="bu">sum</span>(period_totals)<span class="sc">:,}</span><span class="ss">원, 전체 </span><span class="sc">{</span>get_total(records)<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>[179200, 145500, 224800]
+세 기간의 합 549,500원, 전체 549,500원</code></pre>
+</details>
+
+<p>세 기간의 합이 549,500원이 아니면 빠지거나 두 번 센 날이 있습니다.
+<code>&lt;=</code>를 <code>&lt;</code>로 적으면 경계인 10일이나 11일이
+빠집니다.</p>
+<h3 id="6단계-py-프로그램으로-옮기기">6단계: <code>.py</code>
+프로그램으로 옮기기</h3>
+<p>노트북은 살펴보고 시험하기에 좋습니다. 완성한 분석은 <code>.py</code>
+파일로 옮겨 두면 명령 한 줄로 처음부터 끝까지 다시 실행할 수
+있습니다.</p>
+<p><strong>1. 옮기기 전에 노트북을 확인합니다.</strong>
+<strong>Restart</strong>, <strong>Run All</strong>을 차례로 눌러 끝까지
+실행되는지 봅니다. 지운 셀의 변수에 기대고 있었다면 여기서 오류가
+납니다.</p>
+<p><strong>2. <code>npu-python</code> 폴더 바로 아래에
+<code>ch07_report.py</code>를 만들고 아래 순서로 채웁니다.</strong>
+노트북의 셀을 모두 옮기지 않습니다. 살펴보고 시험하는 데 쓴 셀은 빼고
+필요한 함수만 옮깁니다.</p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>넣을 것</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code># ch07_report.py</code></td>
+<td>파일 이름 주석</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>import csv</code>,
+<code>from collections import deque</code></td>
+<td>필요한 도구</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>CSV_PATH</code>, <code>DAYS</code>, <code>PERIODS</code></td>
+<td>바뀌지 않는 값. 파일 이름, 날짜 30개, 세 기간</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>get_record()</code>, <code>get_records()</code></td>
+<td><strong>읽기</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>get_total()</code>, <code>get_top_records()</code>,
+<code>get_daily_totals()</code>, <code>get_busiest_days()</code>,
+<code>get_period_total()</code></td>
+<td><strong>계산</strong>. <code>print()</code>를 넣지 않는다</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>show_top()</code>, <code>show_busiest()</code>,
+<code>show_periods()</code></td>
+<td><strong>출력</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>main()</code></td>
+<td>읽고, 건수와 합계를 보여 준다. 기록이 0건이면
+<code>return</code>으로 끝내고, 있으면 질문 세 개에 차례로 답한다</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>if __name__ == &quot;__main__&quot;:</code></td>
+<td>직접 실행할 때만 <code>main()</code>을 부른다</td>
+</tr>
+</tbody>
+</table>
+<p><code>CSV_PATH</code>처럼 대문자로 적은 이름은 &quot;프로그램이 도는 동안
+바꾸지 않는 값&quot;이라는 약속입니다. 읽기, 계산, 출력을 나누면 고칠 곳을
+찾기 쉽습니다. 계산하는 함수에 <code>print()</code>가 없으면 작은 자료로
+시험하기도 좋습니다.</p>
+<p><code>show_busiest()</code>와 <code>show_periods()</code>는 새로
+만듭니다. 질문 2와 3의 결과를 보기 좋게 출력하는 함수이고,
+<code>show_top()</code>처럼 기록 리스트 <code>some_records</code>를
+받습니다. <code>show_periods()</code>에는 전체와 대조할 수 있게 세
+기간의 합도 출력하세요. <code>return</code>만 적으면 함수가 그 자리에서
+끝납니다. 출력 모양은 아래의 &quot;예상 출력 확인하기&quot;를 펼쳐 보세요.</p>
+<p><strong>3. 저장하고 실행합니다.</strong> VS Code의 터미널에서 줄 앞에
+<code>(npu-python-312)</code>가 있고 현재 폴더가
+<code>npu-python</code>인지 확인한 뒤 실행합니다.</p>
+<pre class="console"><code>python ch07_report.py</code></pre>
+<p>막히면 이 표를 먼저 봅니다.</p>
+<table>
+<thead>
+<tr>
+<th>마지막 줄이나 증상</th>
+<th>원인</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NameError: name &#39;deque&#39; is not defined</code></td>
+<td><code>import</code>를 옮기지 않았다</td>
+<td>파일 맨 위에 적는다</td>
+</tr>
+<tr>
+<td><code>NameError: name &#39;records&#39; is not defined</code></td>
+<td>함수가 매개변수 대신 노트북의 변수를 쓰고 있었다</td>
+<td>매개변수 이름으로 고친다</td>
+</tr>
+<tr>
+<td><code>FileNotFoundError: ... &#39;ch06_expenses.csv&#39;</code></td>
+<td>명령 창이 다른 폴더에 있다</td>
+<td><code>cd</code>로 <code>npu-python</code> 폴더로 옮긴다</td>
+</tr>
+<tr>
+<td>아무것도 나오지 않는다</td>
+<td><code>main()</code>을 부르지 않았거나 저장하지 않았다</td>
+<td>마지막 두 줄을 확인하고 <code>Ctrl+S</code>(Mac은
+<code>Cmd+S</code>)로 저장한다</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>예상 출력 확인하기</summary>
+
+<pre class="text"><code>62건, 합계 549,500원, 건너뜀 0건
+[질문 1] 가장 큰 지출 5개
+  47,000원 2026-11-21 쇼핑 운동화
+  40,000원 2026-11-14 여가 연극
+  29,000원 2026-11-07 쇼핑 티셔츠
+  26,300원 2026-11-08 식비 장보기
+  24,800원 2026-11-22 식비 장보기
+  합계 167,100원, 전체의 30.4%
+[질문 2] 이어진 7일의 합계가 가장 컸던 때
+  2026-11-20 ~ 2026-11-26 154,300원
+[질문 3] 열흘씩 나눈 합계
+  2026-11-01 ~ 2026-11-10 179,200원
+  2026-11-11 ~ 2026-11-20 145,500원
+  2026-11-21 ~ 2026-11-30 224,800원
+  세 기간의 합 549,500원</code></pre>
+</details>
+
+<details>
+<summary>완성 코드 확인하기</summary>
+
+<div class="sourceCode" id="cb106"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ch07_report.py</span></span>
+<span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb106-4"><a href="#cb106-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-5"><a href="#cb106-5" aria-hidden="true" tabindex="-1"></a>CSV_PATH <span class="op">=</span> <span class="st">&quot;ch06_expenses.csv&quot;</span></span>
+<span id="cb106-6"><a href="#cb106-6" aria-hidden="true" tabindex="-1"></a>DAYS <span class="op">=</span> [<span class="ss">f&quot;2026-11-</span><span class="sc">{</span>day<span class="sc">:02d}</span><span class="ss">&quot;</span> <span class="cf">for</span> day <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">31</span>)]</span>
+<span id="cb106-7"><a href="#cb106-7" aria-hidden="true" tabindex="-1"></a>PERIODS <span class="op">=</span> [</span>
+<span id="cb106-8"><a href="#cb106-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-01&quot;</span>, <span class="st">&quot;2026-11-10&quot;</span>),</span>
+<span id="cb106-9"><a href="#cb106-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-11&quot;</span>, <span class="st">&quot;2026-11-20&quot;</span>),</span>
+<span id="cb106-10"><a href="#cb106-10" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;2026-11-21&quot;</span>, <span class="st">&quot;2026-11-30&quot;</span>),</span>
+<span id="cb106-11"><a href="#cb106-11" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb106-12"><a href="#cb106-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-13"><a href="#cb106-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-14"><a href="#cb106-14" aria-hidden="true" tabindex="-1"></a><span class="co"># 읽기</span></span>
+<span id="cb106-15"><a href="#cb106-15" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_record(row):</span>
+<span id="cb106-16"><a href="#cb106-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> row[<span class="st">&quot;amount&quot;</span>] <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb106-17"><a href="#cb106-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;칸이 모자랍니다&quot;</span>)</span>
+<span id="cb106-18"><a href="#cb106-18" aria-hidden="true" tabindex="-1"></a>    amount <span class="op">=</span> <span class="bu">int</span>(row[<span class="st">&quot;amount&quot;</span>].replace(<span class="st">&quot;,&quot;</span>, <span class="st">&quot;&quot;</span>))</span>
+<span id="cb106-19"><a href="#cb106-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> amount <span class="op">&lt;</span> <span class="dv">0</span>:</span>
+<span id="cb106-20"><a href="#cb106-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">&quot;금액이 음수입니다&quot;</span>)</span>
+<span id="cb106-21"><a href="#cb106-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (row[<span class="st">&quot;date&quot;</span>], row[<span class="st">&quot;category&quot;</span>], row[<span class="st">&quot;item&quot;</span>], amount)</span>
+<span id="cb106-22"><a href="#cb106-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-23"><a href="#cb106-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-24"><a href="#cb106-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_records(path):</span>
+<span id="cb106-25"><a href="#cb106-25" aria-hidden="true" tabindex="-1"></a>    records <span class="op">=</span> []</span>
+<span id="cb106-26"><a href="#cb106-26" aria-hidden="true" tabindex="-1"></a>    skipped <span class="op">=</span> []</span>
+<span id="cb106-27"><a href="#cb106-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(path, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb106-28"><a href="#cb106-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb106-29"><a href="#cb106-29" aria-hidden="true" tabindex="-1"></a>            <span class="cf">try</span>:</span>
+<span id="cb106-30"><a href="#cb106-30" aria-hidden="true" tabindex="-1"></a>                record <span class="op">=</span> get_record(row)</span>
+<span id="cb106-31"><a href="#cb106-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">except</span> <span class="pp">ValueError</span> <span class="im">as</span> e:</span>
+<span id="cb106-32"><a href="#cb106-32" aria-hidden="true" tabindex="-1"></a>                skipped.append((row[<span class="st">&quot;item&quot;</span>], <span class="bu">str</span>(e)))</span>
+<span id="cb106-33"><a href="#cb106-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb106-34"><a href="#cb106-34" aria-hidden="true" tabindex="-1"></a>                records.append(record)</span>
+<span id="cb106-35"><a href="#cb106-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> records, skipped</span>
+<span id="cb106-36"><a href="#cb106-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-37"><a href="#cb106-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-38"><a href="#cb106-38" aria-hidden="true" tabindex="-1"></a><span class="co"># 계산</span></span>
+<span id="cb106-39"><a href="#cb106-39" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_total(some_records):</span>
+<span id="cb106-40"><a href="#cb106-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">sum</span>([amount <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> some_records])</span>
+<span id="cb106-41"><a href="#cb106-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-42"><a href="#cb106-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-43"><a href="#cb106-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_top_records(some_records, count<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb106-44"><a href="#cb106-44" aria-hidden="true" tabindex="-1"></a>    ordered <span class="op">=</span> <span class="bu">sorted</span>(some_records, key<span class="op">=</span><span class="kw">lambda</span> record: record[<span class="dv">3</span>], reverse<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb106-45"><a href="#cb106-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ordered[:count]</span>
+<span id="cb106-46"><a href="#cb106-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-47"><a href="#cb106-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-48"><a href="#cb106-48" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_daily_totals(some_records, some_days):</span>
+<span id="cb106-49"><a href="#cb106-49" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> {day: <span class="dv">0</span> <span class="cf">for</span> day <span class="kw">in</span> some_days}</span>
+<span id="cb106-50"><a href="#cb106-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> some_records:</span>
+<span id="cb106-51"><a href="#cb106-51" aria-hidden="true" tabindex="-1"></a>        totals[date] <span class="op">+=</span> amount</span>
+<span id="cb106-52"><a href="#cb106-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> totals</span>
+<span id="cb106-53"><a href="#cb106-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-54"><a href="#cb106-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-55"><a href="#cb106-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_busiest_days(daily_totals, size<span class="op">=</span><span class="dv">7</span>):</span>
+<span id="cb106-56"><a href="#cb106-56" aria-hidden="true" tabindex="-1"></a>    recent <span class="op">=</span> deque(maxlen<span class="op">=</span>size)</span>
+<span id="cb106-57"><a href="#cb106-57" aria-hidden="true" tabindex="-1"></a>    best <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb106-58"><a href="#cb106-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, amount <span class="kw">in</span> daily_totals.items():</span>
+<span id="cb106-59"><a href="#cb106-59" aria-hidden="true" tabindex="-1"></a>        recent.append((date, amount))</span>
+<span id="cb106-60"><a href="#cb106-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">len</span>(recent) <span class="op">&lt;</span> size:</span>
+<span id="cb106-61"><a href="#cb106-61" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb106-62"><a href="#cb106-62" aria-hidden="true" tabindex="-1"></a>        window_total <span class="op">=</span> <span class="bu">sum</span>([pair[<span class="dv">1</span>] <span class="cf">for</span> pair <span class="kw">in</span> recent])</span>
+<span id="cb106-63"><a href="#cb106-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> best <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> window_total <span class="op">&gt;</span> best[<span class="dv">2</span>]:</span>
+<span id="cb106-64"><a href="#cb106-64" aria-hidden="true" tabindex="-1"></a>            best <span class="op">=</span> (recent[<span class="dv">0</span>][<span class="dv">0</span>], date, window_total)</span>
+<span id="cb106-65"><a href="#cb106-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best</span>
+<span id="cb106-66"><a href="#cb106-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-67"><a href="#cb106-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-68"><a href="#cb106-68" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_period_total(some_records, start, end):</span>
+<span id="cb106-69"><a href="#cb106-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> get_total([record <span class="cf">for</span> record <span class="kw">in</span> some_records <span class="cf">if</span> start <span class="op">&lt;=</span> record[<span class="dv">0</span>] <span class="op">&lt;=</span> end])</span>
+<span id="cb106-70"><a href="#cb106-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-71"><a href="#cb106-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-72"><a href="#cb106-72" aria-hidden="true" tabindex="-1"></a><span class="co"># 출력</span></span>
+<span id="cb106-73"><a href="#cb106-73" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_top(some_records, count<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb106-74"><a href="#cb106-74" aria-hidden="true" tabindex="-1"></a>    top_records <span class="op">=</span> get_top_records(some_records, count)</span>
+<span id="cb106-75"><a href="#cb106-75" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;[질문 1] 가장 큰 지출 </span><span class="sc">{</span>count<span class="sc">}</span><span class="ss">개&quot;</span>)</span>
+<span id="cb106-76"><a href="#cb106-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> date, category, item, amount <span class="kw">in</span> top_records:</span>
+<span id="cb106-77"><a href="#cb106-77" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>amount<span class="sc">:&gt;6,}</span><span class="ss">원 </span><span class="sc">{</span>date<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>category<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>item<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb106-78"><a href="#cb106-78" aria-hidden="true" tabindex="-1"></a>    top_total <span class="op">=</span> get_total(top_records)</span>
+<span id="cb106-79"><a href="#cb106-79" aria-hidden="true" tabindex="-1"></a>    percent <span class="op">=</span> top_total <span class="op">/</span> get_total(some_records) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb106-80"><a href="#cb106-80" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  합계 </span><span class="sc">{</span>top_total<span class="sc">:,}</span><span class="ss">원, 전체의 </span><span class="sc">{</span>percent<span class="sc">:.1f}</span><span class="ss">%&quot;</span>)</span>
+<span id="cb106-81"><a href="#cb106-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-82"><a href="#cb106-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-83"><a href="#cb106-83" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_busiest(some_records):</span>
+<span id="cb106-84"><a href="#cb106-84" aria-hidden="true" tabindex="-1"></a>    start, end, window_total <span class="op">=</span> get_busiest_days(get_daily_totals(some_records, DAYS))</span>
+<span id="cb106-85"><a href="#cb106-85" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;[질문 2] 이어진 7일의 합계가 가장 컸던 때&quot;</span>)</span>
+<span id="cb106-86"><a href="#cb106-86" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>start<span class="sc">}</span><span class="ss"> ~ </span><span class="sc">{</span>end<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>window_total<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb106-87"><a href="#cb106-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-88"><a href="#cb106-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-89"><a href="#cb106-89" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_periods(some_records):</span>
+<span id="cb106-90"><a href="#cb106-90" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;[질문 3] 열흘씩 나눈 합계&quot;</span>)</span>
+<span id="cb106-91"><a href="#cb106-91" aria-hidden="true" tabindex="-1"></a>    period_sum <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb106-92"><a href="#cb106-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> start, end <span class="kw">in</span> PERIODS:</span>
+<span id="cb106-93"><a href="#cb106-93" aria-hidden="true" tabindex="-1"></a>        period_total <span class="op">=</span> get_period_total(some_records, start, end)</span>
+<span id="cb106-94"><a href="#cb106-94" aria-hidden="true" tabindex="-1"></a>        period_sum <span class="op">+=</span> period_total</span>
+<span id="cb106-95"><a href="#cb106-95" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>start<span class="sc">}</span><span class="ss"> ~ </span><span class="sc">{</span>end<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>period_total<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb106-96"><a href="#cb106-96" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  세 기간의 합 </span><span class="sc">{</span>period_sum<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb106-97"><a href="#cb106-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-98"><a href="#cb106-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-99"><a href="#cb106-99" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb106-100"><a href="#cb106-100" aria-hidden="true" tabindex="-1"></a>    records, skipped <span class="op">=</span> get_records(CSV_PATH)</span>
+<span id="cb106-101"><a href="#cb106-101" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss">건, 합계 </span><span class="sc">{</span>get_total(records)<span class="sc">:,}</span><span class="ss">원, 건너뜀 </span><span class="sc">{</span><span class="bu">len</span>(skipped)<span class="sc">}</span><span class="ss">건&quot;</span>)</span>
+<span id="cb106-102"><a href="#cb106-102" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(records) <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb106-103"><a href="#cb106-103" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb106-104"><a href="#cb106-104" aria-hidden="true" tabindex="-1"></a>    show_top(records)</span>
+<span id="cb106-105"><a href="#cb106-105" aria-hidden="true" tabindex="-1"></a>    show_busiest(records)</span>
+<span id="cb106-106"><a href="#cb106-106" aria-hidden="true" tabindex="-1"></a>    show_periods(records)</span>
+<span id="cb106-107"><a href="#cb106-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-108"><a href="#cb106-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb106-109"><a href="#cb106-109" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb106-110"><a href="#cb106-110" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<p>기록이 한 건도 없으면 비율을 구할 때 0으로 나누게 됩니다. 그래서
+<code>main()</code>에서 먼저 확인하고 끝냅니다.</p>
+</details>
+
+<h3 id="7단계-결과-검증하기">7단계: 결과 검증하기</h3>
+<p>프로그램이 끝까지 실행되었다고 답이 맞는 것은 아닙니다. 아래를 하나씩
+확인하고 표시하세요.</p>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>첫 줄이 <strong>62건, 549,500원,
+건너뜀 0건</strong>이다.</label></li>
+<li><label><input type="checkbox"></input>노트북에서 구한 답과
+<code>.py</code>의 답이 같다.</label></li>
+<li><label><input type="checkbox"></input>상위 5개가 금액이 큰 순서이고, 다섯
+금액을 더하면 합계와 같다.</label></li>
+<li><label><input type="checkbox"></input>이어진 7일의 시작 날짜와 끝 날짜를
+모두 세면 7일이다.</label></li>
+<li><label><input type="checkbox"></input>세 기간의 합이
+549,500원이다.</label></li>
+</ul>
+<p>합계가 맞아도 모든 실수를 찾을 수 있는 것은 아닙니다. 두 기록의
+분류를 서로 바꿔 적어도 전체 합계는 그대로입니다. 그래서 2단계의 작은
+자료처럼 <strong>답을 아는 시험</strong>을 함께 합니다.</p>
+<blockquote>
+<p><strong>(선택) 해 보기 (10분)</strong>: 기록이 없는 날을 빠뜨리면
+질문 2의 답이 달라질까요? 노트북에서 <code>records</code>에 나온
+날짜만으로 날마다의 합계를 구해 <code>get_busiest_days()</code>에 넣어
+보세요. <code>sorted(set(dates))</code>로 날짜 목록을 만들 수 있습니다.
+같은 일을 <code>test_records</code>에도 해 봅니다.</p>
+</blockquote>
+<details>
+<summary>답 확인하기</summary>
+
+<div class="sourceCode" id="cb107"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>recorded_days <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(dates))</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(recorded_days), get_busiest_days(get_daily_totals(records, recorded_days)))</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>test_recorded_days <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>([record[<span class="dv">0</span>] <span class="cf">for</span> record <span class="kw">in</span> test_records]))</span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(get_busiest_days(get_daily_totals(test_records, test_recorded_days), size<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div>
+<pre class="text"><code>29 (&#39;2026-11-14&#39;, &#39;2026-11-21&#39;, 170800)
+(&#39;2026-11-02&#39;, &#39;2026-11-04&#39;, 13000)</code></pre>
+<p><strong>답이 달라집니다.</strong> 14일부터 21일까지는 8일인데, 19일이
+빠져 7일로 세었습니다. 오류 없이 그럴듯한 답이 나오므로 결과만 보아서는
+알아채기 어렵습니다. 작은 자료에서도 2일부터 4일까지 사흘을 이틀로 본
+틀린 답이 나옵니다. 답을 아는 자료로 시험하면 이런 실수를 먼저 찾을 수
+있습니다.</p>
+</details>
+
+<h3 id="8단계-결과-읽기">8단계: 결과 읽기</h3>
+<ol type="1">
+<li>1단계에서 짐작한 답과 결과가 어떻게 다른가요?</li>
+<li>어느 기간의 합계가 가장 컸나요? &quot;이 사람은 월말마다 더 쓴다&quot;고 말할
+수 있을까요?</li>
+<li>세 기간에는 토요일과 일요일이 각각 며칠씩 있나요? 11월 1일은
+일요일입니다. 6.2의 결과와 이어서 생각해 보세요.</li>
+<li>(선택) 운동화를 산 것이 합계 순서의 까닭이라고 말할 수
+있을까요?</li>
+</ol>
+<details>
+<summary>답 확인하기</summary>
+
+<ol type="1">
+<li>사람마다 다릅니다. 짐작과 다른 결과가 있었다면, 왜 그렇게 짐작했는지
+돌아보세요.</li>
+<li>21~30일이 224,800원으로 가장 큽니다. 하지만 한 달의 기록이므로
+&quot;월말마다&quot;라고는 말할 수 없습니다. &quot;2026년 11월에는 21~30일의 합계가
+가장 컸다&quot;까지만 말합니다.</li>
+<li>1~10일에는 1일, 7일, 8일로 3일, 11~20일에는 14일, 15일로 2일,
+21~30일에는 21일, 22일, 28일, 29일로 4일입니다. 6.2에서 토요일과
+일요일의 하루 평균이 컸습니다. 세 기간의 합계 순서는 주말 날 수의 순서와
+같습니다. 날 수를 10일로 맞춰도 <strong>어떤 날이 들어 있는지</strong>는
+다를 수 있습니다.</li>
+<li>이 자료만으로 까닭을 하나로 정할 수는 없습니다. 운동화 47,000원을
+빼면 177,800원으로 1~10일의 179,200원보다 조금 작아지므로, 운동화가
+순서에 영향을 준 것은 맞습니다. 하지만 주말이 더 많았던 것처럼 다른
+차이도 함께 있습니다.</li>
+</ol>
+</details>
+
+<p>이 프로그램이 답한 것은 <strong>가상 인물의 2026년 11월
+기록</strong>에 대한 질문입니다. 다른 달에도 그런지, 왜 그런지에
+답하려면 더 많은 자료가 필요합니다.</p>
+<blockquote>
+<p><strong>(선택) 내 기록으로 해 보기</strong>: 같은 열 이름으로 CSV
+파일을 만들고 <code>CSV_PATH</code>, <code>DAYS</code>,
+<code>PERIODS</code>를 바꾸면 여러분의 기록에도 쓸 수 있습니다.
+<code>DAYS</code>에는 기록에 나오는 날짜가 모두 있어야 합니다. 없는
+날짜가 있으면 <code>KeyError</code>가 납니다. 기간의 날 수를 바꾸면
+&quot;열흘씩&quot;이라는 제목도 고칩니다. 파일 이름은
+<code>ch07_my_expenses.csv</code>처럼 다르게 짓습니다. 지출 기록은
+개인정보이므로 제출하거나 발표하지 않습니다.</p>
+</blockquote>
+<p><strong>마무리</strong>: 노트북에서 <strong>Restart</strong>,
+<strong>Run All</strong>을 차례로 누릅니다. 끝까지 실행되면
+<code>Ctrl+S</code>(Mac은 <code>Cmd+S</code>)로 저장합니다. 시간을 잰
+셀의 숫자는 실행할 때마다 달라집니다.</p>
+<h2 id="요약">요약</h2>
+<ul>
+<li>시간 복잡도는 자료가 늘어날 때 일의 양이 늘어나는 모양입니다. 자료가
+2배일 때 일이 2배면
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math>,
+약 4배면
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>,
+그대로면
+<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math>입니다.</li>
+<li>시간은 <code>time.perf_counter()</code>로 여러 번 재어 가장 작은
+값을 쓰고, 크기를 바꿔 몇 배가 되는지를 봅니다.</li>
+<li>리스트의 <code>in</code>은 하나씩 비교하고, 집합과 딕셔너리의
+<code>in</code>은 있을 자리를 바로 계산합니다.</li>
+<li>이진 탐색은 절반씩 버려 걸음이 적지만 <strong>정렬된
+자료</strong>에만 씁니다. 정렬되지 않은 자료에서는 오류 없이 틀린 답을
+낼 수 있습니다.</li>
+<li><code>sorted(기록, key=..., reverse=True)[:5]</code>로 상위 5개를
+고릅니다. 값이 같으면 원래 순서를 지킵니다.</li>
+<li>스택은 마지막에 넣은 것부터, 큐는 먼저 넣은 것부터 꺼냅니다. 큐는
+<code>deque</code>의 <code>append()</code>와 <code>popleft()</code>로
+만듭니다.</li>
+<li><code>deque(maxlen=N)</code>은 최근 N개만 남기는 순환 버퍼입니다.
+이동 평균은 <code>len()</code>으로 나누고, <code>None</code>은
+건너뜁니다.</li>
+<li>이동 평균은 흔들림을 줄이지만 원래 값보다 늦게 따라가고, 튀는 값의
+영향이 창 안에 남습니다.</li>
+<li>분석 프로그램은 읽기, 계산, 출력으로 나눕니다. 답을 아는 작은 자료로
+시험하고, 부분의 합을 전체와 대조합니다.</li>
+</ul>
+<p>여기까지가 Part 1입니다. 순환 버퍼와 이동 평균은 10장에서 실제 보드가
+보낸 온도의 추세를 판단할 때 다시 씁니다.</p>
+<h2 id="확인-문제">확인 문제</h2>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li>한 줄로 쓴 코드는 여러 줄로 쓴 코드보다 항상 일을 적게 한다.</li>
+<li><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n^2)</annotation></semantics></math>인
+코드는 자료가 2배가 되면 일이 약 4배가 된다.</li>
+<li>이진 탐색은 정렬되지 않은 리스트를 받으면 오류를 낸다.</li>
+</ol>
+<p><strong>문제 2.</strong> 상황마다 알맞은 것을 <code>집합</code>,
+<code>이진 탐색</code>, <code>스택</code>, <code>큐</code>,
+<code>deque(maxlen=...)</code> 가운데 고르고 이유를 말해 보세요.</p>
+<ol type="1">
+<li>먼저 들어온 인쇄 문서부터 인쇄한다.</li>
+<li>최근에 들은 노래 20곡만 보여 준다.</li>
+<li>회원 번호 10만 개가 있고, 번호가 있는지 수천 번 확인한다.</li>
+<li>그림판에서 방금 그린 선부터 하나씩 지운다.</li>
+<li>온도가 낮은 것부터 정렬된 기록 100만 개에서 25.0도가 있는지 한 번
+찾는다.</li>
+</ol>
+<p><strong>문제 3.</strong> 아래 코드의 출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb109"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>last_two <span class="op">=</span> deque(maxlen<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> value <span class="kw">in</span> [<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">60</span>]:</span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a>    last_two.append(value)</span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">sum</span>(last_two) <span class="op">/</span> <span class="bu">len</span>(last_two))</span></code></pre></div>
+<p><strong>문제 4.</strong> 카페 지출 가운데 가장 큰 것 세 개를 고르려고
+했습니다. 카페 기록은 분명히 5,000원과 6,500원도 있는데 아래처럼
+나왔습니다. 이유를 찾아 고치세요. 7.2의 <code>records</code>를 이어서
+씁니다.</p>
+<div class="sourceCode" id="cb110"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>cafe_records <span class="op">=</span> [record <span class="cf">for</span> record <span class="kw">in</span> records <span class="cf">if</span> record[<span class="dv">1</span>] <span class="op">==</span> <span class="st">&quot;카페&quot;</span>]</span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> record <span class="kw">in</span> <span class="bu">sorted</span>(cafe_records, key<span class="op">=</span><span class="kw">lambda</span> record: record[<span class="dv">3</span>])[:<span class="dv">3</span>]:</span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(record)</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-02&#39;, &#39;카페&#39;, &#39;커피&#39;, 4500)
+(&#39;2026-11-03&#39;, &#39;카페&#39;, &#39;커피&#39;, 4500)
+(&#39;2026-11-04&#39;, &#39;카페&#39;, &#39;커피&#39;, 4500)</code></pre>
+<h2 id="선택-심화-과제-튀는-값에-덜-흔들리는-중앙값">선택 심화 과제:
+튀는 값에 덜 흔들리는 중앙값</h2>
+<p>실습을 먼저 마쳤다면 도전해 보세요. 뒤 장은 이 과제를 했다고 전제하지
+않습니다.</p>
+<p><strong>문제.</strong> 값을 크기 순서로 늘어놓았을 때 가운데에 오는
+값을 <strong>중앙값</strong>이라고 합니다. 7.4의 이동 평균 대신 최근
+값들의 중앙값을 구하는 함수
+<code>get_moving_medians(temps, size)</code>를 만드세요.
+<code>ch07.ipynb</code>에 이어서 작성합니다.</p>
+<ul>
+<li>7.4의 <code>spike_temps</code>와 <code>step_temps</code>를 창 크기
+3으로 넣어, 이동 평균과 이동 중앙값을 나란히 출력합니다.</li>
+<li>개수가 짝수이면 가운데 두 값의 평균을 씁니다.</li>
+<li>결과를 보고 답해 보세요. 튀는 값과 갑자기 바뀐 온도에서 두 방법은
+어떻게 다른가요? 튀는 값이 두 번 이어지면 어떻게 될까요?</li>
+</ul>
+<p><strong>힌트</strong></p>
+<ul>
+<li><code>deque</code>를 <code>sorted()</code>에 넣으면 정렬한 새
+리스트가 나옵니다. 가운데 위치는 <code>len(...) // 2</code>로
+구합니다.</li>
+<li>개수가 홀수인지는 1.3의 <code>%</code>로 확인합니다.</li>
+<li>다 만든 뒤 표준 라이브러리 <code>statistics</code> 모듈의
+<code>median()</code>과 결과가 같은지 비교해 봅니다.</li>
+</ul>
+<p><strong>예상 출력</strong></p>
+<pre class="text"><code>튀는 값
+22.0  평균 22.0  중앙값 22.0
+22.0  평균 22.0  중앙값 22.0
+40.0  평균 28.0  중앙값 22.0
+22.0  평균 28.0  중앙값 22.0
+22.0  평균 28.0  중앙값 22.0
+22.0  평균 22.0  중앙값 22.0
+갑자기 바뀐 온도
+20.0  평균 20.0  중앙값 20.0
+20.0  평균 20.0  중앙값 20.0
+20.0  평균 20.0  중앙값 20.0
+26.0  평균 22.0  중앙값 20.0
+26.0  평균 24.0  중앙값 26.0
+26.0  평균 26.0  중앙값 26.0</code></pre>
+<h2 id="참고-문헌">참고 문헌</h2>
+<ul>
+<li>collections (<code>deque</code>). <a href="https://docs.python.org/3.12/library/collections.html">https://docs.python.org/3.12/library/collections.html</a>
+(Python 3.12)</li>
+<li>time (<code>perf_counter</code>). <a href="https://docs.python.org/3.12/library/time.html">https://docs.python.org/3.12/library/time.html</a>
+(Python 3.12)</li>
+<li>timeit. <a href="https://docs.python.org/3.12/library/timeit.html">https://docs.python.org/3.12/library/timeit.html</a>
+(Python 3.12)</li>
+<li>Expressions (<code>in</code>). <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+(Python 3.12)</li>
+<li>Time complexity of operations on built-in types. <a href="https://docs.python.org/3/builtins/time-complexity.html">https://docs.python.org/3/builtins/time-complexity.html</a>
+(Python 3.15.3)</li>
+<li>Design and History FAQ. <a href="https://docs.python.org/3.12/faq/design.html">https://docs.python.org/3.12/faq/design.html</a>
+(Python 3.12)</li>
+<li>Sorting Techniques. <a href="https://docs.python.org/3.12/howto/sorting.html">https://docs.python.org/3.12/howto/sorting.html</a>
+(Python 3.12)</li>
+<li>Built-in Functions. <a href="https://docs.python.org/3.12/library/functions.html">https://docs.python.org/3.12/library/functions.html</a>
+(Python 3.12)</li>
+<li>bisect. <a href="https://docs.python.org/3.12/library/bisect.html">https://docs.python.org/3.12/library/bisect.html</a>
+(Python 3.12)</li>
+<li>Tutorial 5. Data Structures. <a href="https://docs.python.org/3.12/tutorial/datastructures.html">https://docs.python.org/3.12/tutorial/datastructures.html</a>
+(Python 3.12)</li>
+<li>CPython Modules/_collectionsmodule.c. <a href="https://raw.githubusercontent.com/python/cpython/3.12/Modules/_collectionsmodule.c">https://raw.githubusercontent.com/python/cpython/3.12/Modules/_collectionsmodule.c</a>
+(3.12 브랜치)</li>
+<li>CPython Objects/listobject.c. <a href="https://raw.githubusercontent.com/python/cpython/3.12/Objects/listobject.c">https://raw.githubusercontent.com/python/cpython/3.12/Objects/listobject.c</a>
+(3.12 브랜치)</li>
+<li>statistics. <a href="https://docs.python.org/3.12/library/statistics.html">https://docs.python.org/3.12/library/statistics.html</a>
+(Python 3.12)</li>
+<li><code>__main__</code> — Top-level code environment. <a href="https://docs.python.org/3.12/library/__main__.html">https://docs.python.org/3.12/library/__main__.html</a>
+(Python 3.12)</li>
+<li>MIT 6.100L Lecture 21: Timing Programs, Counting Operations. <a href="https://live.ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/mit6_100l_f22_lec21.pdf">https://live.ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/mit6_100l_f22_lec21.pdf</a>
+(2022 가을)</li>
+<li>CMU 15-122 Lecture 6: Binary Search. <a href="https://www.cs.cmu.edu/~15122-archive/s26/handouts/lectures/06-binsearch.pdf">https://www.cs.cmu.edu/~15122-archive/s26/handouts/lectures/06-binsearch.pdf</a>
+(2026 봄)</li>
+<li>CS50x 강의 노트 3 Algorithms. <a href="https://cs50.harvard.edu/x/2026/notes/3/">https://cs50.harvard.edu/x/2026/notes/3/</a>
+(2026)</li>
+<li>How to Think Like a Computer Scientist: List Algorithms. <a href="https://openbookproject.net/thinkcs/python/english3e/list_algorithms.html">https://openbookproject.net/thinkcs/python/english3e/list_algorithms.html</a>
+(3판)</li>
+<li>Think Python 부록 B Analysis of Algorithms. <a href="https://greenteapress.com/thinkpython2/html/thinkpython2022.html">https://greenteapress.com/thinkpython2/html/thinkpython2022.html</a>
+(2판)</li>
+<li>Averaging and smoothing models (Duke). <a href="https://people.duke.edu/~rnau/411avg.htm">https://people.duke.edu/~rnau/411avg.htm</a>
+(날짜 표기 없음)</li>
+<li>MathWorks: Signal Smoothing. <a href="https://www.mathworks.com/help/signal/ug/signal-smoothing.html">https://www.mathworks.com/help/signal/ug/signal-smoothing.html</a>
+(2026-12-24 열람)</li>
+<li>NIST/SEMATECH Handbook 6.4.2.1 Single Moving Average. <a href="https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm">https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm</a>
+(2026-12-24 열람)</li>
+<li>Cornell: Lab sanity checks. <a href="https://pi.math.cornell.edu/~web171/statsRfun/whencedata/lab3sanity_checks.html">https://pi.math.cornell.edu/~web171/statsRfun/whencedata/lab3sanity_checks.html</a>
+(2026-12-24 열람)</li>
+<li>The Art of Data Science 3.3 Characteristics of a Good Question. <a href="https://bookdown.org/rdpeng/artofdatascience/characteristics-of-a-good-question.html">https://bookdown.org/rdpeng/artofdatascience/characteristics-of-a-good-question.html</a>
+(2026-12-24 열람)</li>
+<li>Good enough practices in scientific computing. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5480810">https://pmc.ncbi.nlm.nih.gov/articles/PMC5480810</a>
+(2017)</li>
+<li>Software Carpentry: Command-Line Programs. <a href="https://swcarpentry.github.io/python-novice-inflammation/12-cmdline.html">https://swcarpentry.github.io/python-novice-inflammation/12-cmdline.html</a>
+(2026-12-24 열람)</li>
+<li>Aalto Scientific Computing: Pitfalls of Jupyter Notebooks. <a href="https://scicomp.aalto.fi/scicomp/jupyter-pitfalls/">https://scicomp.aalto.fi/scicomp/jupyter-pitfalls/</a>
+(2026-12-24 열람)</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 3. 리스트, 튜플, 딕셔너리, 집합, 문자열 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 3. 리스트, 튜플, 딕셔너리, 집합, 문자열 — 확인
+문제 정답과 해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li>원소가 5개인 리스트 <code>a</code>의 마지막 원소는
+<code>a[5]</code>이다.</li>
+<li><code>{}</code>는 빈 집합이다.</li>
+<li><code>text.replace(&quot;,&quot;, &quot;&quot;)</code>만 적으면 <code>text</code>에서
+쉼표가 사라진다.</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li>X. 인덱스는 0부터 4까지입니다. 마지막 원소는 <code>a[4]</code>나
+<code>a[-1]</code>입니다.</li>
+<li>X. 빈 딕셔너리입니다. 빈 집합은 <code>set()</code>입니다.</li>
+<li>X. 문자열 메서드는 새 문자열을 돌려주고 원래 문자열은 그대로 둡니다.
+<code>text = text.replace(&quot;,&quot;, &quot;&quot;)</code>로 적어야 합니다.</li>
+</ol>
+<p><strong>문제 2.</strong> 아래 코드의 출력을 예상해 보세요.
+<code>original</code>이 바뀌지 않게 하려면 어디를 고쳐야 할까요?</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>original <span class="op">=</span> [<span class="dv">9000</span>, <span class="dv">4500</span>, <span class="dv">12000</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>changed <span class="op">=</span> original</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>changed.sort()</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(original)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<pre class="text"><code>[4500, 9000, 12000]</code></pre>
+<p><code>changed = original</code>은 같은 리스트에 이름을 하나 더 붙일
+뿐입니다. 그래서 <code>changed</code>를 정렬하면 <code>original</code>도
+바뀝니다. 둘째 줄을 <code>changed = original.copy()</code>로 고치거나,
+둘째 줄과 셋째 줄 대신 <code>changed = sorted(original)</code>을
+씁니다.</p>
+<p><strong>문제 3.</strong> 구독 기록을 이름별로 더하려고 합니다.
+실행하면 어떤 오류가 날까요? 이유를 설명하고 고치세요.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fees <span class="op">=</span> [(<span class="st">&quot;음악&quot;</span>, <span class="dv">10900</span>), (<span class="st">&quot;영상&quot;</span>, <span class="dv">13900</span>), (<span class="st">&quot;음악&quot;</span>, <span class="dv">10900</span>)]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fee_totals <span class="op">=</span> {}</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, fee <span class="kw">in</span> fees:</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    fee_totals[name] <span class="op">+=</span> fee</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fee_totals)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p>1회차에서 <code>KeyError: &#39;음악&#39;</code>이 납니다. 빈 딕셔너리에는
+<code>음악</code>이라는 키가 없으므로 더할 값을 읽을 수 없습니다.
+<code>get()</code>으로 없을 때의 값을 0으로 정합니다.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fees <span class="op">=</span> [(<span class="st">&quot;음악&quot;</span>, <span class="dv">10900</span>), (<span class="st">&quot;영상&quot;</span>, <span class="dv">13900</span>), (<span class="st">&quot;음악&quot;</span>, <span class="dv">10900</span>)]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fee_totals <span class="op">=</span> {}</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, fee <span class="kw">in</span> fees:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    fee_totals[name] <span class="op">=</span> fee_totals.get(name, <span class="dv">0</span>) <span class="op">+</span> fee</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fee_totals)</span></code></pre></div>
+<pre class="text"><code>{&#39;음악&#39;: 21800, &#39;영상&#39;: 13900}</code></pre>
+<p><strong>문제 4.</strong>
+<code>&quot; 2026-11-06 , 식비, 점심 , 8,500원&quot;</code>을
+<code>split(&quot;,&quot;)</code>으로 나누면 몇 조각이 될까요? 이 기록을
+<code>(&quot;2026-11-06&quot;, &quot;식비&quot;, &quot;점심&quot;, 8500)</code>으로 바꾸기 쉽게 하려면
+금액을 어떻게 적어 두어야 할까요? 그렇게 고친 줄을 튜플로 바꾸는 코드를
+적어 보세요.</p>
+<p><strong>정답과 해설</strong></p>
+<p>5조각입니다. 금액 안의 쉼표에서도 나뉘기 때문입니다. 금액을 쉼표와
+&quot;원&quot; 없이 <code>8500</code>으로 적어 둡니다.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>memo <span class="op">=</span> <span class="st">&quot; 2026-11-06 , 식비, 점심 , 8500&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>memo_parts <span class="op">=</span> [part.strip() <span class="cf">for</span> part <span class="kw">in</span> memo.split(<span class="st">&quot;,&quot;</span>)]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>memo_date, memo_category, memo_item, memo_amount <span class="op">=</span> memo_parts</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((memo_date, memo_category, memo_item, <span class="bu">int</span>(memo_amount)))</span></code></pre></div>
+<pre class="text"><code>(&#39;2026-11-06&#39;, &#39;식비&#39;, &#39;점심&#39;, 8500)</code></pre>
+<p>조각마다 <code>strip()</code>을 하는 일을 컴프리헨션으로 적었습니다.
+3.4처럼 이름마다 <code>strip()</code>을 해도 맞습니다.</p>
+<p><strong>문제 5.</strong> 날짜별 지출
+<code>[15100, 16500, 6100, 10900, 14600, 49500, 26300]</code>에서
+15,000원 이상인 값만 담은 리스트를 컴프리헨션으로 만드세요. 일주일
+합계를 구하는 일도 컴프리헨션이 알맞을까요?</p>
+<p><strong>정답과 해설</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>day_records <span class="op">=</span> [<span class="dv">15100</span>, <span class="dv">16500</span>, <span class="dv">6100</span>, <span class="dv">10900</span>, <span class="dv">14600</span>, <span class="dv">49500</span>, <span class="dv">26300</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>over_15000 <span class="op">=</span> [day_total <span class="cf">for</span> day_total <span class="kw">in</span> day_records <span class="cf">if</span> day_total <span class="op">&gt;=</span> <span class="dv">15000</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(over_15000)</span></code></pre></div>
+<pre class="text"><code>[15100, 16500, 49500, 26300]</code></pre>
+<p>합계는 앞 회차의 결과에 더해 가는 일이므로 알맞지 않습니다.
+<code>sum(day_records)</code>나 반복문으로 구합니다.</p>
+</body>
+</html>

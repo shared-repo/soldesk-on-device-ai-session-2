@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 10. 연동 미니 프로젝트: 수집→판단→제어 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 10. 연동 미니 프로젝트: 수집→판단→제어 — 확인
+문제 정답과 해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 <code>on_message</code>는 단계가 바뀌면
+그 자리에서 명령을 보내고 응답을 기다립니다. 노드는 명령을 받자마자
+응답하는데도 항상 <code>5초 안에 응답이 없습니다</code>가 나옵니다.
+까닭을 말하고 고치는 방법을 써 보세요. <code>...</code>에는 단계를
+판정하는 코드가 있다고 봅니다.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_message(client, userdata, message):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> parse_payload(message.payload)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    ...</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> level <span class="op">!=</span> before:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        client.publish(config.TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;cmd&quot;</span>, json.dumps(threshold_command(level)), qos<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        ack <span class="op">=</span> wait_for_ack(userdata[<span class="st">&quot;acks&quot;</span>], <span class="st">&quot;set_threshold&quot;</span>, <span class="fl">5.0</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ack <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="st">&quot;5초 안에 응답이 없습니다&quot;</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p>콜백은 네트워크 루프가 부릅니다. 메시지를 실제로 보내고 받는 일도
+네트워크 루프가 합니다. 콜백이 <code>wait_for_ack()</code>에서 기다리는
+5초 동안 루프는 아무것도 하지 못합니다.</p>
+<p>그래서 <code>publish()</code>한 명령은 콜백이 끝난
+<strong>뒤에야</strong> 나갑니다. 노드가 바로 응답해도 이미 기다리기를
+그만둔 다음입니다.</p>
+<p><code>on_message</code>는 메시지를 <code>deque</code>에 넣기만 하게
+고칩니다. 판단하고, 보내고, 기다리는 일은 메인 루프가 합니다. 이 장의
+<code>main.py</code>가 그 모양입니다.</p>
+<p><strong>문제 2.</strong> <code>TrendJudge</code>의 지금 단계가
+주의이고, 판정 기준은 이 장의 예시값입니다. 새 이동 평균과 1분 동안 오른
+폭이 다음과 같을 때 <code>update()</code>가 돌려주는 단계는
+무엇일까요?</p>
+<ol type="1">
+<li>평균 26.5 °C, 오른 폭 +0.1 °C</li>
+<li>평균 25.8 °C, 오른 폭 +0.1 °C</li>
+<li>평균 25.0 °C, 오른 폭 +1.1 °C</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li><strong>주의</strong>입니다. 그대로 판정하면 정상이지만, 내릴 때는
+여유를 더해 26.5 + 1.0 = 27.5로 다시 봅니다. 27.0 이상이므로 내리지
+않습니다.</li>
+<li><strong>정상</strong>입니다. 25.8 + 1.0 = 26.8은 27.0보다 작고, 0.1
++ 0.3 = 0.4는 0.5보다 작습니다. 여유를 더해도 정상이므로 내립니다.</li>
+<li><strong>위험</strong>입니다. 평균은 낮지만 오른 폭이 1.0 이상입니다.
+올릴 때는 여유 없이 바로 올립니다.</li>
+</ol>
+<p><strong>문제 3.</strong> <code>monitor_log.csv</code>에서 경보가 켜진
+행을 세려고 합니다. 경보가 한 번도 켜지지 않은 기록인데 결과가 전체 행
+수와 같습니다. 까닭을 말하고 고쳐 보세요. 또 이 코드에
+<code>float(row[&quot;temp_c&quot;])</code>를 더하면 어떤 행에서 어떤 예외가
+날까요?</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>alarm_rows <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;monitor_log.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> row[<span class="st">&quot;alarm&quot;</span>]:</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            alarm_rows <span class="op">+=</span> <span class="dv">1</span></span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p>CSV에서 읽은 <code>alarm</code>은 문자열 <code>&quot;False&quot;</code>나
+<code>&quot;True&quot;</code>입니다. 비어 있지 않은 문자열은 조건문에서 참으로
+다뤄지므로 모든 행을 셉니다. <code>if row[&quot;alarm&quot;] == &quot;True&quot;:</code>로
+고칩니다.</p>
+<p>측정에 실패한 행은 <code>temp_c</code>가 빈 문자열입니다.
+<code>float(&quot;&quot;)</code>는 <code>ValueError</code>를 냅니다.
+<code>row[&quot;temp_c&quot;] == &quot;&quot;</code>인 행을 먼저 건너뜁니다.</p>
+<p><strong>문제 4.</strong> 10.3의 <code>main.py</code>는 연결을
+확인하지 않고 명령을 QoS 1로 바로 보냅니다. 위험이 되는 순간 PC가 조용히
+끊겼고, 프로그램은 그것을 모른 채 26.0도 명령을 발행했습니다. 3분 뒤
+다시 연결되었을 때 방은 이미 식어 있었습니다.</p>
+<ol type="1">
+<li>다시 연결되면 노드에 어떤 일이 생길까요?</li>
+<li>10.4의 <code>Controller</code>가 이 문제를 줄이는 방법을 세 가지 써
+보세요.</li>
+<li>그래도 남는 한계는 무엇일까요?</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li><code>paho-mqtt</code>가 저장해 둔 26.0도 명령이 그제야 노드에
+도착합니다. 3분 전 상황에 맞춘 낡은 명령입니다. 노드의 임계값이 26.0도로
+낮아져, 온도가 조금만 높아도 경보가 울립니다.</li>
+<li>세 가지는 다음과 같습니다.
+<ul>
+<li>끊김을 알아차린 뒤에는 <code>is_connected()</code>가
+<code>False</code>이므로 보내지 않고 보류합니다. 알아차리기 전에도 한
+번에 최대 세 번, 30초 간격으로만 보내므로 저장되는 명령이 끝없이 늘지
+않습니다.</li>
+<li>보류하는 명령은 가장 새 것 하나만 남깁니다.</li>
+<li>다시 연결될 때마다 지금 단계의 임계값을 보내고 응답으로
+확인합니다.</li>
+</ul></li>
+<li>끊긴 동안에는 센서 값이 오지 않아 판단이 위험에 머물러 있습니다.
+그래서 다시 연결된 직후에 보내는 값도 26.0도입니다. 새 값이 버퍼에 차서
+단계가 내려올 때까지 수십 초가 더 걸립니다.</li>
+</ol>
+<p><strong>문제 5.</strong> 노드가 5초마다 값을 보냅니다. 이동 평균의 창
+크기를 6에서 12로 바꾸면 변화를 알아채는 시간이 얼마나 더 늦어질까요?
+창을 키우면 좋아지는 점도 하나 말해 보세요.</p>
+<p><strong>정답과 해설</strong></p>
+<p>평균 나이는 창 크기가 6이면 (6 − 1) ÷ 2 = 2.5주기, 12이면 (12 − 1) ÷
+2 = 5.5주기입니다. 3주기, 곧 <strong>약 15초</strong> 더 늦습니다.</p>
+<p>대신 더 많은 값을 평균하므로 흔들림이 줄어듭니다. 가만히 두었을 때
+단계가 잘못 바뀌는 일이 적어집니다. 어느 쪽이 알맞은지는 단계 7처럼 자기
+기록으로 확인합니다.</p>
+</body>
+</html>

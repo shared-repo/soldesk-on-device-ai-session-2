@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 1. Python 시작하기</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 1. Python 시작하기</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#학습-목표" id="toc-학습-목표">학습 목표</a></li>
+<li><a href="#11-프로그램과-python-컴퓨터에게-일을-시키는-방법-인터프리터-이-교재에서-만들-것" id="toc-11-프로그램과-python-컴퓨터에게-일을-시키는-방법-인터프리터-이-교재에서-만들-것">1.1
+프로그램과 Python: 컴퓨터에게 일을 시키는 방법, 인터프리터, 이 교재에서
+만들 것</a></li>
+<li><a href="#12-개발-환경-명령-창-기초폴더-이동-프로그램-실행-miniconda-가상환경-만들고-활성화하기-vs-code에서-노트북과-py-파일-실행하기-오류-메시지-읽기-실습" id="toc-12-개발-환경-명령-창-기초폴더-이동-프로그램-실행-miniconda-가상환경-만들고-활성화하기-vs-code에서-노트북과-py-파일-실행하기-오류-메시지-읽기-실습">1.2
+개발 환경: 명령 창 기초(폴더 이동, 프로그램 실행), Miniconda 가상환경
+만들고 활성화하기, VS Code에서 노트북과 <code>.py</code> 파일 실행하기,
+오류 메시지 읽기 [실습]</a></li>
+<li><a href="#13-변수-자료형-연산자-형-변환-커피값은-한-달에-1년에-얼마일까-셀-실행-순서-확인하기-실습" id="toc-13-변수-자료형-연산자-형-변환-커피값은-한-달에-1년에-얼마일까-셀-실행-순서-확인하기-실습">1.3
+변수, 자료형, 연산자, 형 변환: 커피값은 한 달에, 1년에 얼마일까, 셀 실행
+순서 확인하기 [실습]</a></li>
+<li><a href="#14-입출력과-문자열-포매팅-input-print-f-string으로-구독료-계산기-만들기-문자열-반복-실습" id="toc-14-입출력과-문자열-포매팅-input-print-f-string으로-구독료-계산기-만들기-문자열-반복-실습">1.4
+입출력과 문자열 포매팅: <code>input</code>, <code>print</code>,
+f-string으로 구독료 계산기 만들기, 문자열 반복 [실습]</a></li>
+<li><a href="#요약" id="toc-요약">요약</a></li>
+<li><a href="#확인-문제" id="toc-확인-문제">확인 문제</a></li>
+<li><a href="#선택-심화-과제-한-달-고정-지출-영수증" id="toc-선택-심화-과제-한-달-고정-지출-영수증">선택 심화 과제: 한 달
+고정 지출 영수증</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">참고 문헌</a></li>
+</ul>
+</nav>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>프로그램이 무엇인지 설명하고, Python 개발 환경을 준비해 VS Code의
+노트북과 <code>.py</code> 파일로 프로그램을 실행할 수 있다.</li>
+<li>변수, 자료형, 연산자로 생활 속 금액을 계산할 수 있다.</li>
+<li>입력을 받아 보기 좋게 출력하는 프로그램을 만들 수 있다.</li>
+</ul>
+<p>이 장은 프로그래밍을 해 본 적이 없다고 보고 시작합니다. 코드는
+눈으로만 읽지 말고 직접 입력해 보세요. 오타로 오류를 만나는 것도 연습의
+일부입니다.</p>
+<h2 id="11-프로그램과-python-컴퓨터에게-일을-시키는-방법-인터프리터-이-교재에서-만들-것">1.1
+프로그램과 Python: 컴퓨터에게 일을 시키는 방법, 인터프리터, 이 교재에서
+만들 것</h2>
+<h3 id="프로그램은-순서대로-적은-지시입니다">프로그램은 순서대로 적은
+지시입니다</h3>
+<p><strong>프로그램</strong>은 컴퓨터에게 시킬 일을 순서대로 적은
+것입니다. 라면 끓이는 방법을 적은 글과 비슷합니다.</p>
+<ol type="1">
+<li>물을 끓인다.</li>
+<li>면과 스프를 넣는다.</li>
+<li>4분 동안 끓인다.</li>
+<li>그릇에 담는다.</li>
+</ol>
+<p>1번과 4번을 바꾸면 라면이 되지 않습니다. 지시가 같아도 순서가 다르면
+결과가 달라집니다.</p>
+<p>사람은 &quot;적당히 끓여 줘&quot;라는 말도 알아듣습니다. 컴퓨터는 적힌 지시만
+그대로 따릅니다. 그래서 프로그램에는 할 일을 빠짐없이, 정확한 순서로
+적어야 합니다.</p>
+<blockquote>
+<p><strong>해 보기 (3분)</strong>: &quot;편의점에서 음료수 하나 사 오기&quot;를
+다섯 줄 안팎의 지시로 적어 보세요. 옆 사람이 적힌 그대로만 움직인다면
+빠진 지시가 있나요?</p>
+</blockquote>
+<h3 id="프로그램이-하는-일은-다섯-가지로-나눌-수-있습니다">프로그램이
+하는 일은 다섯 가지로 나눌 수 있습니다</h3>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>예</th>
+<th>배우는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입력</td>
+<td>월 요금을 키보드로 받는다</td>
+<td>1장</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>계산한 금액을 화면에 보여 준다</td>
+<td>1장</td>
+</tr>
+<tr>
+<td>계산</td>
+<td>커피값에 잔 수를 곱한다</td>
+<td>1장</td>
+</tr>
+<tr>
+<td>조건에 따른 실행</td>
+<td>예산을 넘었을 때만 알린다</td>
+<td>2장</td>
+</tr>
+<tr>
+<td>반복</td>
+<td>7일 치 기록을 하나씩 더한다</td>
+<td>2장</td>
+</tr>
+</tbody>
+</table>
+<p>큰 프로그램도 이 다섯 가지를 엮어서 만듭니다.</p>
+<h3 id="인터프리터가-코드를-실행합니다">인터프리터가 코드를
+실행합니다</h3>
+<p>사람이 프로그램을 적은 글을 <strong>소스 코드</strong>라고 합니다.
+줄여서 코드라고도 부릅니다. 코드를 적을 때 쓰는 말이 프로그래밍
+언어이고, 이 교재에서는 <strong>Python</strong>을 씁니다.</p>
+<p>다음은 Python 코드 한 줄입니다. 4,500원짜리 커피 20잔의 값을 계산해
+화면에 보여 줍니다. <code>*</code>는 곱하기입니다. 지금은 읽기만 하고,
+실행은 1.2에서 합니다.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">4500</span> <span class="op">*</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre class="text"><code>90000</code></pre>
+<p>코드를 적어 두기만 해서는 아무 일도 일어나지 않습니다. 코드를 실행해
+줄 프로그램이 필요합니다. 소스 코드를 받아 바로 실행해 주는 프로그램을
+<strong>인터프리터</strong>(interpreter)라고 합니다. &quot;Python을
+설치한다&quot;는 말은 Python 인터프리터를 PC에 넣는다는 뜻입니다.</p>
+<pre class="text"><code>소스 코드  →  Python 인터프리터  →  실행 결과</code></pre>
+<p>인터프리터가 있으면 코드를 조금 적고 바로 결과를 볼 수 있습니다. 이
+교재는 이 장점을 살려 짧은 코드를 하나씩 실행하며 배웁니다.</p>
+<h3 id="이-교재에서-만들-것">이 교재에서 만들 것</h3>
+<p>1~4장에서는 가상 인물의 지출과 생활 기록을 다룹니다. 처음에는 커피값
+하나로 시작하고, 장이 지날수록 다루는 기록이 늘어납니다.</p>
+<table>
+<thead>
+<tr>
+<th>장</th>
+<th>만들 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1장</td>
+<td>커피값과 구독료 계산기</td>
+</tr>
+<tr>
+<td>2장</td>
+<td>일주일 걸음 수와 스크린 타임 분석</td>
+</tr>
+<tr>
+<td>3~4장</td>
+<td>일주일 지출을 분류별로 정리하는 코드</td>
+</tr>
+<tr>
+<td>5장</td>
+<td>가계부와 가상 센서</td>
+</tr>
+<tr>
+<td>6~7장</td>
+<td>한 달 기록 파일을 읽어 질문에 답하는 프로그램</td>
+</tr>
+<tr>
+<td>8~10장</td>
+<td>실제 장치와 데이터를 주고받는 프로그램</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-개발-환경-명령-창-기초폴더-이동-프로그램-실행-miniconda-가상환경-만들고-활성화하기-vs-code에서-노트북과-py-파일-실행하기-오류-메시지-읽기-실습">1.2
+개발 환경: 명령 창 기초(폴더 이동, 프로그램 실행), Miniconda 가상환경
+만들고 활성화하기, VS Code에서 노트북과 <code>.py</code> 파일 실행하기,
+오류 메시지 읽기 [실습]</h2>
+<p>이 절에서는 코드를 실행할 준비를 합니다. Miniconda와 VS Code, VS
+Code의 Python·Jupyter 확장은 PC에 이미 설치되어 있다고 봅니다. 확장은 VS
+Code에 기능을 더해 주는 프로그램입니다.</p>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>명령 창</td>
+<td>글자로 명령을 입력해 PC에 일을 시킨다</td>
+</tr>
+<tr>
+<td>Miniconda</td>
+<td>Python과 가상환경을 준비한다</td>
+</tr>
+<tr>
+<td>VS Code</td>
+<td>코드를 적고 실행한다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="실습-1단계-명령-창에서-실습-폴더-만들기">실습 1단계: 명령 창에서
+실습 폴더 만들기</h3>
+<p><strong>명령 창</strong>은 마우스 대신 글자로 명령을 내리는 창입니다.
+Windows에서는 시작 메뉴에서 <strong>Anaconda Prompt</strong>를 찾아
+엽니다. Mac에서는 터미널을 엽니다.</p>
+<p>글자를 입력하는 줄의 맨 앞에 <code>(base)</code>가 보이면 준비된
+것입니다. 명령 창은 항상 폴더 하나를 &quot;현재 폴더&quot;로 삼습니다. 처음에는
+보통 <strong>사용자 홈 폴더</strong>에서 시작합니다. PC에 로그인한
+사용자의 이름으로 된 폴더입니다.</p>
+<p>아래 명령을 <strong>한 줄씩</strong> 입력하고 줄마다
+<code>Enter</code>를 누르세요. <code>npu-python</code> 폴더를 만들고 그
+안으로 옮기는 명령입니다.</p>
+<pre class="console"><code>mkdir npu-python
+cd npu-python</code></pre>
+<p>입력하는 줄에 보이는 폴더 이름이 <code>npu-python</code>으로
+바뀌었는지 확인합니다. 자주 쓰는 명령은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>Anaconda Prompt</th>
+<th>Mac 터미널</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>현재 폴더 보기</td>
+<td><code>cd</code></td>
+<td><code>pwd</code></td>
+</tr>
+<tr>
+<td>폴더 안의 목록 보기</td>
+<td><code>dir</code></td>
+<td><code>ls</code></td>
+</tr>
+<tr>
+<td>안쪽 폴더로 옮기기</td>
+<td><code>cd 폴더이름</code></td>
+<td><code>cd 폴더이름</code></td>
+</tr>
+<tr>
+<td>한 단계 위로 옮기기</td>
+<td><code>cd ..</code></td>
+<td><code>cd ..</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>cd ..</code>로 한 단계 위로 갔다가
+<code>cd npu-python</code>으로 다시 돌아와 보세요. 앞으로 7장까지의
+파일은 모두 <code>npu-python</code> 폴더 바로 아래에 둡니다.</p>
+<p>돌아온 뒤에는 <code>cd</code>(Mac은 <code>pwd</code>)만 입력해 현재
+폴더의 전체 위치를 확인하고 적어 두세요. 4단계에서 VS Code로 같은 폴더를
+찾을 때 씁니다.</p>
+<h3 id="실습-2단계-가상환경-만들고-활성화하기">실습 2단계: 가상환경
+만들고 활성화하기</h3>
+<p><strong>가상환경</strong>은 다른 프로그램에 영향을 주지 않도록 따로
+떼어 놓은 Python 실행 공간입니다. 과정마다 필요한 Python 버전이 다를 수
+있어서 따로 만듭니다. 이 교재는 Python 3.12를 씁니다.</p>
+<p>다음 명령으로 <code>npu-python-312</code>라는 가상환경을
+만듭니다.</p>
+<pre class="console"><code>conda create -n npu-python-312 python=3.12</code></pre>
+<p>설치할 목록을 보여 주고 계속할지 물으면 <code>y</code>를 입력하고
+<code>Enter</code>를 누릅니다. 약관에 동의할지 묻는 질문이 나오면 바로
+답하지 말고 강사의 안내를 따르세요.</p>
+<p>만든 가상환경은 <strong>활성화</strong>해야 쓸 수 있습니다. 활성화는
+&quot;지금부터 이 명령 창에서는 이 환경을 쓰겠다&quot;고 정하는 일입니다.</p>
+<pre class="console"><code>conda activate npu-python-312
+python --version</code></pre>
+<p>줄 앞의 <code>(base)</code>가 <code>(npu-python-312)</code>로 바뀌고,
+버전은 다음처럼 나옵니다. <code>3.12</code> 뒤의 숫자는 다를 수
+있습니다.</p>
+<pre class="text"><code>Python 3.12.16</code></pre>
+<p>활성화는 그 명령 창에만 적용됩니다. 명령 창을 새로 열면
+<code>cd npu-python</code>과
+<code>conda activate npu-python-312</code>를 다시 입력해야 합니다.</p>
+<h3 id="실습-3단계-노트북-실행에-필요한-프로그램-설치하기">실습 3단계:
+노트북 실행에 필요한 프로그램 설치하기</h3>
+<p><strong>노트북</strong>은 코드와 실행 결과를 한 화면에 모아 두는
+파일이며, 다음 단계에서 만듭니다. <code>ipykernel</code>은 노트북의
+코드를 가상환경의 Python으로 실행해 주는 프로그램입니다. VS Code에서
+노트북을 쓰려면 가상환경에 <code>ipykernel</code>이 있어야 합니다.</p>
+<p>줄 앞에 <code>(npu-python-312)</code>가 있는지 먼저 확인하고 다음
+명령을 입력합니다. <code>pip</code>는 Python에 기능을 더 설치하는
+도구이며 4장에서 자세히 배웁니다.</p>
+<pre class="console"><code>pip install ipykernel==7.4.0</code></pre>
+<p>설치가 끝나면 다음 명령으로 확인합니다. 결과에서
+<code>Version: 7.4.0</code>을 찾으면 됩니다.</p>
+<pre class="console"><code>pip show ipykernel</code></pre>
+<p><strong>설치가 끝난 뒤에</strong> 다음 단계로 넘어가세요. 명령 창은
+5단계에서 다시 쓰므로 닫지 않습니다.</p>
+<h3 id="실습-4단계-노트북-만들고-첫-코드-실행하기">실습 4단계: 노트북
+만들고 첫 코드 실행하기</h3>
+<p>노트북의 파일 이름은 <code>.ipynb</code>로 끝납니다. 노트북에서
+코드를 담는 칸을 <strong>셀</strong>이라고 하고, 셀의 코드를 실행하는
+프로그램을 <strong>커널</strong>(kernel)이라고 합니다. 커널로 방금 만든
+가상환경을 고르면 됩니다.</p>
+<ol type="1">
+<li>VS Code를 열고 File 메뉴의 Open Folder로 1단계에서 만든
+<code>npu-python</code> 폴더를 엽니다. 1단계에서 적어 둔 위치를 보고
+찾으세요. 폴더를 믿을 수 있는지 물으면 직접 만든 폴더이므로 신뢰한다고
+답합니다. 신뢰하지 않으면 셀을 실행할 수 없습니다.</li>
+<li>왼쪽 파일 목록에서 새 파일을 만들고 이름을 <code>ch01.ipynb</code>로
+적습니다.</li>
+<li>노트북 오른쪽 위의 <strong>Select Kernel</strong>을 누릅니다.
+<strong>Python Environments</strong>에서 <code>npu-python-312</code>를
+고릅니다. 최근에 쓴 커널만 보이면 **Select Another Kernel...**을 먼저
+누릅니다.</li>
+<li>코드 셀에 아래 코드를 입력합니다. 셀이 없으면 코드 셀을 하나
+추가합니다.</li>
+<li><code>Ctrl+Enter</code>를 눌러 실행합니다.</li>
+</ol>
+<p>메뉴의 이름과 위치는 VS Code 버전과 언어 설정에 따라 조금 다를 수
+있습니다.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;안녕하세요&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>안녕하세요</code></pre>
+<p><code>print()</code>는 괄호 안의 내용을 화면에 보여 줍니다. 화면에
+보여 줄 글자는 큰따옴표로 감쌉니다.</p>
+<p>자주 쓰는 조작은 다음과 같습니다. 셀을 하나 더 만들어 여러분의 이름을
+출력해 보면서 익히세요.</p>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지금 셀만 실행</td>
+<td><code>Ctrl+Enter</code></td>
+</tr>
+<tr>
+<td>실행하고 아래 셀로 이동</td>
+<td><code>Shift+Enter</code></td>
+</tr>
+<tr>
+<td>실행하고 아래에 새 셀 추가</td>
+<td><code>Alt+Enter</code></td>
+</tr>
+<tr>
+<td>실행하지 않고 아래에 코드 셀 추가</td>
+<td><code>Esc</code>를 누른 뒤 <code>B</code></td>
+</tr>
+<tr>
+<td>셀 삭제</td>
+<td><code>Esc</code>를 누른 뒤 <code>D</code>를 두 번</td>
+</tr>
+<tr>
+<td>위에서부터 모든 셀 실행</td>
+<td>위쪽 도구 모음의 <strong>Run All</strong></td>
+</tr>
+<tr>
+<td>커널 다시 시작</td>
+<td>위쪽 도구 모음의 <strong>Restart</strong></td>
+</tr>
+<tr>
+<td>노트북 저장</td>
+<td><code>Ctrl+S</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mac에서는 저장할 때 <code>Ctrl</code> 대신 <code>Cmd</code>를,
+<code>Alt</code> 대신 <code>Option</code>을 누릅니다.</p>
+<p><strong>Restart</strong>를 누르고, 확인 창이 나오면 다시 시작한다고
+답하세요. 그다음 <strong>Run All</strong>을 누릅니다. 지금은 결과가
+같습니다. 이 두 가지가 왜 필요한지는 1.3에서 확인합니다.</p>
+<p>셀에는 코드 셀과 글을 적는 Markdown 셀이 있습니다. 코드를 실행했는데
+글자만 그대로 보이면 Markdown 셀에 적은 것입니다. 코드 셀을 추가해 옮겨
+적으세요.</p>
+<h3 id="실습-5단계-같은-코드를-py-파일로-실행하기">실습 5단계: 같은
+코드를 <code>.py</code> 파일로 실행하기</h3>
+<p>이번에는 같은 코드를 파일에 적어 명령 창에서 실행합니다. 설치가
+늦어졌다면 이 단계는 강사의 시연으로 보고, 4장에서 직접 해 봅니다.</p>
+<ol type="1">
+<li>VS Code의 파일 목록에서 새 파일 <code>hello.py</code>를
+만듭니다.</li>
+<li>아래 코드를 입력하고 <code>Ctrl+S</code>로
+<strong>저장합니다</strong>. 저장하지 않은 내용은 실행되지
+않습니다.</li>
+</ol>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># hello.py</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;안녕하세요&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>안녕하세요</code></pre>
+<p><code>#</code> 뒤의 글은 <strong>주석</strong>입니다. 사람이 읽으려고
+적는 메모이며 실행되지 않습니다.</p>
+<ol start="3" type="1">
+<li>앞에서 쓰던 명령 창으로 돌아갑니다. 줄 앞에
+<code>(npu-python-312)</code>가 있고 현재 폴더가
+<code>npu-python</code>인지 확인합니다.</li>
+<li>다음 명령을 입력합니다. &quot;Python 인터프리터로 <code>hello.py</code>를
+실행하라&quot;는 뜻입니다.</li>
+</ol>
+<pre class="console"><code>python hello.py</code></pre>
+<p>노트북과 똑같이 <code>안녕하세요</code>가 나옵니다. 두 방법은 이렇게
+나눠 씁니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>노트북(<code>.ipynb</code>)</th>
+<th><code>.py</code> 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실행 단위</td>
+<td>셀 하나씩</td>
+<td>파일 전체를 위에서부터</td>
+</tr>
+<tr>
+<td>결과를 보는 곳</td>
+<td>셀 바로 아래</td>
+<td>명령 창</td>
+</tr>
+<tr>
+<td>알맞은 때</td>
+<td>조금씩 실행하며 배우고 살펴볼 때</td>
+<td>완성한 프로그램을 실행할 때</td>
+</tr>
+</tbody>
+</table>
+<p>1~7장은 주로 노트북으로 진행합니다. 코드를 여러 파일로 나누는 4장
+뒷부분과 7장의 완성 프로그램, 8~10장은 <code>.py</code> 파일로
+만듭니다.</p>
+<h3 id="실습-6단계-오류-메시지-읽기">실습 6단계: 오류 메시지 읽기</h3>
+<p>코드에 문제가 있으면 인터프리터가 <strong>오류 메시지</strong>를 보여
+줍니다. 무엇이 잘못되었는지 알려 주는 안내문입니다. 일부러 오타를 내서
+읽는 연습을 합니다. 노트북에 새 셀을 만들고 <code>print</code>에서
+<code>i</code>를 뺀 코드를 실행하세요.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>prnt(<span class="st">&quot;안녕하세요&quot;</span>)</span></code></pre></div>
+<p>여러 줄이 나오지만 <strong>마지막 줄부터</strong> 읽습니다.</p>
+<pre class="text"><code>NameError: name &#39;prnt&#39; is not defined</code></pre>
+<p>마지막 줄은 &quot;오류 종류: 설명&quot; 모양입니다.</p>
+<ul>
+<li><code>NameError</code>: 이름과 관련된 오류입니다.</li>
+<li><code>name &#39;prnt&#39; is not defined</code>: <code>prnt</code>라는
+이름은 정해진 적이 없다는 뜻입니다.</li>
+</ul>
+<p>마지막 줄 위쪽은 어디에서 오류가 났는지를 보여 줍니다. 이제
+<code>prnt</code>를 <code>print</code>로 고쳐 다시 실행하세요.</p>
+<p>이번에는 닫는 따옴표를 빼 봅니다.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;안녕하세요)</span></span></code></pre></div>
+<pre class="text"><code>SyntaxError: unterminated string literal (detected at line 1)</code></pre>
+<p><code>SyntaxError</code>는 Python의 문법에 맞지 않는다는 뜻입니다.
+뒤의 설명은 1번째 줄에서 글자가 끝나지 않았다고 알려 줍니다.</p>
+<p>같은 오류라도 노트북과 명령 창의 모양은 다릅니다. 명령 창에서는
+마지막 줄에 <code>Did you mean: &#39;print&#39;?</code> 같은 제안이 더 붙기도
+합니다. 콜론(<code>:</code>) 앞의 오류 종류를 먼저 보면 어느 화면에서든
+실마리를 찾을 수 있습니다.</p>
+<p>확인했으면 오류를 낸 셀은 <strong>지우세요</strong>. 남겨 두면
+<strong>Run All</strong>이 그 셀에서 멈출 수 있습니다.</p>
+<h3 id="막혔을-때-보는-표">막혔을 때 보는 표</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>해 볼 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python --version</code>이 3.12가 아니다</td>
+<td>줄 앞에 <code>(npu-python-312)</code>가 있는지 보고
+<code>conda activate npu-python-312</code>를 입력한다</td>
+</tr>
+<tr>
+<td>PowerShell에서 <code>conda activate</code>가 안 된다</td>
+<td>PowerShell 대신 Anaconda Prompt를 연다. 실행 정책에 관한 오류가
+나오면 설정을 바꾸지 말고 강사에게 알린다</td>
+</tr>
+<tr>
+<td>커널 목록에 <code>npu-python-312</code>가 없다</td>
+<td><code>conda env list</code>로 환경이 있는지 확인하고 VS Code를
+닫았다가 다시 연다. 그래도 없으면 강사에게 알린다</td>
+</tr>
+<tr>
+<td>VS Code가 <code>ipykernel</code>을 설치할지 묻는다</td>
+<td>설치하지 말고 창을 닫는다. 고른 커널이 맞는지 확인하고 3단계를 다시
+한다</td>
+</tr>
+<tr>
+<td>명령 창에 <code>&gt;&gt;&gt;</code>가 나왔다</td>
+<td>파일 이름 없이 <code>python</code>만 입력한 것이다.
+<code>quit()</code>를 입력해 빠져나온다</td>
+</tr>
+<tr>
+<td><code>hello.py</code>를 찾을 수 없다고 나온다</td>
+<td>현재 폴더가 <code>npu-python</code>인지, 파일 이름이 맞는지
+<code>dir</code>(Mac은 <code>ls</code>)로 확인한다</td>
+</tr>
+<tr>
+<td><code>hello.py</code>를 실행해도 아무것도 안 나온다</td>
+<td>파일을 저장했는지 확인한다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-변수-자료형-연산자-형-변환-커피값은-한-달에-1년에-얼마일까-셀-실행-순서-확인하기-실습">1.3
+변수, 자료형, 연산자, 형 변환: 커피값은 한 달에, 1년에 얼마일까, 셀 실행
+순서 확인하기 [실습]</h2>
+<p><code>ch01.ipynb</code>에 이어서 작성합니다. 이제부터
+<code>python</code> 코드 블록 하나를 셀 하나에 입력하고 차례로
+실행하세요.</p>
+<h3 id="변수-값에-이름-붙이기">변수: 값에 이름 붙이기</h3>
+<p><strong>변수</strong>는 값을 나중에 다시 쓰려고 붙인 이름입니다.
+<code>4500</code>이라는 숫자만 보면 무엇인지 알 수 없습니다.
+<code>coffee_price</code>라는 이름을 붙이면 뜻이 보이고, 가격이 바뀌었을
+때 한 곳만 고치면 됩니다.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>coffee_price <span class="op">=</span> <span class="dv">4500</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coffee_price)</span></code></pre></div>
+<pre class="text"><code>4500</code></pre>
+<p><code>=</code>는 &quot;같다&quot;가 아니라 <strong>오른쪽 값을 왼쪽 이름에
+넣으라</strong>는 뜻입니다. 그래서 이름은 항상 왼쪽에 적습니다. 화면에
+변수의 값을 보여 줄 때는 이름에 따옴표를 붙이지 않습니다.</p>
+<p>이름은 다음 규칙으로 짓습니다.</p>
+<ul>
+<li>글자, 숫자, 밑줄(<code>_</code>)만 씁니다. 빈칸은 쓸 수
+없습니다.</li>
+<li>숫자로 시작할 수 없습니다. <code>2cups</code>는 안 되고
+<code>cups2</code>는 됩니다.</li>
+<li>대문자와 소문자는 다른 글자입니다. <code>price</code>와
+<code>Price</code>는 서로 다른 변수입니다.</li>
+<li>소문자로 쓰고 단어 사이는 밑줄로 잇습니다. 이 방식을
+<code>snake_case</code>라고 합니다.</li>
+<li><code>print</code>처럼 이미 쓰이는 이름은 피합니다. 변수 이름으로
+쓰면 원래 기능을 쓰지 못하게 됩니다.</li>
+</ul>
+<h3 id="산술-연산자">산술 연산자</h3>
+<p>계산에 쓰는 기호를 <strong>연산자</strong>라고 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>연산자</th>
+<th>뜻</th>
+<th>예</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>더하기</td>
+<td><code>4500 + 500</code></td>
+<td><code>5000</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>빼기</td>
+<td><code>4500 - 500</code></td>
+<td><code>4000</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>곱하기</td>
+<td><code>4500 * 2</code></td>
+<td><code>9000</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>나누기</td>
+<td><code>9000 / 2</code></td>
+<td><code>4500.0</code></td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>나눈 몫</td>
+<td><code>17 // 3</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>나눈 나머지</td>
+<td><code>17 % 3</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>거듭제곱</td>
+<td><code>5 ** 2</code></td>
+<td><code>25</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>/</code>의 결과에는 나누어떨어져도 소수점이 붙습니다. 몫과
+나머지는 돈을 나눌 때 쓸모가 있습니다. 앞 예제의
+<code>coffee_price</code>를 이어서 써서, 50,000원으로 커피를 몇 잔 사고
+얼마가 남는지 구합니다.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">50000</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(budget <span class="op">//</span> coffee_price)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(budget <span class="op">%</span> coffee_price)</span></code></pre></div>
+<pre class="text"><code>11
+500</code></pre>
+<p>11잔을 사고 500원이 남습니다.</p>
+<p>곱하기와 나누기는 더하기와 빼기보다 먼저 계산합니다. 순서를 바꾸고
+싶거나 헷갈리면 괄호를 씁니다. 커피에 500원짜리 시럽을 더해 20잔을
+마시는 경우를 비교합니다.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(coffee_price <span class="op">+</span> <span class="dv">500</span> <span class="op">*</span> <span class="dv">20</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>((coffee_price <span class="op">+</span> <span class="dv">500</span>) <span class="op">*</span> <span class="dv">20</span>)</span></code></pre></div>
+<pre class="text"><code>14500
+100000</code></pre>
+<p>첫 줄은 시럽만 20번 계산했습니다. 원하는 답은 둘째 줄입니다. 첫 줄도
+오류는 나지 않았습니다. <strong>오류가 없다고 해서 결과가 맞는 것은
+아니므로</strong> 값이 그럴듯한지 확인해야 합니다.</p>
+<h3 id="실습-커피값은-한-달에-1년에-얼마일까">실습: 커피값은 한 달에,
+1년에 얼마일까</h3>
+<p>커피 한 잔은 4,500원이고 한 달에 20잔을 마십니다.</p>
+<ol type="1">
+<li>새 셀에 아래 코드를 입력합니다.</li>
+<li>실행하기 전에 결과를 어림해 봅니다.</li>
+<li>실행해서 어림한 값과 비교합니다.</li>
+</ol>
+<div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>coffee_price <span class="op">=</span> <span class="dv">4500</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>cups_per_month <span class="op">=</span> <span class="dv">20</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>monthly_cost <span class="op">=</span> coffee_price <span class="op">*</span> cups_per_month</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>yearly_cost <span class="op">=</span> monthly_cost <span class="op">*</span> <span class="dv">12</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(monthly_cost)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(yearly_cost)</span></code></pre></div>
+<pre class="text"><code>90000
+1080000</code></pre>
+<p>한 달에 90,000원, 1년에 1,080,000원입니다. 이제
+<code>cups_per_month</code>를 <code>12</code>로 바꾸고 다시 실행하세요.
+한 곳만 고쳤는데 두 결과가 <code>54000</code>과 <code>648000</code>으로
+모두 바뀝니다. 확인했으면 <code>20</code>으로 되돌려 다시
+실행합니다.</p>
+<p>변수를 고쳐도 <strong>이미 계산해 둔 결과는 저절로 바뀌지
+않습니다</strong>. 다음 셀에서 확인합니다.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>coffee_price <span class="op">=</span> <span class="dv">5000</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(monthly_cost)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>monthly_cost <span class="op">=</span> coffee_price <span class="op">*</span> cups_per_month</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(monthly_cost)</span></code></pre></div>
+<pre class="text"><code>90000
+100000</code></pre>
+<p>가격을 5,000원으로 바꾼 직후에도 <code>monthly_cost</code>는
+90,000원입니다. 다시 계산한 뒤에야 100,000원이 됩니다.</p>
+<p>셀의 마지막 줄에 변수 이름만 적어도 값이 셀 아래에 보입니다.
+<code>.py</code> 파일에서는 이렇게 해도 값이 나오지 않으므로 이
+교재에서는 <code>print()</code>를 씁니다.</p>
+<h3 id="자료형-값의-종류">자료형: 값의 종류</h3>
+<p>값에는 종류가 있고, 이것을 <strong>자료형</strong>이라고 합니다.
+자료형에 따라 할 수 있는 일이 다릅니다. 이 장에서는 세 가지를
+씁니다.</p>
+<table>
+<thead>
+<tr>
+<th>자료형</th>
+<th>뜻</th>
+<th>예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>정수</td>
+<td><code>4500</code>, <code>20</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>소수점이 있는 수</td>
+<td><code>4500.0</code>, <code>3.5</code></td>
+</tr>
+<tr>
+<td><code>str</code></td>
+<td>글자를 이어 놓은 것(문자열)</td>
+<td><code>&quot;커피&quot;</code>, <code>&quot;4500&quot;</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>type()</code>으로 자료형을 알아볼 수 있습니다.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="dv">4500</span>))</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="fl">4500.0</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(<span class="st">&quot;4500&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>&lt;class &#39;int&#39;&gt;
+&lt;class &#39;float&#39;&gt;
+&lt;class &#39;str&#39;&gt;</code></pre>
+<p><code>4500</code>과 <code>&quot;4500&quot;</code>은 다릅니다. 따옴표가 있으면
+숫자처럼 보여도 문자열입니다.</p>
+<p>변수를 만들 때 자료형을 따로 적지 않습니다. 변수에 <strong>값을 넣을
+때 자료형이 정해집니다</strong>. 이런 방식을 <strong>동적
+타입</strong>이라고 합니다.</p>
+<h3 id="형-변환-자료형-바꾸기">형 변환: 자료형 바꾸기</h3>
+<p>문자열과 숫자는 바로 더할 수 없습니다. 다음 셀은 일부러 오류를
+냅니다.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;4500&quot;</span> <span class="op">+</span> <span class="dv">500</span>)</span></code></pre></div>
+<pre class="text"><code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code></pre>
+<p><code>TypeError</code>는 자료형이 맞지 않는다는 뜻입니다. 문자열에는
+문자열만 이어 붙일 수 있다고 알려 줍니다. 확인했으면 셀을 지웁니다.</p>
+<p>계산하려면 문자열을 숫자로 바꿔야 합니다. 이렇게 자료형을 바꾸는 일을
+<strong>형 변환</strong>이라고 합니다. <code>int()</code>는 정수로,
+<code>float()</code>는 소수점이 있는 수로, <code>str()</code>은 문자열로
+바꿉니다.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>price_text <span class="op">=</span> <span class="st">&quot;4500&quot;</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="bu">int</span>(price_text)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(price <span class="op">+</span> <span class="dv">500</span>)</span></code></pre></div>
+<pre class="text"><code>5000</code></pre>
+<p>숫자로 읽을 수 없는 글자는 바꿀 수 없습니다. 금액에 넣은 쉼표도
+마찬가지입니다. 이 셀도 확인한 뒤 지웁니다.</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(<span class="st">&quot;4,500&quot;</span>))</span></code></pre></div>
+<pre class="text"><code>ValueError: invalid literal for int() with base 10: &#39;4,500&#39;</code></pre>
+<p><code>ValueError</code>는 값의 내용이 알맞지 않다는 뜻입니다.
+마지막에 문제가 된 값 <code>&#39;4,500&#39;</code>이 보입니다. 코드에서 금액은
+쉼표 없이 <code>4500</code>으로 적습니다.</p>
+<p><code>int()</code>로 소수를 바꾸면 소수점 아래를
+<strong>버립니다</strong>. 가까운 정수로 바꾸려면 <code>round()</code>를
+씁니다. 월 14,900원을 30일로 나눈 값으로 비교합니다.</p>
+<div class="sourceCode" id="cb37"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>daily_cost <span class="op">=</span> <span class="dv">14900</span> <span class="op">/</span> <span class="dv">30</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(daily_cost)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(daily_cost))</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(daily_cost))</span></code></pre></div>
+<pre class="text"><code>496.6666666666667
+496
+497</code></pre>
+<h3 id="소수-계산에는-작은-오차가-생길-수-있습니다">소수 계산에는 작은
+오차가 생길 수 있습니다</h3>
+<p>버스 요금 1,500원이 10% 오른 값을 계산해 봅니다.</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1500</span> <span class="op">*</span> <span class="fl">1.1</span>)</span></code></pre></div>
+<pre class="text"><code>1650.0000000000002</code></pre>
+<p>컴퓨터는 <code>1.1</code> 같은 소수를 아주 가까운 값으로 바꿔
+저장하므로 끝에 작은 차이가 보일 수 있습니다. 고장이 아닙니다. 금액은
+되도록 원 단위 정수로 다루고, 소수가 나오면 출력할 때 자릿수를 정합니다.
+방법은 1.4에서 배웁니다.</p>
+<h3 id="실습-셀-실행-순서-확인하기">실습: 셀 실행 순서 확인하기</h3>
+<p>커널은 셀에서 만든 변수를 기억합니다. 화면에 보이는 셀의 위치가
+아니라 <strong>실행한 순서</strong>에 따라 기억하는 값이 달라집니다.
+직접 순서를 바꿔 확인합니다.</p>
+<p><strong>1. 셀 세 개를 만들고 위에서부터 한 번씩 실행합니다.</strong>
+한 달에 버스를 40번 타는 경우입니다.</p>
+<p>셀 ㉮</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>bus_fare <span class="op">=</span> <span class="dv">1500</span></span></code></pre></div>
+<p>셀 ㉯</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bus_fare <span class="op">*</span> <span class="dv">40</span>)</span></code></pre></div>
+<pre class="text"><code>60000</code></pre>
+<p>셀 ㉰</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>bus_fare <span class="op">=</span> <span class="dv">1600</span></span></code></pre></div>
+<p><strong>2. 셀 ㉯만 다시 실행합니다.</strong> 결과가 다음처럼
+바뀝니다.</p>
+<pre class="text"><code>64000</code></pre>
+<p>코드는 한 글자도 고치지 않았습니다. 화면을 위에서부터 읽으면 요금은
+1,500원이고 결과는 60,000원이어야 합니다. 그런데 커널은 마지막에 실행한
+셀 ㉰의 1,600원을 기억하고 있습니다.</p>
+<p>셀 옆의 번호는 커널이 셀을 실행한 순서입니다. 셀 ㉯의 번호가 셀
+㉰보다 크면 ㉯를 나중에 실행했다는 뜻입니다.</p>
+<p><strong>3. 커널을 다시 시작하고, 셀 ㉯만 실행합니다.</strong> 도구
+모음의 <strong>Restart</strong>를 누르고 확인한 뒤 셀 ㉯를
+실행하세요.</p>
+<pre class="text"><code>NameError: name &#39;bus_fare&#39; is not defined</code></pre>
+<p>다시 시작하면 커널이 기억하던 변수가 모두 사라집니다. 화면에 셀 ㉮가
+있어도 아직 실행하지 않았으므로 커널은 <code>bus_fare</code>를
+모릅니다.</p>
+<p><strong>4. 다시 Restart를 누르고, 이번에는 Run All을
+누릅니다.</strong> 셀 ㉯의 결과가 <code>60000</code>으로 돌아옵니다.
+번호도 위에서부터 차례로 커집니다. 이제 화면의 코드와 결과가 맞습니다.
+다른 셀에서 멈췄다면 앞에서 일부러 오류를 낸 셀이 남아 있는지
+확인하세요.</p>
+<p><strong>5. 요금을 정말 1,600원으로 바꾸려면 위쪽 셀을
+고칩니다.</strong> 셀 ㉰를 지우고 셀 ㉮의 값을 고친 뒤, 다시
+<strong>Restart</strong>와 <strong>Run All</strong>을 차례로 누릅니다.
+완성된 두 셀은 다음과 같습니다.</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>bus_fare <span class="op">=</span> <span class="dv">1600</span></span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bus_fare <span class="op">*</span> <span class="dv">40</span>)</span></code></pre></div>
+<pre class="text"><code>64000</code></pre>
+<p>이번의 <code>64000</code>은 화면의 코드와 맞는 결과입니다.</p>
+<blockquote>
+<p><strong>기억할 습관</strong>: 결과가 이상하거나 노트북을 마무리할
+때는 커널을 다시 시작하고 모두 실행합니다. 셀을 고치기만 하고 실행하지
+않았거나, 셀을 지웠을 때도 커널의 변수는 그대로 남아 있습니다.</p>
+</blockquote>
+<h2 id="14-입출력과-문자열-포매팅-input-print-f-string으로-구독료-계산기-만들기-문자열-반복-실습">1.4
+입출력과 문자열 포매팅: <code>input</code>, <code>print</code>,
+f-string으로 구독료 계산기 만들기, 문자열 반복 [실습]</h2>
+<p>지금까지는 결과가 <code>90000</code>처럼 숫자만 나왔습니다. 이
+절에서는 무슨 값인지 알아보기 좋게 출력하고, 값을 키보드로 입력받습니다.
+<code>ch01.ipynb</code>에 이어서 작성합니다.</p>
+<h3 id="print로-여러-값-출력하기"><code>print()</code>로 여러 값
+출력하기</h3>
+<p><code>print()</code>의 괄호 안에 값을 쉼표로 나눠 적으면 한 줄에
+이어서 보여 줍니다. 값 사이에는 빈칸이 하나씩 들어갑니다.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>service <span class="op">=</span> <span class="st">&quot;음악 구독&quot;</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="dv">10900</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(service, fee, <span class="st">&quot;원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>음악 구독 10900 원</code></pre>
+<p>문자열과 정수를 함께 적어도 됩니다. 그런데 <code>10900</code>과
+<code>원</code> 사이의 빈칸이 어색하고 쉼표도 없습니다.</p>
+<h3 id="f-string-문자열-안에-값-넣기">f-string: 문자열 안에 값 넣기</h3>
+<p><strong>f-string</strong>은 문자열 안에 변수의 값을 끼워 넣는
+방법입니다. 여는 따옴표 앞에 <code>f</code>를 붙이고, 값을 넣을 자리에
+중괄호 <code>{}</code>로 변수 이름을 적습니다. 앞 예제의
+<code>service</code>와 <code>fee</code>를 이어서 씁니다.</p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss">은 한 달에 </span><span class="sc">{</span>fee<span class="sc">}</span><span class="ss">원입니다.&quot;</span>)</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;1년이면 </span><span class="sc">{</span>fee <span class="op">*</span> <span class="dv">12</span><span class="sc">}</span><span class="ss">원입니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>음악 구독은 한 달에 10900원입니다.
+1년이면 130800원입니다.</code></pre>
+<p>중괄호 안에는 <code>fee * 12</code> 같은 계산도 넣을 수 있습니다.</p>
+<p><code>f</code>를 빠뜨리면 오류 없이 중괄호가 그대로 나옵니다. 출력에
+<code>{fee}</code>가 보이면 <code>f</code>가 있는지 확인하세요.</p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;한 달에 </span><span class="sc">{fee}</span><span class="st">원입니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>한 달에 {fee}원입니다.</code></pre>
+<h3 id="쉼표와-자릿수-정하기">쉼표와 자릿수 정하기</h3>
+<p>중괄호 안의 이름 뒤에 콜론(<code>:</code>)과 기호를 적으면 보이는
+모양을 정할 수 있습니다. 이렇게 문자열의 모양을 정하는 일을
+<strong>문자열 포매팅</strong>이라고 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>적는 법</th>
+<th>뜻</th>
+<th>예</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:,</code></td>
+<td>세 자리마다 쉼표</td>
+<td><code>f&quot;{130800:,}원&quot;</code></td>
+<td><code>130,800원</code></td>
+</tr>
+<tr>
+<td><code>:.1f</code></td>
+<td>소수점 아래 한 자리까지 반올림</td>
+<td><code>f&quot;{363.33:.1f}&quot;</code></td>
+<td><code>363.3</code></td>
+</tr>
+<tr>
+<td><code>:,.0f</code></td>
+<td>쉼표를 넣고 정수로 반올림</td>
+<td><code>f&quot;{1650.7:,.0f}원&quot;</code></td>
+<td><code>1,651원</code></td>
+</tr>
+<tr>
+<td><code>:&gt;10,</code></td>
+<td>10칸에 오른쪽으로 맞추고 쉼표</td>
+<td><code>f&quot;{10900:&gt;10,}&quot;</code></td>
+<td>앞에 빈칸 4개를 두고 <code>10,900</code></td>
+</tr>
+</tbody>
+</table>
+<p>1년 요금을 하루 평균으로 바꿔 봅니다. 1년은 360일로 어림합니다.</p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>yearly_fee <span class="op">=</span> fee <span class="op">*</span> <span class="dv">12</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>daily_fee <span class="op">=</span> yearly_fee <span class="op">/</span> <span class="dv">360</span></span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;1년 요금: </span><span class="sc">{</span>yearly_fee<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;하루 평균: </span><span class="sc">{</span>daily_fee<span class="sc">:.1f}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(daily_fee)</span></code></pre></div>
+<pre class="text"><code>1년 요금: 130,800원
+하루 평균: 363.3원
+363.3333333333333</code></pre>
+<p>마지막 줄을 보면 변수에 든 값은 그대로입니다. 포매팅은 <strong>보이는
+모양만</strong> 바꿉니다.</p>
+<p>폭을 정하면 여러 줄의 금액을 오른쪽에 맞출 수 있습니다.</p>
+<div class="sourceCode" id="cb58"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;커피 </span><span class="sc">{</span><span class="dv">90000</span><span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;교통 </span><span class="sc">{</span><span class="dv">64000</span><span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;구독 </span><span class="sc">{</span><span class="dv">10900</span><span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>커피     90,000원
+교통     64,000원
+구독     10,900원</code></pre>
+<p>한글은 화면에서 숫자보다 넓게 보입니다. 그래서 앞에 적는 이름의 글자
+수를 똑같이 맞췄습니다.</p>
+<h3 id="문자열-반복-로-막대-그리기">문자열 반복: <code>*</code>로 막대
+그리기</h3>
+<p>문자열에 정수를 곱하면 그 횟수만큼 반복한 문자열이 됩니다. 구분선이나
+글자 막대를 그릴 때 씁니다. 10,000원마다 <code>■</code>를 하나씩 그려
+봅니다.</p>
+<div class="sourceCode" id="cb60"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">20</span>)</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;커피&quot;</span>, <span class="st">&quot;■&quot;</span> <span class="op">*</span> (<span class="dv">90000</span> <span class="op">//</span> <span class="dv">10000</span>))</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;교통&quot;</span>, <span class="st">&quot;■&quot;</span> <span class="op">*</span> (<span class="dv">64000</span> <span class="op">//</span> <span class="dv">10000</span>))</span></code></pre></div>
+<pre class="text"><code>--------------------
+커피 ■■■■■■■■■
+교통 ■■■■■■</code></pre>
+<p>곱하는 수는 <strong>정수</strong>여야 합니다. <code>/</code>로 나누면
+<code>float</code>이 되어 <code>TypeError</code>가 나므로 몫을 구하는
+<code>//</code>를 썼습니다.</p>
+<h3 id="input-키보드로-값-받기"><code>input()</code>: 키보드로 값
+받기</h3>
+<p><code>input()</code>은 키보드로 입력한 내용을 받아 옵니다. 괄호
+안에는 무엇을 입력할지 알리는 안내 글을 적습니다. 새 셀에서 실행해
+보세요.</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">&quot;이름을 입력하세요: &quot;</span>)</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">님, 반갑습니다.&quot;</span>)</span></code></pre></div>
+<p>VS Code의 노트북에서는 입력 칸이 셀 아래가 아니라 <strong>창
+위쪽</strong>에 뜹니다. 셀이 끝나지 않고 멈춘 것처럼 보이면 위쪽을
+확인하세요. <code>하늘</code>을 입력하고 <code>Enter</code>를 누르면
+다음처럼 나옵니다.</p>
+<pre class="text"><code>하늘님, 반갑습니다.</code></pre>
+<p><strong>Run All</strong>을 눌렀을 때도 <code>input()</code>이 있는
+셀에서 입력을 기다립니다.</p>
+<p><code>input()</code>이 돌려주는 값은 <strong>항상
+문자열</strong>입니다. 숫자를 입력해도 마찬가지입니다. 문자열에 정수를
+곱하면 계산 대신 반복이 되므로 조심해야 합니다. 입력받은 값이
+<code>&quot;13900&quot;</code>이라고 하고 두 달 요금을 구해 봅니다.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>fee_text <span class="op">=</span> <span class="st">&quot;13900&quot;</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(fee_text <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">int</span>(fee_text) <span class="op">*</span> <span class="dv">2</span>)</span></code></pre></div>
+<pre class="text"><code>1390013900
+27800</code></pre>
+<p>첫 줄은 오류 없이 엉뚱한 결과를 냈습니다. 계산할 값은 입력받자마자
+<code>int()</code>로 바꾸는 것이 안전합니다.</p>
+<div class="sourceCode" id="cb66"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;월 요금(원): &quot;</span>))</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;두 달이면 </span><span class="sc">{</span>fee <span class="op">*</span> <span class="dv">2</span><span class="sc">:,}</span><span class="ss">원입니다.&quot;</span>)</span></code></pre></div>
+<p><code>13900</code>을 입력했을 때의 출력입니다.</p>
+<pre class="text"><code>두 달이면 27,800원입니다.</code></pre>
+<h3 id="실습-구독료-계산기-만들기">실습: 구독료 계산기 만들기</h3>
+<p>구독 이름, 월 요금, 이용할 개월 수를 받아 총금액과 하루당 금액을 보여
+주는 계산기를 만듭니다.</p>
+<p><strong>1. 값을 정해 놓고 계산과 출력부터 만듭니다.</strong> 한 달은
+30일로 어림합니다.</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>service <span class="op">=</span> <span class="st">&quot;영상 구독&quot;</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="dv">13900</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> fee <span class="op">*</span> months</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>daily <span class="op">=</span> total <span class="op">/</span> (months <span class="op">*</span> <span class="dv">30</span>)</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">24</span>)</span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>months<span class="sc">}</span><span class="ss">개월&quot;</span>)</span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;월요금 </span><span class="sc">{</span>fee<span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;총금액 </span><span class="sc">{</span>total<span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;하루당 </span><span class="sc">{</span>daily<span class="sc">:&gt;10,.0f}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb68-13"><a href="#cb68-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;■&quot;</span> <span class="op">*</span> (total <span class="op">//</span> <span class="dv">10000</span>))</span></code></pre></div>
+<pre class="text"><code>------------------------
+영상 구독 12개월
+월요금     13,900원
+총금액    166,800원
+하루당        463원
+■■■■■■■■■■■■■■■■</code></pre>
+<p>총금액은 166,800원이므로 <code>■</code>가 16개입니다. 10,000원이 안
+되는 6,800원은 막대에 나타나지 않습니다.</p>
+<p><strong>2. 새 셀에 완성 코드를 작성합니다.</strong> 1번 코드에서
+바뀌는 곳은 맨 위 세 줄뿐입니다. 구독 이름은 문자열 그대로 쓰고, 요금과
+개월 수는 <code>int()</code>로 바꿉니다.</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>service <span class="op">=</span> <span class="bu">input</span>(<span class="st">&quot;구독 이름: &quot;</span>)</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;월 요금(원): &quot;</span>))</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;이용 개월 수: &quot;</span>))</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> fee <span class="op">*</span> months</span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>daily <span class="op">=</span> total <span class="op">/</span> (months <span class="op">*</span> <span class="dv">30</span>)</span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">24</span>)</span>
+<span id="cb70-9"><a href="#cb70-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>service<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>months<span class="sc">}</span><span class="ss">개월&quot;</span>)</span>
+<span id="cb70-10"><a href="#cb70-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;월요금 </span><span class="sc">{</span>fee<span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb70-11"><a href="#cb70-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;총금액 </span><span class="sc">{</span>total<span class="sc">:&gt;10,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb70-12"><a href="#cb70-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;하루당 </span><span class="sc">{</span>daily<span class="sc">:&gt;10,.0f}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb70-13"><a href="#cb70-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;■&quot;</span> <span class="op">*</span> (total <span class="op">//</span> <span class="dv">10000</span>))</span></code></pre></div>
+<p><strong>3. 실행하고 창 위쪽에 차례로 입력합니다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>안내 글</th>
+<th>입력할 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구독 이름:</td>
+<td><code>음악 구독</code></td>
+</tr>
+<tr>
+<td>월 요금(원):</td>
+<td><code>10900</code></td>
+</tr>
+<tr>
+<td>이용 개월 수:</td>
+<td><code>6</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>------------------------
+음악 구독 6개월
+월요금     10,900원
+총금액     65,400원
+하루당        363원
+■■■■■■</code></pre>
+<p><strong>4. 다시 실행해 월 요금에 <code>10,900</code>을 입력해
+봅니다.</strong> 다음 오류가 납니다.</p>
+<pre class="text"><code>ValueError: invalid literal for int() with base 10: &#39;10,900&#39;</code></pre>
+<p>1.3에서 본 오류입니다. 쉼표는 출력할 때만 넣고, 입력할 때는 숫자만
+적습니다. 잘못 입력해도 멈추지 않게 하는 방법은 6장에서 배웁니다.</p>
+<h2 id="요약">요약</h2>
+<ul>
+<li>프로그램은 컴퓨터에게 시킬 일을 순서대로 적은 것이고, 인터프리터가
+소스 코드를 받아 바로 실행합니다.</li>
+<li>명령 창에서 <code>cd</code>로 폴더를 옮기고,
+<code>conda activate npu-python-312</code>로 가상환경을 활성화한 뒤
+<code>python 파일이름.py</code>로 실행합니다.</li>
+<li>노트북은 셀 단위로 실행합니다. 커널은 변수를 기억하므로 실행한
+순서에 따라 결과가 달라질 수 있습니다. 헷갈리면 커널을 다시 시작하고
+모두 실행합니다.</li>
+<li>오류 메시지는 마지막 줄의 오류 종류부터 읽습니다.</li>
+<li><code>=</code>는 오른쪽 값을 왼쪽 변수에 넣습니다. <code>/</code>의
+결과는 <code>float</code>이고, <code>//</code>는 몫, <code>%</code>는
+나머지입니다.</li>
+<li><code>input()</code>의 결과는 항상 문자열입니다. 계산하려면
+<code>int()</code>나 <code>float()</code>로 바꿉니다.</li>
+<li>f-string의 <code>{금액:,}</code>는 쉼표를 넣고,
+<code>&quot;■&quot; * n</code>은 문자열을 <code>n</code>번 반복합니다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li>프로그램이 오류 없이 끝났다면 결과도 항상 맞다.</li>
+<li>가상환경은 한 번 활성화하면 새로 연 명령 창에도 적용된다.</li>
+</ol>
+<p><strong>문제 2.</strong> 어떤 셀을 실행했더니 마지막 줄이 다음과
+같았습니다. 무엇이 잘못되었고 어떻게 고쳐야 할까요? 변수는
+<code>coffee_price = 4500</code>으로 만들었습니다.</p>
+<pre class="text"><code>NameError: name &#39;cofee_price&#39; is not defined</code></pre>
+<p><strong>문제 3.</strong> 30,000원으로 1,600원짜리 버스를 몇 번 타고
+얼마가 남는지 구하려고 합니다. 아래 코드의 출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">/</span> <span class="dv">1600</span>)</span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">//</span> <span class="dv">1600</span>)</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">%</span> <span class="dv">1600</span>)</span></code></pre></div>
+<p><strong>문제 4.</strong> 노트북에 셀이 위에서부터 ㉮, ㉯, ㉰ 순서로
+있습니다.</p>
+<ul>
+<li>㉮ <code>lunch = 9000</code></li>
+<li>㉯ <code>print(lunch * 5)</code></li>
+<li>㉰ <code>lunch = 10000</code></li>
+</ul>
+<p>(1) ㉮, ㉯, ㉰를 차례로 실행한 뒤 ㉯를 다시 실행하면 무엇이 나올까요?
+(2) 커널을 다시 시작하고 모두 실행하면 ㉯의 결과는 무엇일까요?</p>
+<p><strong>문제 5.</strong> 월 요금을 받아 1년 요금을 출력하려고 합니다.
+<code>10900</code>을 입력했더니 <code>130,800원</code> 대신
+<code>10900</code>이 12번 이어진 결과가 나왔습니다. 이유를 설명하고
+코드를 고치세요. 금액에는 쉼표도 넣으세요.</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="bu">input</span>(<span class="st">&quot;월 요금(원): &quot;</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>fee <span class="op">*</span> <span class="dv">12</span><span class="sc">}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<h2 id="선택-심화-과제-한-달-고정-지출-영수증">선택 심화 과제: 한 달
+고정 지출 영수증</h2>
+<p>실습을 먼저 마쳤다면 도전해 보세요. 뒤 장은 이 과제를 했다고 전제하지
+않습니다.</p>
+<p><strong>문제.</strong> 한 달 지출이 커피 90,000원, 교통 64,000원,
+구독 24,800원입니다. 세 금액을 변수에 넣고 다음을 출력하는 코드를
+작성하세요.</p>
+<ul>
+<li>항목마다 금액(오른쪽 맞춤, 쉼표), 전체에서 차지하는 비율(소수점 아래
+한 자리)</li>
+<li>항목마다 비율 5%에 <code>■</code> 하나인 글자 막대</li>
+<li>마지막 줄에 합계</li>
+</ul>
+<p><strong>힌트</strong></p>
+<ul>
+<li>비율은 <code>금액 / 합계 * 100</code>으로 구합니다.</li>
+<li>비율은 <code>float</code>입니다. <code>비율 // 5</code>의 결과도
+<code>float</code>이므로 <code>■</code>에 곱하기 전에
+<code>int()</code>로 바꿉니다.</li>
+<li>금액은 <code>:&gt;8,</code>, 비율은 <code>:&gt;5.1f</code>로 폭을
+맞춥니다. <code>%</code> 기호는 중괄호 밖에 적습니다.</li>
+</ul>
+<p><strong>예상 출력</strong></p>
+<pre class="text"><code>커피   90,000원  50.3% ■■■■■■■■■■
+교통   64,000원  35.8% ■■■■■■■
+구독   24,800원  13.9% ■■
+------------------------
+합계  178,800원</code></pre>
+<p>본인의 지출로 바꿔 해 볼 수도 있습니다. 지출 기록은 개인정보이므로
+제출하거나 발표하지 않습니다.</p>
+<h2 id="참고-문헌">참고 문헌</h2>
+<ul>
+<li>Glossary. <a href="https://docs.python.org/3.12/glossary.html">https://docs.python.org/3.12/glossary.html</a>
+(Python 3.12)</li>
+<li>Built-in Types. <a href="https://docs.python.org/3.12/library/stdtypes.html">https://docs.python.org/3.12/library/stdtypes.html</a>
+(Python 3.12)</li>
+<li>Built-in Functions. <a href="https://docs.python.org/3.12/library/functions.html">https://docs.python.org/3.12/library/functions.html</a>
+(Python 3.12)</li>
+<li>Expressions. <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+(Python 3.12)</li>
+<li>string: Format Specification Mini-Language. <a href="https://docs.python.org/3.12/library/string.html">https://docs.python.org/3.12/library/string.html</a>
+(Python 3.12)</li>
+<li>Floating-Point Arithmetic: Issues and Limitations. <a href="https://docs.python.org/3.12/tutorial/floatingpoint.html">https://docs.python.org/3.12/tutorial/floatingpoint.html</a>
+(Python 3.12)</li>
+<li>PEP 8. <a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a>
+(상시 갱신)</li>
+<li>Tutorial 3. An Informal Introduction to Python. <a href="https://docs.python.org/3.12/tutorial/introduction.html">https://docs.python.org/3.12/tutorial/introduction.html</a>
+(Python 3.12)</li>
+<li>Tutorial 2. Using the Python Interpreter. <a href="https://docs.python.org/3.12/tutorial/interpreter.html">https://docs.python.org/3.12/tutorial/interpreter.html</a>
+(Python 3.12)</li>
+<li>Tutorial 8. Errors and Exceptions. <a href="https://docs.python.org/3.12/tutorial/errors.html">https://docs.python.org/3.12/tutorial/errors.html</a>
+(Python 3.12)</li>
+<li>Built-in Exceptions. <a href="https://docs.python.org/3.12/library/exceptions.html">https://docs.python.org/3.12/library/exceptions.html</a>
+(Python 3.12)</li>
+<li>What&#39;s New In Python 3.10. <a href="https://docs.python.org/3.12/whatsnew/3.10.html">https://docs.python.org/3.12/whatsnew/3.10.html</a>
+(Python 3.12판 문서)</li>
+<li>Think Python 1장. <a href="https://www.greenteapress.com/thinkpython/html/chap01.html">https://www.greenteapress.com/thinkpython/html/chap01.html</a>
+(1판)</li>
+<li>conda: Managing environments. <a href="https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html">https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html</a>
+(latest, 2026-12-24 열람)</li>
+<li>Installing Miniconda on Windows. <a href="https://www.anaconda.com/docs/getting-started/miniconda/install/windows-gui-install">https://www.anaconda.com/docs/getting-started/miniconda/install/windows-gui-install</a>
+(2026-12-24 열람)</li>
+<li>Anaconda ToS plugin. <a href="https://www.anaconda.com/docs/getting-started/tos-plugin">https://www.anaconda.com/docs/getting-started/tos-plugin</a>
+(2026-12-24 열람)</li>
+<li>Windows 명령 cd. <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cd">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cd</a>
+(2026-02-16)</li>
+<li>Windows 명령 dir. <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dir</a>
+(2026-09-08)</li>
+<li>about_Execution_Policies. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1">https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1</a>
+(PowerShell 5.1)</li>
+<li>Jupyter Notebooks in VS Code. <a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">https://code.visualstudio.com/docs/datascience/jupyter-notebooks</a>
+(2023-01-09)</li>
+<li>Manage Jupyter Kernels. <a href="https://code.visualstudio.com/docs/datascience/jupyter-kernel-management">https://code.visualstudio.com/docs/datascience/jupyter-kernel-management</a>
+(2023-08-07)</li>
+<li>vscode-jupyter 이슈 17395. <a href="https://github.com/microsoft/vscode-jupyter/issues/17395">https://github.com/microsoft/vscode-jupyter/issues/17395</a>
+(2026-06-15 닫힘)</li>
+<li>PyPI: ipykernel. <a href="https://pypi.org/project/ipykernel/">https://pypi.org/project/ipykernel/</a>
+(7.4.0, 2026-09-29)</li>
+<li>Jupyter: Architecture. <a href="https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html">https://docs.jupyter.org/en/latest/projects/architecture/content-architecture.html</a>
+(latest)</li>
+<li>jupyter_client: Messaging. <a href="https://jupyter-client.readthedocs.io/en/stable/messaging.html">https://jupyter-client.readthedocs.io/en/stable/messaging.html</a>
+(stable)</li>
+<li>Jupyter Notebook: Running Code. <a href="https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html">https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html</a>
+(stable)</li>
+<li>Pimentel 외, A Large-scale Study about Quality and Reproducibility
+of Jupyter Notebooks. <a href="https://leomurta.github.io/papers/pimentel2019a.pdf">https://leomurta.github.io/papers/pimentel2019a.pdf</a>
+(2019)</li>
+<li>Rule 외, Ten simple rules ... Jupyter Notebooks. <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007">https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007</a>
+(2019)</li>
+<li>Software Carpentry: Variables and Assignment. <a href="https://swcarpentry.github.io/python-novice-gapminder/02-variables.html">https://swcarpentry.github.io/python-novice-gapminder/02-variables.html</a>
+(2026-12-24 열람)</li>
+<li>Software Carpentry: Running and Quitting. <a href="https://swcarpentry.github.io/python-novice-gapminder/01-run-quit.html">https://swcarpentry.github.io/python-novice-gapminder/01-run-quit.html</a>
+(2026-12-24 열람)</li>
+</ul>
+</body>
+</html>

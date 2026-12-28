@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 9. Python·ESP32 연동 기초</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 9. Python·ESP32 연동 기초</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#학습-목표" id="toc-학습-목표">학습 목표</a></li>
+<li><a href="#91-연동-구성-확인-제공-펌웨어의-역할-토픽과-json-메시지명령-형식" id="toc-91-연동-구성-확인-제공-펌웨어의-역할-토픽과-json-메시지명령-형식">9.1
+연동 구성 확인: 제공 펌웨어의 역할, 토픽과 JSON 메시지·명령
+형식</a></li>
+<li><a href="#92-http로-esp32-웹-서버의-센서-값-읽기-http-실습용-펌웨어-올리기-실습" id="toc-92-http로-esp32-웹-서버의-센서-값-읽기-http-실습용-펌웨어-올리기-실습">9.2
+HTTP로 ESP32 웹 서버의 센서 값 읽기: HTTP 실습용 펌웨어 올리기
+[실습]</a></li>
+<li><a href="#93-mqtt로-센서-값-구독해-csv로-저장하기-npu-esp32-3장-기준-펌웨어-올리기-실습" id="toc-93-mqtt로-센서-값-구독해-csv로-저장하기-npu-esp32-3장-기준-펌웨어-올리기-실습">9.3
+MQTT로 센서 값 구독해 CSV로 저장하기: npu-esp32 3장 기준 펌웨어 올리기
+[실습]</a></li>
+<li><a href="#94-npu-esp32-31에서-정한-명령-형식으로-경보와-액추에이터-제어하기-실습" id="toc-94-npu-esp32-31에서-정한-명령-형식으로-경보와-액추에이터-제어하기-실습">9.4
+npu-esp32 3.1에서 정한 명령 형식으로 경보와 액추에이터 제어하기
+[실습]</a></li>
+<li><a href="#요약" id="toc-요약">요약</a></li>
+<li><a href="#확인-문제" id="toc-확인-문제">확인 문제</a></li>
+<li><a href="#부록-완성-기준-펌웨어-npu_node" id="toc-부록-완성-기준-펌웨어-npu_node">부록: 완성 기준 펌웨어
+npu_node</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">참고 문헌</a></li>
+</ul>
+</nav>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>ESP32가 보내는 센서 값을 Python에서 받아 파일로 저장할 수 있다.</li>
+<li>Python에서 명령을 보내 ESP32의 액추에이터를 제어할 수 있다.</li>
+</ul>
+<p>8장에서는 ESP32 없이 Python 프로그램끼리 HTTP와 MQTT를 연습했습니다.
+이 장에서는 상대편을 <strong>실제 ESP32</strong>로 바꿉니다. ESP32가 잰
+온도와 습도를 PC의 파일에 쌓고, PC에서 명령을 보내 부저와 LED를 켜고
+끕니다. 부저와 LED처럼 신호를 받아 소리, 빛, 움직임을 만드는 부품을 이
+교재에서는 <strong>액추에이터</strong>라고 부릅니다.</p>
+<p>이 장은 4시간 동안 진행합니다. 시간은 이렇게 나눕니다.</p>
+<table>
+<thead>
+<tr>
+<th>절</th>
+<th>하는 일</th>
+<th>시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1</td>
+<td>폴더 준비(5분), 펌웨어와 메시지 형식 확인(25분)</td>
+<td>30분</td>
+</tr>
+<tr>
+<td>9.2</td>
+<td>HTTP 펌웨어 올리기(35분), Python으로 센서 값 읽기(35분)</td>
+<td>70분</td>
+</tr>
+<tr>
+<td>9.3</td>
+<td>MQTT 펌웨어 올리기(15분), 센서 값을 CSV로 저장하기(50분)</td>
+<td>65분</td>
+</tr>
+<tr>
+<td>9.4</td>
+<td>응답을 기다리는 방법(25분), 명령 보내기(40분)</td>
+<td>65분</td>
+</tr>
+<tr>
+<td>마무리</td>
+<td>요약, 확인 문제</td>
+<td>10분</td>
+</tr>
+<tr>
+<td></td>
+<td>합계</td>
+<td>240분</td>
+</tr>
+</tbody>
+</table>
+<p>쉬는 시간을 빼고 1시간 40분이 지나기 전에 9.3을 시작하면 됩니다.
+시간이 모자라면 다음 순서로 줄입니다. 괄호 안은 버는 시간입니다.</p>
+<ol type="1">
+<li>9.3의 &quot;저장한 파일 다시 읽기&quot;를 직접 하지 않고 코드와 출력을
+읽습니다. (약 4분)</li>
+<li>9.2의 &quot;실습: 일부러 실패해 보기&quot;를 직접 하지 않고 읽습니다. (약
+6분)</li>
+<li>9.1의 &quot;형식을 Python으로 확인하기&quot;를 직접 하지 않고 코드와 출력을
+읽습니다. (약 4분)</li>
+<li>9.4의 &quot;실습: 응답이 없는 경우&quot;를 직접 하지 않고 읽습니다. (약
+5분)</li>
+<li>9.4의 <code>ack_check.py</code>를 만들지 않고 코드와 출력을
+읽습니다. (약 6분)</li>
+<li>9.3의 <code>append_check.py</code>를 만들지 않고 코드와 출력을
+읽습니다. 이 파일의 결과를 쓰는 1번도 함께 줄입니다. (약 8분)</li>
+</ol>
+<p>펌웨어 두 개를 올리는 실습과 <code>poll_http.py</code>,
+<code>sensor_logger.py</code>, <code>control.py</code>를 만드는 실습은
+줄이지 않습니다. 위의 항목을 모두 줄여도 이 장의 나머지와 10장을 하는 데
+지장이 없습니다. 만들지 않은 파일에서 복사하라는 말이 나오면 책의 코드를
+복사합니다.</p>
+<p>제목이나 단계에 &quot;(선택)&quot;이 붙은 곳은 위의 시간에 넣지 않았습니다.</p>
+<p>준비물은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>준비물</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 실습 키트</td>
+<td>보드, USB 케이블, DHT11, 부저, LED, OLED(128x32). ESP32 과목 3장에서
+연결한 그대로</td>
+</tr>
+<tr>
+<td>Arduino IDE 2</td>
+<td>ESP32 과목에서 쓰던 것(보드 패키지 esp32 3.3.13)</td>
+</tr>
+<tr>
+<td>PC</td>
+<td><code>npu-python-312</code> 가상환경, VS Code</td>
+</tr>
+<tr>
+<td>네트워크</td>
+<td>2.4 GHz Wi-Fi. PC와 ESP32를 같은 Wi-Fi에 연결</td>
+</tr>
+</tbody>
+</table>
+<p>ESP32나 네트워크가 필요한 예제의 출력은 모양을 보여 주는 예입니다.
+측정값과 시각, 줄의 순서는 여러분의 화면과 다를 수 있습니다.</p>
+<h2 id="91-연동-구성-확인-제공-펌웨어의-역할-토픽과-json-메시지명령-형식">9.1
+연동 구성 확인: 제공 펌웨어의 역할, 토픽과 JSON 메시지·명령 형식</h2>
+<h3 id="준비-실습-폴더와-명령-창-두-개">준비: 실습 폴더와 명령 창 두
+개</h3>
+<p>이 장의 Python 파일은 모두 <code>npu-python</code> 폴더 안의
+<code>ch09</code> 폴더에 만듭니다. 8.1처럼 Anaconda Prompt(Mac은
+터미널)를 열고 한 줄씩 입력하세요.</p>
+<pre class="console"><code>cd npu-python
+conda activate npu-python-312
+mkdir ch09
+cd ch09</code></pre>
+<p>9.4에서는 프로그램 두 개를 동시에 실행합니다. 명령 창을 하나 더 열고
+다음을 입력합니다. 폴더는 이미 만들었으므로 <code>mkdir</code>은 하지
+않습니다.</p>
+<pre class="console"><code>cd npu-python
+conda activate npu-python-312
+cd ch09</code></pre>
+<p>두 창 모두 줄 앞에 <code>(npu-python-312)</code>가 보이고 현재 폴더가
+<code>ch09</code>이면 됩니다. 앞으로 <strong>첫 번째 명령 창</strong>,
+<strong>두 번째 명령 창</strong>이라고 부르겠습니다. VS Code로는 그대로
+<code>npu-python</code> 폴더를 엽니다.</p>
+<h3 id="제공-펌웨어-두-개">제공 펌웨어 두 개</h3>
+<p>ESP32 과목 3장에서 여러분은 MQTT 노드 펌웨어 <code>npu_node</code>를
+만들었습니다. 그런데 펌웨어가 덜 만들어져 있으면 Python 실습도 막힙니다.
+그래서 이 장에서는 완성된 펌웨어 두 개를 제공합니다.</p>
+<table>
+<thead>
+<tr>
+<th>펌웨어</th>
+<th>하는 일</th>
+<th>쓰는 곳</th>
+<th>코드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 실습용 펌웨어 <code>http_sensor</code></td>
+<td>요청이 오면 마지막 센서 값을 JSON으로 돌려준다</td>
+<td>9.2</td>
+<td><code>http_sensor.ino</code>, 9.2 본문</td>
+</tr>
+<tr>
+<td>완성 기준 펌웨어 <code>npu_node</code></td>
+<td>5초마다 센서 값을 발행하고, 명령을 받아 경보를 바꾼다</td>
+<td>9.3, 9.4, 10장</td>
+<td><code>npu_node.ino</code>, 이 장 끝의 부록</td>
+</tr>
+</tbody>
+</table>
+<p>두 펌웨어는 Arduino 스케치 파일(<code>.ino</code>)로 나눠 줍니다.
+나눠 준 <code>ch09_firmware</code> 폴더를 <code>npu-python</code> 폴더
+<strong>바로 아래에</strong> 통째로 복사하세요.</p>
+<pre class="text"><code>npu-python/
+└── ch09_firmware/
+    ├── http_sensor/
+    │   └── http_sensor.ino
+    └── npu_node/
+        └── npu_node.ino</code></pre>
+<p>Arduino 스케치 파일은 <strong>같은 이름의 폴더</strong> 안에 두는
+것이 규칙입니다. 그래서 <code>.ino</code> 파일만 꺼내 옮기거나 폴더
+이름을 바꾸지 않습니다. 파일의 코드는 책에 실린 것과 같습니다.</p>
+<p><code>npu_node</code>는 ESP32 과목 3.3의 스케치에 3.4 과제의
+요구사항을 반영한 것입니다. 연결이 끊겨도 측정과 경보를 멈추지 않습니다.
+3.4 과제를 마쳤다면 자기 스케치를 써도 됩니다. 토픽과 메시지 형식이
+같으면 이 장의 Python 프로그램이 그대로 동작합니다.</p>
+<h3 id="8장과-달라지는-점">8장과 달라지는 점</h3>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>8장</th>
+<th>9장</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP 서버</td>
+<td>PC의 <code>http.server</code></td>
+<td>ESP32 웹 서버</td>
+</tr>
+<tr>
+<td>센서 메시지를 보내는 쪽</td>
+<td><code>publisher.py</code>가 만든 가짜 값</td>
+<td>ESP32가 DHT11로 잰 값</td>
+</tr>
+<tr>
+<td>명령을 받는 쪽</td>
+<td>없음</td>
+<td>ESP32가 부저, LED, OLED를 바꾸고 응답</td>
+</tr>
+</tbody>
+</table>
+<p>ESP32 과목 3장에서 휴대폰 MQTT 앱이 하던 일을 이제 Python 프로그램이
+이어받습니다. 8.3에서 꺼 둔 ESP32를 이 장에서 다시 씁니다.</p>
+<h3 id="연결되는-모양">연결되는 모양</h3>
+<p>HTTP와 MQTT는 연결되는 모양이 다릅니다.</p>
+<pre class="text"><code>HTTP   Python(PC) ── 요청 ──▶ ESP32
+       Python(PC) ◀── 응답 ── ESP32
+
+MQTT   ESP32 ── 센서 값 ──▶ 브로커 ── 센서 값 ──▶ Python(PC)
+       ESP32 ◀── 명령 ──── 브로커 ◀── 명령 ──── Python(PC)</code></pre>
+<ul>
+<li><strong>HTTP</strong>: PC가 ESP32에 직접 요청합니다. PC는 ESP32의 IP
+주소를 알아야 하고, 둘이 같은 공유기에 연결되어 있어야 합니다.</li>
+<li><strong>MQTT</strong>: PC와 ESP32가 저마다 브로커에 연결합니다.
+서로의 주소를 몰라도 됩니다.</li>
+</ul>
+<h3 id="esp32와-python이-나눠-맡는-일">ESP32와 Python이 나눠 맡는
+일</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>맡는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ESP32 펌웨어</td>
+<td>5초마다 측정한다. 온도나 습도가 임계값(처음에는 30.0 °C, 80 %)
+이상이면 그 자리에서 경보를 낸다</td>
+</tr>
+<tr>
+<td>Python 프로그램</td>
+<td>받은 값을 파일에 기록한다(9.3). 명령으로 경보와 부저를
+바꾼다(9.4)</td>
+</tr>
+</tbody>
+</table>
+<p>경보를 낼지는 ESP32가 스스로 판단합니다. PC가 판단하면 네트워크가
+끊겼을 때 경보도 멈추기 때문입니다. 10장에서는 Python이 온도의 흐름을
+보고 임계값을 바꾸는 일을 더합니다.</p>
+<h3 id="토픽">토픽</h3>
+<p>토픽은 ESP32 과목 3.1에서 정했고 8.3에서 다시 본 네 가지입니다.
+브로커도 <code>test.mosquitto.org</code>, 포트 1883으로 같습니다. 이
+장에서 누가 발행하고 누가 구독하는지 정리합니다.</p>
+<table>
+<thead>
+<tr>
+<th>토픽</th>
+<th>ESP32</th>
+<th>Python 프로그램</th>
+<th>쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npu/&lt;id&gt;/sensor</code></td>
+<td>5초마다 발행</td>
+<td>구독해 CSV로 저장</td>
+<td>9.3, 10장</td>
+</tr>
+<tr>
+<td><code>npu/&lt;id&gt;/cmd</code></td>
+<td>구독</td>
+<td>명령 발행</td>
+<td>9.4, 10장</td>
+</tr>
+<tr>
+<td><code>npu/&lt;id&gt;/ack</code></td>
+<td>명령마다 결과 발행</td>
+<td>구독해 명령이 적용되었는지 확인</td>
+<td>9.4, 10장</td>
+</tr>
+<tr>
+<td><code>npu/&lt;id&gt;/status</code></td>
+<td>연결되면 <code>online</code> 발행</td>
+<td>구독해 출력</td>
+<td>9.3, 10.4</td>
+</tr>
+</tbody>
+</table>
+<p><code>status</code>만 retained 메시지입니다. 연결되어 있으면
+<code>{&quot;state&quot;:&quot;online&quot;}</code>, 끊겼으면
+<code>{&quot;state&quot;:&quot;offline&quot;}</code>입니다.</p>
+<p>꺼진 ESP32가 어떻게 <code>offline</code>을 보낼까요? 연결할 때 &quot;내가
+갑자기 사라지면 이 메시지를 대신 발행해 달라&quot;고 브로커에 미리 맡겨
+둡니다. ESP32 과목 3.1에서 배운 <strong>유언 메시지</strong>입니다.</p>
+<h3 id="센서-메시지">센서 메시지</h3>
+<p>ESP32는 5초마다 이런 메시지를 발행합니다.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;temp_c&quot;</span><span class="fu">:</span><span class="fl">24.3</span><span class="fu">,</span><span class="dt">&quot;humidity&quot;</span><span class="fu">:</span><span class="dv">45</span><span class="fu">,</span><span class="dt">&quot;alarm&quot;</span><span class="fu">:</span><span class="kw">false</span><span class="fu">,</span><span class="dt">&quot;alarm_mode&quot;</span><span class="fu">:</span><span class="st">&quot;auto&quot;</span><span class="fu">,</span><span class="dt">&quot;muted&quot;</span><span class="fu">:</span><span class="kw">false</span><span class="fu">,</span><span class="dt">&quot;temp_high_c&quot;</span><span class="fu">:</span><span class="dv">30</span><span class="fu">,</span><span class="dt">&quot;humidity_high&quot;</span><span class="fu">:</span><span class="dv">80</span><span class="fu">,</span><span class="dt">&quot;uptime_ms&quot;</span><span class="fu">:</span><span class="dv">7012</span><span class="fu">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>키</th>
+<th>값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temp_c</code></td>
+<td>숫자, <code>null</code></td>
+<td>온도(°C). 측정에 실패하면 <code>null</code></td>
+</tr>
+<tr>
+<td><code>humidity</code></td>
+<td>숫자, <code>null</code></td>
+<td>습도(%). 측정에 실패하면 <code>null</code></td>
+</tr>
+<tr>
+<td><code>alarm</code></td>
+<td>참, 거짓</td>
+<td>지금 경보가 켜져 있는가</td>
+</tr>
+<tr>
+<td><code>alarm_mode</code></td>
+<td>문자열</td>
+<td>경보 모드. <code>&quot;auto&quot;</code>, <code>&quot;on&quot;</code>,
+<code>&quot;off&quot;</code></td>
+</tr>
+<tr>
+<td><code>muted</code></td>
+<td>참, 거짓</td>
+<td>부저만 끈 상태인가</td>
+</tr>
+<tr>
+<td><code>temp_high_c</code></td>
+<td>숫자</td>
+<td>지금 쓰는 온도 임계값(°C)</td>
+</tr>
+<tr>
+<td><code>humidity_high</code></td>
+<td>숫자</td>
+<td>지금 쓰는 습도 임계값(%)</td>
+</tr>
+<tr>
+<td><code>uptime_ms</code></td>
+<td>정수</td>
+<td>보드가 켜진 뒤 지난 시간(밀리초)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>소수 부분이 0이면 <code>45</code>, <code>30</code>처럼 소수점 없이
+옵니다. Python에서는 <code>int</code>가 되지만 계산하는 데 문제가
+없습니다.</li>
+<li><strong>측정한 시각은 들어 있지 않습니다.</strong> 이 펌웨어는
+지금이 몇 시인지 모릅니다. 그래서 9.3에서는 PC가 받은 시각을
+적습니다.</li>
+<li><code>uptime_ms</code>가 갑자기 작아지면 보드가 다시 켜진
+것입니다.</li>
+</ul>
+<h3 id="명령과-응답">명령과 응답</h3>
+<p>7.3에서는 가상의 온도 조절기에 보낼 명령을
+<code>{&quot;name&quot;: &quot;온도&quot;, &quot;value&quot;: 24}</code>처럼 딕셔너리로 적었습니다.
+명령 하나를 딕셔너리 하나로 적는 방법은 같습니다. 다만 ESP32가 알아듣는
+키는 ESP32 과목 3.1에서 정한 것이므로, 아래 표대로 적어야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>하는 일</th>
+<th>명령</th>
+<th>값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>임계값 바꾸기</td>
+<td><code>{&quot;cmd&quot;:&quot;set_threshold&quot;,&quot;temp_high_c&quot;:28.5,&quot;humidity_high&quot;:70}</code></td>
+<td>온도 0~50, 습도 0~100</td>
+</tr>
+<tr>
+<td>경보 모드 바꾸기</td>
+<td><code>{&quot;cmd&quot;:&quot;alarm&quot;,&quot;mode&quot;:&quot;on&quot;}</code></td>
+<td><code>&quot;on&quot;</code>, <code>&quot;off&quot;</code>, <code>&quot;auto&quot;</code></td>
+</tr>
+<tr>
+<td>부저만 끄기</td>
+<td><code>{&quot;cmd&quot;:&quot;mute&quot;,&quot;on&quot;:true}</code></td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>set_threshold</code>는 키를 하나만 보내면 그 값만 바꿉니다.
+둘을 보냈는데 하나라도 틀리면 <strong>아무 값도 바꾸지
+않습니다</strong>. 값이 <code>null</code>인 키는 보내지 않은 것으로
+봅니다.</li>
+<li><code>alarm</code>의 <code>&quot;on&quot;</code>은 경보를 강제로 켜고,
+<code>&quot;off&quot;</code>는 강제로 끕니다. <code>&quot;auto&quot;</code>는 임계값으로
+판단하는 상태로 돌아갑니다.</li>
+<li><code>mute</code>가 <code>true</code>이면 부저만 끕니다. LED와
+OLED의 경보 표시는 그대로입니다.</li>
+</ul>
+<blockquote>
+<p><strong>조심할 점</strong>: 키 이름을 헷갈리기 쉽습니다.
+<code>alarm</code>은 <strong><code>mode</code></strong> 키에 문자열을,
+<code>mute</code>는 <strong><code>on</code></strong> 키에 참·거짓을
+넣습니다. <code>{&quot;cmd&quot;:&quot;alarm&quot;,&quot;on&quot;:true}</code>는 <code>mode</code>
+키가 없으므로 거절됩니다.</p>
+</blockquote>
+<p>ESP32는 명령을 하나 받을 때마다 <code>ack</code> 토픽에 결과를 하나
+발행합니다. 적용했으면 첫째 줄, 거절했으면 둘째 줄과 같은
+모양입니다.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;cmd&quot;</span><span class="fu">:</span><span class="st">&quot;alarm&quot;</span><span class="fu">,</span><span class="dt">&quot;ok&quot;</span><span class="fu">:</span><span class="kw">true</span><span class="fu">}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;cmd&quot;</span><span class="fu">:</span><span class="st">&quot;alarm&quot;</span><span class="fu">,</span><span class="dt">&quot;ok&quot;</span><span class="fu">:</span><span class="kw">false</span><span class="fu">,</span><span class="dt">&quot;error&quot;</span><span class="fu">:</span><span class="st">&quot;bad_value&quot;</span><span class="fu">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>error</code></th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid_json</code></td>
+<td>JSON이 아니다. 이때 <code>cmd</code>는 빈 문자열
+<code>&quot;&quot;</code>이다</td>
+</tr>
+<tr>
+<td><code>unknown_cmd</code></td>
+<td><code>cmd</code>가 없거나 모르는 명령이다</td>
+</tr>
+<tr>
+<td><code>bad_value</code></td>
+<td>필요한 키가 없거나, 값의 자료형이나 범위가 틀렸다</td>
+</tr>
+</tbody>
+</table>
+<p>응답을 따로 받는 까닭은 명령이 도중에 사라질 수 있기 때문입니다.
+ESP32는 QoS 0으로 구독하고 발행합니다. 8.3에서 본 것처럼 QoS 0은
+받았는지 확인하지 않습니다.</p>
+<h3 id="형식을-python으로-확인하기">형식을 Python으로 확인하기</h3>
+<p>센서 메시지를 읽으면 어떤 자료형이 되는지, 명령은 몇 바이트인지
+확인합니다. ESP32의 MQTT 라이브러리는 토픽까지 합쳐 256바이트 안의
+메시지만 받으므로 명령은 짧아야 합니다. <code>ch09</code>에
+<code>check_format.py</code>를 만들어 실행하세요.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># check_format.py</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">&#39;{&quot;temp_c&quot;:24.3,&quot;humidity&quot;:45,&quot;alarm&quot;:false,&quot;alarm_mode&quot;:&quot;auto&quot;}&#39;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>sensor <span class="op">=</span> json.loads(text)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> sensor.items():</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(key, <span class="bu">type</span>(value), value)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>commands <span class="op">=</span> [</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;set_threshold&quot;</span>, <span class="st">&quot;temp_high_c&quot;</span>: <span class="fl">28.5</span>, <span class="st">&quot;humidity_high&quot;</span>: <span class="dv">70</span>},</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;on&quot;</span>},</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;mute&quot;</span>, <span class="st">&quot;on&quot;</span>: <span class="va">True</span>},</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> command <span class="kw">in</span> commands:</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    payload <span class="op">=</span> json.dumps(command)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="bu">len</span>(payload.encode(<span class="st">&quot;utf-8&quot;</span>)), payload)</span></code></pre></div>
+<pre class="text"><code>temp_c &lt;class &#39;float&#39;&gt; 24.3
+humidity &lt;class &#39;int&#39;&gt; 45
+alarm &lt;class &#39;bool&#39;&gt; False
+alarm_mode &lt;class &#39;str&#39;&gt; auto
+66 {&quot;cmd&quot;: &quot;set_threshold&quot;, &quot;temp_high_c&quot;: 28.5, &quot;humidity_high&quot;: 70}
+30 {&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;on&quot;}
+27 {&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: true}</code></pre>
+<ul>
+<li><code>humidity</code>는 소수점 없이 와서 <code>int</code>가
+되었습니다.</li>
+<li>Python 코드에는 <code>True</code>라고 적고,
+<code>json.dumps()</code>가 JSON의 <code>true</code>로 바꿉니다.
+<code>&quot;true&quot;</code>처럼 문자열로 보내면 ESP32는 <code>bad_value</code>로
+거절합니다.</li>
+<li>가장 긴 명령도 66바이트이므로 256바이트에 넉넉히 들어갑니다.</li>
+</ul>
+<h2 id="92-http로-esp32-웹-서버의-센서-값-읽기-http-실습용-펌웨어-올리기-실습">9.2
+HTTP로 ESP32 웹 서버의 센서 값 읽기: HTTP 실습용 펌웨어 올리기
+[실습]</h2>
+<h3 id="esp32가-서버가-됩니다">ESP32가 서버가 됩니다</h3>
+<p>8.2에서는 PC에 띄운 서버에서 JSON을 받았습니다. 이번에는
+<strong>ESP32가 서버</strong>입니다. Python이 요청할 때마다 ESP32가
+마지막으로 잰 값을 돌려줍니다.</p>
+<p>새 값이 생겼는지 궁금하면 Python이 다시 물어봐야 합니다. 이렇게 받는
+쪽이 정한 간격으로 계속 물어보는 방식을 <strong>폴링</strong>이라고
+합니다. ESP32 과목 1.2에서 버튼이 눌렸는지 <code>loop()</code>에서 계속
+확인하던 것도 폴링이었습니다.</p>
+<p>PC가 ESP32에 직접 요청하려면 세 가지가 맞아야 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC와 ESP32가 같은 공유기에 연결되어 있다</td>
+<td>ESP32가 받는 <code>192.168.0.23</code> 같은 사설 주소는 같은 공유기
+안에서만 통한다(8.1)</td>
+</tr>
+<tr>
+<td>2.4 GHz Wi-Fi를 쓴다</td>
+<td>ESP32는 5 GHz Wi-Fi에 연결할 수 없다. 휴대폰 핫스팟을 쓴다면 2.4
+GHz로 설정한다</td>
+</tr>
+<tr>
+<td>공유기가 기기끼리의 통신을 막지 않는다</td>
+<td>막혀 있으면 인터넷은 되어도 PC에서 ESP32로 가는 요청이 닿지
+않는다</td>
+</tr>
+</tbody>
+</table>
+<p>셋째 조건의 기능을 <strong>AP 격리</strong> 또는 클라이언트 격리라고
+합니다. 같은 Wi-Fi에 연결된 기기들이 서로 접속하지 못하게 떼어 놓는
+기능입니다. 손님용 Wi-Fi에 켜 두는 경우가 있습니다. 연결되지 않으면
+강사에게 교육장 공유기의 설정을 확인합니다.</p>
+<p>ESP32의 주소는 시리얼 모니터에 나온 IP 주소를 씁니다.
+<code>esp32.local</code>처럼 이름으로 찾는 방법도 있지만, 교실의 여러
+보드가 같은 이름을 쓰면 겹칩니다. PC의 설정에 따라 이름을 찾지 못할 수도
+있어 이 장에서는 쓰지 않습니다.</p>
+<h3 id="http-실습용-펌웨어-살펴보기">HTTP 실습용 펌웨어 살펴보기</h3>
+<p>코드를 모두 이해해야 하는 것은 아닙니다. 웹 서버를 만드는 다섯 줄만
+먼저 봅니다. 보드 패키지에 들어 있는 <code>WebServer</code> 라이브러리를
+쓰므로 따로 설치할 것은 없습니다.</p>
+<table>
+<thead>
+<tr>
+<th>코드</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WebServer server(80);</code></td>
+<td>포트 80에서 요청을 받을 서버 객체를 만든다</td>
+</tr>
+<tr>
+<td><code>server.on(&quot;/sensor&quot;, HTTP_GET, handleSensor);</code></td>
+<td><code>/sensor</code>에 GET 요청이 오면 <code>handleSensor()</code>를
+불러 달라고 맡긴다</td>
+</tr>
+<tr>
+<td><code>server.onNotFound(handleNotFound);</code></td>
+<td>맡기지 않은 경로로 요청이 오면 부를 함수를 정한다</td>
+</tr>
+<tr>
+<td><code>server.send(200, &quot;application/json&quot;, payload);</code></td>
+<td>상태 코드, <code>Content-Type</code>, 본문을 응답으로 보낸다</td>
+</tr>
+<tr>
+<td><code>server.handleClient();</code></td>
+<td>온 요청을 처리한다. <code>loop()</code>에서 계속 부른다</td>
+</tr>
+</tbody>
+</table>
+<p><code>handleSensor</code>처럼 맡겨 두는 함수는 8.4에서 배운
+콜백입니다.</p>
+<p>센서는 요청이 올 때가 아니라 <code>loop()</code>에서 5초마다 읽고, 그
+값을 변수에 담아 둡니다. 요청이 오면 담아 둔 값만 돌려줍니다. 그래서
+여러 번 물어도 센서를 더 자주 읽지 않습니다.</p>
+<p>응답에는 <code>temp_c</code>, <code>humidity</code>,
+<code>uptime_ms</code> 세 가지 키가 있습니다. 이름과 뜻은 9.1의 센서
+메시지와 같습니다. 이 펌웨어에는 경보 기능이 없으므로 경보에 관한 키는
+없습니다.</p>
+<h3 id="실습-http-실습용-펌웨어-올리기">실습: HTTP 실습용 펌웨어
+올리기</h3>
+<p><strong>1. 배선을 확인합니다.</strong> ESP32 과목 3장에서 연결한
+그대로 둡니다. 이 절에서는 DHT11만 쓰고, 나머지는 9.3부터 씁니다.</p>
+<table>
+<thead>
+<tr>
+<th>부품</th>
+<th>연결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHT11</td>
+<td>VCC → 3.3V, DATA → GPIO 18, GND → GND</td>
+</tr>
+<tr>
+<td>부저</td>
+<td>신호(+) → GPIO 2, GND → GND</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>신호(+) → GPIO 4, GND → GND</td>
+</tr>
+<tr>
+<td>OLED</td>
+<td>VCC → 3.3V, GND → GND, SDA → GPIO 21, SCL → GPIO 22</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. 보드와 포트를 고릅니다.</strong> ESP32를 USB로 PC에
+연결합니다. Arduino IDE 2의 위쪽에서 ESP32 과목에서 쓰던 보드(DOIT ESP32
+DEVKIT V1)와 포트를 고릅니다.</p>
+<p><strong>3. 나눠 준 <code>http_sensor.ino</code>를 엽니다.</strong>
+Arduino IDE에서 <strong>File &gt; Open...</strong> 을 누르고
+<code>npu-python</code> 폴더의
+<code>ch09_firmware/http_sensor/http_sensor.ino</code>를 고릅니다. 아래
+코드가 보이면 됩니다.</p>
+<p>파일이 없으면 새 스케치를 만들어 <code>http_sensor</code>로
+저장합니다. 처음부터 있던 내용을 모두 지우고, 아래 코드 전체를 복사해
+붙여 넣으세요.</p>
+<pre class="arduino"><code>// HTTP 실습용 펌웨어 http_sensor: 마지막 센서 값을 JSON으로 돌려주는 웹 서버 (npu-python 9.2)
+#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+#include &lt;DHT.h&gt;
+#include &lt;ArduinoJson.h&gt;
+
+// ---- 학습자마다 바꾸는 설정 ----
+const char* WIFI_SSID = &quot;교육장 SSID&quot;;
+const char* WIFI_PASSWORD = &quot;교육장 비밀번호&quot;;
+const char* LEARNER_ID = &quot;kim01&quot;;           // 강사가 정해 준 ID (npu_node 와 같은 ID)
+
+// ---- 핀과 주기 ----
+const int DHT_PIN = 18;
+const unsigned long SENSOR_PERIOD_MS = 5000;   // 5초마다 측정 (npu_node 와 같은 주기)
+const unsigned long WIFI_WAIT_MS = 10000;      // setup() 에서 최대 10초만 기다림
+
+WebServer server(80);                          // HTTP 기본 포트
+DHT dht(DHT_PIN, DHT11);
+float lastTempC = NAN;                         // 마지막 측정값 (측정 전·실패는 NAN)
+float lastHumidity = NAN;
+bool serverStarted = false;
+
+double roundOne(float value) {
+    if (isnan(value)) {
+        return value;                   // NAN 은 JSON 에서 null 이 됩니다
+    }
+    return round(value * 10.0) / 10.0;  // 소수 첫째 자리로 반올림
+}
+
+void readSensor() {
+    lastTempC = dht.readTemperature();
+    lastHumidity = dht.readHumidity();
+    if (isnan(lastTempC) || isnan(lastHumidity)) {
+        Serial.println(&quot;DHT11 read failed&quot;);
+        return;
+    }
+    Serial.print(&quot;measure: temp_c=&quot;);
+    Serial.print(lastTempC, 1);
+    Serial.print(&quot; humidity=&quot;);
+    Serial.println(lastHumidity, 1);
+}
+
+void handleSensor() {
+    StaticJsonDocument&lt;128&gt; doc;
+    doc[&quot;temp_c&quot;] = roundOne(lastTempC);
+    doc[&quot;humidity&quot;] = roundOne(lastHumidity);
+    doc[&quot;uptime_ms&quot;] = millis();
+    char payload[128];
+    size_t length = serializeJson(doc, payload);
+    if (doc.overflowed() || length == 0) {
+        server.send(500, &quot;application/json&quot;, &quot;{\&quot;error\&quot;:\&quot;json_too_big\&quot;}&quot;);
+        return;
+    }
+    server.send(200, &quot;application/json&quot;, payload);
+    Serial.print(&quot;GET /sensor -&gt; &quot;);
+    Serial.println(payload);
+}
+
+void handleNotFound() {
+    server.send(404, &quot;application/json&quot;, &quot;{\&quot;error\&quot;:\&quot;not_found\&quot;}&quot;);
+    Serial.println(&quot;404: unknown path&quot;);
+}
+
+// Wi-Fi 상태가 바뀔 때만 알리고, 처음 연결되면 서버를 시작합니다
+void checkWifi() {
+    static bool wasConnected = false;
+    bool connected = (WiFi.status() == WL_CONNECTED);
+    if (connected == wasConnected) {
+        return;
+    }
+    wasConnected = connected;
+    if (!connected) {
+        Serial.println(&quot;WiFi disconnected&quot;);
+        return;
+    }
+    if (!serverStarted) {
+        server.begin();
+        serverStarted = true;
+    }
+    Serial.print(&quot;WiFi connected, open http://&quot;);
+    Serial.print(WiFi.localIP());
+    Serial.println(&quot;/sensor&quot;);
+}
+
+void setup() {
+    Serial.begin(115200);
+    delay(1000);
+    Serial.print(&quot;learner=&quot;);
+    Serial.println(LEARNER_ID);
+    dht.begin();
+    server.on(&quot;/sensor&quot;, HTTP_GET, handleSensor);
+    server.onNotFound(handleNotFound);
+
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);      // 여기서 한 번만 부릅니다
+    unsigned long startMs = millis();
+    while (WiFi.status() != WL_CONNECTED &amp;&amp; millis() - startMs &lt; WIFI_WAIT_MS) {
+        delay(250);                            // setup() 안의 짧은 대기, 최대 10초
+    }
+}
+
+void loop() {
+    static unsigned long previousMs = 0;
+    checkWifi();
+    if (serverStarted) {
+        server.handleClient();                 // 요청이 없으면 바로 돌아옵니다
+    }
+    unsigned long now = millis();
+    if (now - previousMs &gt;= SENSOR_PERIOD_MS) {
+        previousMs = now;
+        readSensor();
+    }
+}</code></pre>
+<p><strong>4. 맨 위의 세 값을 바꿉니다.</strong>
+<code>WIFI_SSID</code>와 <code>WIFI_PASSWORD</code>는 교육장 Wi-Fi의
+이름과 비밀번호로, <code>LEARNER_ID</code>는 자기 ID로 바꿉니다.
+비밀번호가 적힌 파일은 다른 사람에게 보내지 않습니다.</p>
+<p><strong>5. 업로드하고 시리얼 모니터를 엽니다.</strong> 속도는
+115200으로 맞춥니다. 업로드가 <code>Connecting...</code>에서 멈추면 부저
+선(GPIO 2)을 잠시 뽑고 다시 올립니다. 다 올린 뒤에 다시 꽂습니다.</p>
+<p><strong>6. 시리얼 모니터에서 주소를 찾습니다.</strong> 다음과 비슷한
+줄이 나옵니다. 주소와 값은 여러분의 환경에 따라 다릅니다.</p>
+<pre class="text"><code>learner=kim01
+WiFi connected, open http://192.168.0.23/sensor
+measure: temp_c=24.3 humidity=45.0
+measure: temp_c=24.4 humidity=45.0</code></pre>
+<p><code>http://</code> 뒤의 <code>192.168.0.23</code>이 ESP32의 IP
+주소입니다. <strong>자기 주소를 메모해 두세요.</strong> 다음 실습에서
+씁니다. 첫 줄이 이미 지나갔으면 보드의 리셋 버튼(EN)을 누릅니다.</p>
+<p>보드가 Wi-Fi에 다시 연결되면 공유기가 다른 주소를 줄 수 있습니다.
+되던 주소로 접속되지 않으면 시리얼 모니터의 주소부터 다시 봅니다.</p>
+<h3 id="실습-브라우저와-python으로-센서-값-읽기">실습: 브라우저와
+Python으로 센서 값 읽기</h3>
+<p><strong>1. 브라우저로 먼저 확인합니다.</strong> PC가 ESP32와 같은
+Wi-Fi에 연결되어 있는지 봅니다. 그다음 주소창에 메모한 주소와
+<code>/sensor</code>를 입력합니다. 예를 들어
+<code>http://192.168.0.23/sensor</code>입니다. JSON이 보이면
+성공입니다.</p>
+<p>시리얼 모니터에는 요청이 올 때마다 다음과 같은 줄이 나옵니다.</p>
+<pre class="text"><code>GET /sensor -&gt; {&quot;temp_c&quot;:24.4,&quot;humidity&quot;:45,&quot;uptime_ms&quot;:12034}</code></pre>
+<p>브라우저에서 안 되면 Python에서도 안 됩니다. 이 절 끝의 &quot;ESP32 웹
+서버에서 만나는 문제&quot;를 먼저 봅니다.</p>
+<p><strong>2. <code>ch09</code>에 <code>poll_http.py</code>를
+만듭니다.</strong> <code>fetch_json()</code>과 <code>judge()</code>는
+8.2의 <code>fetch_sensor.py</code>에 있던 함수입니다. <strong>고치지
+말고 그대로 복사</strong>합니다. 새로 적을 것은 맨 위의 상수와
+<code>main()</code>입니다.</p>
+<p><code>BASE_URL</code>은 메모한 자기 주소로 바꿉니다. 8.2에서는
+<code>:8000</code>을 붙였지만, 포트 80은 HTTP의 기본 포트라 적지
+않습니다. 맨 뒤에 <code>/</code>도 붙이지 않습니다.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># poll_http.py</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>BASE_URL <span class="op">=</span> <span class="st">&quot;http://192.168.0.23&quot;</span>     <span class="co"># 시리얼 모니터에 나온 ESP32 주소로 바꿉니다</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>POLL_SECONDS <span class="op">=</span> <span class="dv">5</span>                     <span class="co"># 읽는 간격(초). 펌웨어의 측정 주기와 같게</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>COUNT <span class="op">=</span> <span class="dv">6</span>                            <span class="co"># 읽는 횟수</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>TEMP_LIMIT_C <span class="op">=</span> <span class="fl">28.0</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fetch_json(url):</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;url에서 JSON을 받아 돌려줍니다. 실패하면 이유를 출력하고 None을 돌려줍니다.&quot;&quot;&quot;</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> requests.get(url, timeout<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>        r.raise_for_status()</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> r.json()</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.exceptions.Timeout:</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  시간 초과: </span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.exceptions.<span class="pp">ConnectionError</span>:</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;  연결 실패: 서버가 켜져 있는지, 주소와 포트가 맞는지 확인하세요&quot;</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.exceptions.HTTPError <span class="im">as</span> e:</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  HTTP 오류: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.exceptions.JSONDecodeError <span class="im">as</span> e:</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  JSON이 아님: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.exceptions.RequestException <span class="im">as</span> e:</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  요청 오류: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> judge(data):</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;센서 메시지 딕셔너리로 온도 상태를 판정합니다.&quot;&quot;&quot;</span></span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>    temp_c <span class="op">=</span> data.get(<span class="st">&quot;temp_c&quot;</span>)</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> temp_c <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="st">&quot;측정 실패&quot;</span></span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> temp_c <span class="op">&gt;=</span> TEMP_LIMIT_C:</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;주의 (</span><span class="sc">{</span>temp_c<span class="sc">}</span><span class="ss"> &gt;= </span><span class="sc">{</span>TEMP_LIMIT_C<span class="sc">}</span><span class="ss">)&quot;</span></span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f&quot;정상 (</span><span class="sc">{</span>temp_c<span class="sc">}</span><span class="ss">)&quot;</span></span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>    url <span class="op">=</span> <span class="ss">f&quot;</span><span class="sc">{</span>BASE_URL<span class="sc">}</span><span class="ss">/sensor&quot;</span></span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">에서 </span><span class="sc">{</span>POLL_SECONDS<span class="sc">}</span><span class="ss">초마다 </span><span class="sc">{</span>COUNT<span class="sc">}</span><span class="ss">번 읽습니다&quot;</span>)</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> count <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, COUNT <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>            data <span class="op">=</span> fetch_json(url)</span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> data <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>:</span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>                <span class="bu">print</span>(<span class="ss">f&quot;[</span><span class="sc">{</span>count<span class="sc">}</span><span class="ss">] 습도 </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;humidity&#39;</span>)<span class="sc">}</span><span class="ss">%  &quot;</span></span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>                      <span class="ss">f&quot;uptime </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;uptime_ms&#39;</span>)<span class="sc">}</span><span class="ss"> ms  판정: </span><span class="sc">{</span>judge(data)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>            time.sleep(POLL_SECONDS)</span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">KeyboardInterrupt</span>:</span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Ctrl+C: 읽기를 마칩니다&quot;</span>)</span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<p><code>print()</code>의 f-string 두 개는 8.3에서처럼 쉼표 없이 나란히
+적어 한 문자열로 이었습니다.</p>
+<p><strong>3. ESP32의 리셋 버튼(EN)을 누르고, 시리얼 모니터에 주소가
+나오자마자 실행합니다.</strong> 첫 번째 명령 창에서
+<code>python poll_http.py</code>를 입력합니다. 30초쯤 걸립니다.</p>
+<pre class="text"><code>http://192.168.0.23/sensor에서 5초마다 6번 읽습니다
+[1] 습도 None%  uptime 3012 ms  판정: 측정 실패
+[2] 습도 45%  uptime 8034 ms  판정: 정상 (24.3)
+[3] 습도 45%  uptime 13056 ms  판정: 정상 (24.4)
+[4] 습도 46%  uptime 18078 ms  판정: 정상 (24.4)
+[5] 습도 47%  uptime 23101 ms  판정: 정상 (24.6)
+[6] 습도 47%  uptime 28123 ms  판정: 정상 (24.6)</code></pre>
+<p>첫 줄의 &quot;측정 실패&quot;는 고장이 아닙니다. ESP32는 켜진 뒤 5초가 지나야
+처음 측정합니다. 그 전에 물으면 아직 값이 없어 <code>null</code>이
+옵니다. 늦게 실행했다면 첫 줄부터 온도가 나옵니다.</p>
+<p><strong>4. 값을 바꿔 봅니다.</strong> 프로그램을 다시 실행하고,
+DHT11을 손으로 감싸거나 입김을 불어 보세요. ESP32가 다음에 측정한 뒤부터
+바뀐 값이 보입니다.</p>
+<p><strong>5. 결과를 읽습니다.</strong></p>
+<ul>
+<li><code>fetch_json()</code>을 한 글자도 바꾸지 않았습니다. 서버가 PC의
+<code>http.server</code>이든 ESP32이든 요청하는 코드는 같습니다. 바뀐
+것은 <code>BASE_URL</code>과 경로 <code>/sensor</code>뿐입니다.</li>
+<li><code>uptime</code>이 5000보다 조금씩 더 늘었습니다. 5초를 쉬는
+시간에 요청하고 응답받는 시간이 더해지기 때문입니다.</li>
+<li><code>POLL_SECONDS</code>를 <code>1</code>로 바꾸면 같은 값이 여러
+번 나옵니다. ESP32는 5초에 한 번만 측정하므로, 더 자주 물어도 새 값이
+없습니다.</li>
+</ul>
+<h3 id="실습-일부러-실패해-보기">실습: 일부러 실패해 보기</h3>
+<p><strong>1. 없는 경로를 요청합니다.</strong> <code>main()</code>의
+<code>/sensor</code>를 <code>/nothing</code>으로 바꿔 실행합니다.
+이번에는 ESP32가 404를 보냅니다. 같은 줄이 여섯 번 되풀이되므로
+확인했으면 <code>Ctrl+C</code>로 멈춥니다.</p>
+<pre class="text"><code>  HTTP 오류: 404 Client Error: Not Found for url: http://192.168.0.23/nothing</code></pre>
+<p>시리얼 모니터에는 <code>404: unknown path</code>가 나옵니다.
+확인했으면 <code>/sensor</code>로 되돌립니다.</p>
+<p><strong>2. 실행하는 동안 ESP32의 USB를 뽑습니다.</strong>
+<code>시간 초과</code>나 <code>연결 실패</code>가 나옵니다. 어느 쪽이
+나오는지는 운영체제와 네트워크에 따라 다릅니다. 프로그램은 멈추지 않고
+다음 요청으로 넘어갑니다. 확인했으면 USB를 다시 꽂습니다.</p>
+<h3 id="물어보는-http와-보내-주는-mqtt">물어보는 HTTP와 보내 주는
+MQTT</h3>
+<p>HTTP로도 센서 값을 받을 수 있었습니다. 그런데 9.3부터는 MQTT를
+씁니다. MQTT에서는 묻지 않아도 새 값이 생길 때마다 브로커가 보내 줍니다.
+받는 쪽이 요청하지 않아도 보내는 쪽이 밀어 주는 이런 방식을
+<strong>푸시</strong>라고 합니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP 폴링 (9.2)</th>
+<th>MQTT 푸시 (9.3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>값이 오는 때</td>
+<td>Python이 물을 때</td>
+<td>ESP32가 측정할 때마다</td>
+</tr>
+<tr>
+<td>Python이 알아야 할 것</td>
+<td>ESP32의 IP 주소</td>
+<td>브로커 주소와 토픽</td>
+</tr>
+<tr>
+<td>네트워크</td>
+<td>같은 공유기에 있고, 기기끼리 통신할 수 있어야 한다</td>
+<td>둘 다 브로커에 연결할 수 있으면 된다</td>
+</tr>
+<tr>
+<td>여러 프로그램이 받을 때</td>
+<td>프로그램마다 ESP32에 따로 묻는다</td>
+<td>같은 토픽을 구독하면 모두 받는다</td>
+</tr>
+<tr>
+<td>약점</td>
+<td>자주 물으면 같은 값을 받고, 드물게 물으면 변화를 놓친다</td>
+<td>브로커에 연결할 수 없으면 아무것도 받지 못한다</td>
+</tr>
+</tbody>
+</table>
+<p>이 과정에서는 명령과 응답도 MQTT로 주고받으므로 9.3, 9.4와 10장은
+MQTT를 씁니다. HTTP는 브로커 없이 가까운 기기의 값을 바로 확인할 때
+알맞습니다.</p>
+<h3 id="esp32-웹-서버에서-만나는-문제">ESP32 웹 서버에서 만나는
+문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시리얼 모니터에 <code>WiFi connected</code>가 나오지 않는다</td>
+<td><code>WIFI_SSID</code>와 <code>WIFI_PASSWORD</code>의 철자를 봅니다.
+2.4 GHz Wi-Fi인지 봅니다</td>
+</tr>
+<tr>
+<td>시리얼 모니터에 엉뚱한 글자가 나온다</td>
+<td>시리얼 모니터의 속도가 115200인지 봅니다</td>
+</tr>
+<tr>
+<td>브라우저와 Python 모두 접속되지 않는다</td>
+<td>PC와 ESP32의 Wi-Fi 이름이 같은지 봅니다. PC의 Wi-Fi 설정에서 PC의 IP
+주소를 찾아, 앞의 세 숫자(예: <code>192.168.0</code>)가 ESP32와 같은지
+비교합니다</td>
+</tr>
+<tr>
+<td>같은 Wi-Fi인데 접속되지 않는다</td>
+<td>공유기의 AP 격리 때문일 수 있습니다. 강사에게 알립니다. 바로
+해결되지 않으면 9.2의 출력은 책으로 읽고 9.3으로 넘어갑니다. MQTT는 AP
+격리의 영향을 받지 않습니다</td>
+</tr>
+<tr>
+<td>조금 전에 되던 주소로 접속되지 않는다</td>
+<td>ESP32가 다른 주소를 받았을 수 있습니다. 리셋 버튼을 누르고 주소를
+다시 봅니다</td>
+</tr>
+<tr>
+<td><code>BASE_URL</code>을 <code>http://127.0.0.1</code>로 적었다</td>
+<td><code>127.0.0.1</code>은 PC 자신입니다(8.1). ESP32의 주소를
+적습니다</td>
+</tr>
+<tr>
+<td>온도가 계속 <code>null</code>이다</td>
+<td>켠 뒤 5초가 지났는지 봅니다. 시리얼 모니터에
+<code>DHT11 read failed</code>가 나오면 DATA 선이 GPIO 18에 있는지
+봅니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="93-mqtt로-센서-값-구독해-csv로-저장하기-npu-esp32-3장-기준-펌웨어-올리기-실습">9.3
+MQTT로 센서 값 구독해 CSV로 저장하기: npu-esp32 3장 기준 펌웨어 올리기
+[실습]</h2>
+<h3 id="실습-완성-기준-펌웨어-올리기">실습: 완성 기준 펌웨어 올리기</h3>
+<p>이제 보드에 MQTT 노드 펌웨어를 올립니다. 새 펌웨어를 올리면 앞의
+<code>http_sensor</code>는 보드에서 지워집니다. 배선은 그대로
+둡니다.</p>
+<p><strong>1. 라이브러리 버전을 확인합니다.</strong> ESP32 과목 3장에서
+설치한 것과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>라이브러리</th>
+<th>버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PubSubClient (Nick O&#39;Leary)</td>
+<td>2.8</td>
+</tr>
+<tr>
+<td>ArduinoJson (Benoit Blanchon)</td>
+<td><strong>6.21.6</strong></td>
+</tr>
+<tr>
+<td>DHT sensor library (Adafruit)</td>
+<td>1.4.7</td>
+</tr>
+<tr>
+<td>Adafruit Unified Sensor</td>
+<td>1.1.15</td>
+</tr>
+<tr>
+<td>Adafruit SSD1306</td>
+<td>2.5.18</td>
+</tr>
+<tr>
+<td>Adafruit GFX Library</td>
+<td>1.13.0</td>
+</tr>
+</tbody>
+</table>
+<p>ArduinoJson은 최신 버전인 7이 아니라 6.21.6이어야 합니다. 다르면
+라이브러리 매니저의 버전 목록에서 골라 다시 설치합니다.</p>
+<p><strong>2. 나눠 준 <code>npu_node.ino</code>를 엽니다.</strong>
+9.2처럼 <strong>File &gt; Open...</strong> 을 누르고
+<code>ch09_firmware/npu_node/npu_node.ino</code>를 고릅니다. ESP32
+과목에서 만든 <code>npu_node</code>와 이름이 같으므로
+<code>ch09_firmware</code> 안의 파일인지 확인하세요. 첫 줄이
+<code>// 완성 기준 펌웨어 npu_node</code>로 시작하면 맞습니다.</p>
+<p>파일이 없으면 새 스케치를 만들어 <code>npu_node</code>로 저장합니다.
+처음부터 있던 내용을 모두 지우고, 이 장 끝의 &quot;부록: 완성 기준 펌웨어
+npu_node&quot;에서 코드 전체를 복사해 붙여 넣으세요. ESP32 과목에서 만든
+<code>npu_node</code>가 이미 있으면 <code>npu_node_ref</code>처럼 다른
+이름으로 저장합니다.</p>
+<p><strong>3. 맨 위의 세 값만 바꿉니다.</strong> 나머지는 고치지
+않습니다.</p>
+<pre class="arduino"><code>// npu_node 의 일부 (부록 스케치 맨 위)
+const char* WIFI_SSID = &quot;교육장 SSID&quot;;
+const char* WIFI_PASSWORD = &quot;교육장 비밀번호&quot;;
+const char* LEARNER_ID = &quot;kim01&quot;;           // 강사가 정해 준 ID (영문 소문자·숫자 12자 이내)</code></pre>
+<p><code>LEARNER_ID</code>는 Python 프로그램에 적을 ID와
+<strong>글자까지 같아야</strong> 합니다. 다르면 토픽이 달라 아무
+메시지도 받지 못합니다.</p>
+<p><strong>4. 업로드하고 시리얼 모니터를 봅니다.</strong> 업로드가
+<code>Connecting...</code>에서 멈추면 9.2에서처럼 부저 선을 잠시
+뽑습니다. 다음과 비슷한 줄이 나오면 됩니다.</p>
+<pre class="text"><code>learner=kim01
+sensor timer started: every 5 s
+OLED ready
+WiFi connecting....
+setup done
+WiFi connected, IP=192.168.0.23
+MQTT connecting as esp32kim01
+MQTT connected, took 412 ms
+subscribed npu/kim01/cmd
+measure: temp_c=24.3 humidity=45.0
+json: {&quot;temp_c&quot;:24.3,&quot;humidity&quot;:45,&quot;alarm&quot;:false,&quot;alarm_mode&quot;:&quot;auto&quot;,&quot;muted&quot;:false,&quot;temp_high_c&quot;:30,&quot;humidity_high&quot;:80,&quot;uptime_ms&quot;:7012}
+publish npu/kim01/sensor ok</code></pre>
+<p>마지막 세 줄은 5초마다 되풀이됩니다.
+<strong><code>publish npu/&lt;자기 ID&gt;/sensor ok</code>가
+나오는지</strong> 꼭 확인하세요.</p>
+<p><strong>5. OLED를 봅니다.</strong></p>
+<pre class="text"><code>T:24.3C H:45%
+Limit T:30.0 H:80
+Mode:auto
+normal W:ok M:ok</code></pre>
+<p>넷째 줄의 <code>W</code>는 Wi-Fi, <code>M</code>은 MQTT입니다.
+연결되지 않은 쪽은 <code>ok</code> 대신 <code>--</code>로 나옵니다.</p>
+<h3 id="받은-메시지를-csv-한-줄로-바꾸기">받은 메시지를 CSV 한 줄로
+바꾸기</h3>
+<p>8.4의 구독 프로그램은 받은 값을 출력만 했습니다. 이제 메시지 하나를
+CSV 한 줄로 저장합니다. 프로그램을 껐다 켜도 기록이 이어지도록 6.2의
+<code>&quot;a&quot;</code>(덧붙이기)로 파일을 엽니다.</p>
+<p>6.2에서 <code>DictWriter</code>로 CSV를 쓸 때 조심할 점이 하나
+있었습니다. 열 이름은 <strong>파일을 처음 만들 때만</strong> 써야
+합니다. 여기서 그 코드를 만듭니다. 네트워크를 쓰기 전에 함수 두 개를
+먼저 시험합니다.</p>
+<p><strong>1. <code>append_check.py</code>를 만들고 함수 두 개를
+적습니다.</strong> <code>parse_payload()</code>는 8.4의
+<code>parse_check.py</code>에서 그대로 복사합니다.
+<code>append_row()</code>는 새로 적습니다.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># append_check.py</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>FIELDNAMES <span class="op">=</span> [<span class="st">&quot;received_at&quot;</span>, <span class="st">&quot;temp_c&quot;</span>, <span class="st">&quot;humidity&quot;</span>, <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;alarm_mode&quot;</span>,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;muted&quot;</span>, <span class="st">&quot;uptime_ms&quot;</span>]</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_payload(payload):</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;bytes 페이로드를 딕셔너리로 바꿉니다. JSON 객체가 아니면 None을 돌려줍니다.&quot;&quot;&quot;</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> json.loads(payload.decode(<span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">UnicodeDecodeError</span>, json.JSONDecodeError):</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(data, <span class="bu">dict</span>):</span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data</span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> append_row(csv_path, row):</span>
+<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;row를 CSV 파일 끝에 한 줄 덧붙입니다. 새 파일이면 열 이름 줄을 먼저 씁니다.&quot;&quot;&quot;</span></span>
+<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>    is_new <span class="op">=</span> <span class="kw">not</span> csv_path.exists()              <span class="co"># 파일을 열기 전에 확인합니다</span></span>
+<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_path, <span class="st">&quot;a&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>        writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>FIELDNAMES, extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> is_new:</span>
+<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>            writer.writeheader()</span>
+<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>        writer.writerow(row)</span></code></pre></div>
+<p><code>append_row()</code>에서 볼 것은 두 가지입니다.</p>
+<ul>
+<li><strong><code>exists()</code>는 파일을 열기 전에 부릅니다.</strong>
+6.2에서 본 것처럼 파일이 있으면 <code>True</code>입니다.
+<code>&quot;a&quot;</code>로 열면 없던 파일이 그 순간 생깁니다. 연 다음에 확인하면
+늘 <code>True</code>이므로 열 이름을 한 번도 쓰지 못합니다.</li>
+<li><strong><code>extrasaction=&quot;ignore&quot;</code>는
+<code>FIELDNAMES</code>에 없는 키를 무시하라는 뜻입니다.</strong> 이것이
+없으면 <code>temp_high_c</code>처럼 저장하지 않을 키 때문에 6.2에서 본
+<code>ValueError: dict contains fields not in fieldnames</code>가
+납니다.</li>
+</ul>
+<p>열은 일곱 개입니다. 맨 앞의 <code>received_at</code>은 메시지를 받은
+시각이고, 나머지는 센서 메시지의 키입니다.</p>
+<p><strong>2. 같은 파일의 맨 아래에 시험하는 코드를 이어
+적습니다.</strong> <code>samples</code>에는 받은 시각과 페이로드를
+튜플로 묶어 담았습니다. 네 건 가운데 몇 건이 저장될까요? 열 이름은 몇 번
+나올까요? 먼저 예상해 보세요.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># append_check.py (맨 아래에 이어 적습니다)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>test_path <span class="op">=</span> Path(<span class="st">&quot;logger_test.csv&quot;</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>test_path.unlink(missing_ok<span class="op">=</span><span class="va">True</span>)       <span class="co"># 지난번 시험 파일이 있으면 지웁니다</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>samples <span class="op">=</span> [</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;10:00:05&quot;</span>, <span class="st">b&#39;{&quot;temp_c&quot;:24.3,&quot;humidity&quot;:45,&quot;alarm&quot;:false,&quot;temp_high_c&quot;:30,&quot;uptime_ms&quot;:7012}&#39;</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;10:00:10&quot;</span>, <span class="st">b&#39;{&quot;temp_c&quot;:null,&quot;humidity&quot;:null,&quot;alarm&quot;:false,&quot;alarm_mode&quot;:&quot;auto&quot;,&quot;muted&quot;:false}&#39;</span>),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;10:00:12&quot;</span>, <span class="st">b&quot;hello&quot;</span>),</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;10:00:15&quot;</span>, <span class="st">b&#39;{&quot;temp_c&quot;:24.6,&quot;humidity&quot;:47,&quot;alarm&quot;:false,&quot;alarm_mode&quot;:&quot;auto&quot;,&quot;uptime_ms&quot;:17012}&#39;</span>),</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> time_text, payload <span class="kw">in</span> samples:</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> parse_payload(payload)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;건너뜀: </span><span class="sc">{</span>payload<span class="sc">!r}</span><span class="ss">&quot;</span>)</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> <span class="bu">dict</span>(data)</span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">&quot;received_at&quot;</span>] <span class="op">=</span> <span class="ss">f&quot;2026-12-11 </span><span class="sc">{</span>time_text<span class="sc">}</span><span class="ss">&quot;</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    append_row(test_path, row)</span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(test_path, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(f.read().strip())</span></code></pre></div>
+<pre class="text"><code>건너뜀: b&#39;hello&#39;
+received_at,temp_c,humidity,alarm,alarm_mode,muted,uptime_ms
+2026-12-11 10:00:05,24.3,45,False,,,7012
+2026-12-11 10:00:10,,,False,auto,False,
+2026-12-11 10:00:15,24.6,47,False,auto,,17012</code></pre>
+<p>처음 보는 코드가 두 가지 있습니다.</p>
+<ul>
+<li><code>unlink()</code>는 파일을 지우는 <code>Path</code>의
+메서드입니다. <code>missing_ok=True</code>를 적으면 파일이 없어도 오류가
+나지 않습니다. 여러 번 실행해도 결과가 같도록 먼저 지웠습니다.</li>
+<li><code>dict(data)</code>는 <code>data</code>와 내용이 같은 딕셔너리를
+새로 만듭니다. 3.1에서 리스트를 <code>copy()</code>로 복사한 것과 같은
+까닭입니다. 복사한 <code>row</code>에 시각을 더하면 받은 메시지
+<code>data</code>는 그대로 남습니다.</li>
+</ul>
+<p><strong>3. 결과를 읽습니다.</strong></p>
+<ul>
+<li><code>append_row()</code>를 세 번 불렀지만 열 이름은 한 번만
+나왔습니다. 두 번째부터는 파일이 이미 있었기 때문입니다.</li>
+<li><strong><code>None</code>은 빈 칸</strong>이 되었습니다. 둘째 기록의
+온도와 습도가 그렇습니다. 지우지 않고 남겨 두면 언제 측정에 실패했는지
+알 수 있습니다.</li>
+<li>메시지에 <strong>없는 키도 빈 칸</strong>이 되었습니다. 첫 기록에는
+<code>alarm_mode</code>와 <code>muted</code>가 없었습니다.</li>
+<li>첫 메시지의 <code>temp_high_c</code>는 저장되지 않았습니다.
+<code>FIELDNAMES</code>에 없기 때문입니다.</li>
+</ul>
+<h3 id="저장한-파일-다시-읽기">저장한 파일 다시 읽기</h3>
+<p>방금 만든 <code>logger_test.csv</code>를 6.2의
+<code>DictReader</code>로 읽어 평균을 구합니다. 빈 칸을
+<code>float()</code>로 바꾸면 <code>ValueError</code>가 나므로
+건너뜁니다. <code>read_log.py</code>를 만들어 실행하세요.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># read_log.py</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>temps <span class="op">=</span> []</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;logger_test.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> csv.DictReader(f):</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> row[<span class="st">&quot;temp_c&quot;</span>] <span class="op">==</span> <span class="st">&quot;&quot;</span>:</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>row[<span class="st">&#39;received_at&#39;</span>]<span class="sc">}</span><span class="ss"> 측정 실패, alarm=</span><span class="sc">{</span>row[<span class="st">&#39;alarm&#39;</span>]<span class="sc">!r}</span><span class="ss">&quot;</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        temps.append(<span class="bu">float</span>(row[<span class="st">&quot;temp_c&quot;</span>]))</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;온도 </span><span class="sc">{</span><span class="bu">len</span>(temps)<span class="sc">}</span><span class="ss">개, 평균 </span><span class="sc">{</span><span class="bu">sum</span>(temps) <span class="op">/</span> <span class="bu">len</span>(temps)<span class="sc">:.2f}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>2026-12-11 10:00:10 측정 실패, alarm=&#39;False&#39;
+온도 2개, 평균 24.45</code></pre>
+<p>6.2에서 본 것처럼 CSV에서 읽은 값은 모두 문자열입니다.
+<code>alarm</code>도 <code>False</code>가 아니라 문자열
+<code>&#39;False&#39;</code>입니다. 비어 있지 않은 문자열은 조건문에서 참으로
+다뤄지므로, <code>if row[&quot;alarm&quot;]:</code>이 아니라
+<code>if row[&quot;alarm&quot;] == &quot;True&quot;:</code>로 적어야 합니다. 10장에서 기록을
+다시 읽을 때도 빈 칸과 문자열을 이렇게 처리합니다.</p>
+<h3 id="메시지마다-파일을-열고-닫는-까닭">메시지마다 파일을 열고 닫는
+까닭</h3>
+<p><code>append_row()</code>는 메시지를 받을 때마다 파일을 열고, 한 줄
+쓰고, 닫습니다. 처음에 한 번만 열어 두는 편이 나아 보일 수도
+있습니다.</p>
+<p>그런데 파일에 쓴 내용은 곧바로 파일로 가지 않습니다. 먼저 메모리의
+<strong>버퍼</strong>에 모입니다. 버퍼는 데이터를 잠시 모아 두는
+자리입니다. 조금씩 여러 번 쓰는 것보다 모아서 한꺼번에 쓰는 편이 빠르기
+때문입니다. 버퍼가 차거나 파일을 닫으면 그때 파일로 갑니다.</p>
+<p>버퍼는 보통 수천 바이트이고, 우리가 쓰는 한 줄은 수십 바이트입니다.
+파일을 열어 둔 채 5초에 한 줄씩 쓰면 몇 분 동안 파일이 비어 있는 것처럼
+보일 수 있습니다. 그사이 프로그램이 갑자기 끝나면 버퍼에 있던 줄을 잃을
+수도 있습니다.</p>
+<p><code>with</code> 블록이 끝나 파일이 닫히면 버퍼의 내용이 모두 파일로
+갑니다. 그래서 받은 줄이 바로 남습니다. 5초에 한 번 파일을 여는 일은
+PC에 거의 부담이 되지 않습니다.</p>
+<p>메시지가 1초에 수십 개씩 온다면 파일을 열어 두고, 버퍼를 바로
+내보내는 <code>flush()</code>를 부르는 방법이 낫습니다. 이 방법은
+10.2에서 다시 생각해 봅니다.</p>
+<h3 id="실습-센서-값-구독해-csv로-저장하기">실습: 센서 값 구독해 CSV로
+저장하기</h3>
+<p><strong>1. ESP32를 확인합니다.</strong> 시리얼 모니터에
+<code>publish npu/&lt;자기 ID&gt;/sensor ok</code>가 5초마다 나오는지
+봅니다.</p>
+<p><strong>2. <code>sensor_logger.py</code>를 만듭니다.</strong>
+<code>LEARNER_ID</code>를 펌웨어에 적은 것과 같은 ID로 바꿉니다.
+<code>parse_payload()</code>와 <code>append_row()</code>는
+<code>append_check.py</code>에서 복사합니다.</p>
+<p>나머지는 8.4의 <code>subscriber.py</code>와 짜임이 같습니다.
+클라이언트 ID의 끝은 8.3의 규칙대로 역할을 붙여 <code>log</code>로
+지었습니다.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># sensor_logger.py</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> paho.mqtt.client <span class="im">as</span> mqtt</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>BROKER <span class="op">=</span> <span class="st">&quot;test.mosquitto.org&quot;</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>PORT <span class="op">=</span> <span class="dv">1883</span></span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>LEARNER_ID <span class="op">=</span> <span class="st">&quot;kim01&quot;</span>                 <span class="co"># 펌웨어의 LEARNER_ID와 같은 ID로 바꿉니다</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>TOPIC_PREFIX <span class="op">=</span> <span class="ss">f&quot;npu/</span><span class="sc">{</span>LEARNER_ID<span class="sc">}</span><span class="ss">/&quot;</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>CLIENT_ID <span class="op">=</span> <span class="ss">f&quot;py</span><span class="sc">{</span>LEARNER_ID<span class="sc">}</span><span class="ss">log&quot;</span>     <span class="co"># 다른 프로그램과 겹치지 않는 ID</span></span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>CSV_PATH <span class="op">=</span> Path(<span class="st">&quot;sensor_log.csv&quot;</span>)</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a>FIELDNAMES <span class="op">=</span> [<span class="st">&quot;received_at&quot;</span>, <span class="st">&quot;temp_c&quot;</span>, <span class="st">&quot;humidity&quot;</span>, <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;alarm_mode&quot;</span>,</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a>              <span class="st">&quot;muted&quot;</span>, <span class="st">&quot;uptime_ms&quot;</span>]</span>
+<span id="cb23-17"><a href="#cb23-17" aria-hidden="true" tabindex="-1"></a>TIME_FORMAT <span class="op">=</span> <span class="st">&quot;%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S&quot;</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-19"><a href="#cb23-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-20"><a href="#cb23-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_payload(payload):</span>
+<span id="cb23-21"><a href="#cb23-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;bytes 페이로드를 딕셔너리로 바꿉니다. JSON 객체가 아니면 None을 돌려줍니다.&quot;&quot;&quot;</span></span>
+<span id="cb23-22"><a href="#cb23-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb23-23"><a href="#cb23-23" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> json.loads(payload.decode(<span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb23-24"><a href="#cb23-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">UnicodeDecodeError</span>, json.JSONDecodeError):</span>
+<span id="cb23-25"><a href="#cb23-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb23-26"><a href="#cb23-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(data, <span class="bu">dict</span>):</span>
+<span id="cb23-27"><a href="#cb23-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb23-28"><a href="#cb23-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data</span>
+<span id="cb23-29"><a href="#cb23-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-31"><a href="#cb23-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> append_row(csv_path, row):</span>
+<span id="cb23-32"><a href="#cb23-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;row를 CSV 파일 끝에 한 줄 덧붙입니다. 새 파일이면 열 이름 줄을 먼저 씁니다.&quot;&quot;&quot;</span></span>
+<span id="cb23-33"><a href="#cb23-33" aria-hidden="true" tabindex="-1"></a>    is_new <span class="op">=</span> <span class="kw">not</span> csv_path.exists()              <span class="co"># 파일을 열기 전에 확인합니다</span></span>
+<span id="cb23-34"><a href="#cb23-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_path, <span class="st">&quot;a&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb23-35"><a href="#cb23-35" aria-hidden="true" tabindex="-1"></a>        writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>FIELDNAMES, extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb23-36"><a href="#cb23-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> is_new:</span>
+<span id="cb23-37"><a href="#cb23-37" aria-hidden="true" tabindex="-1"></a>            writer.writeheader()</span>
+<span id="cb23-38"><a href="#cb23-38" aria-hidden="true" tabindex="-1"></a>        writer.writerow(row)</span>
+<span id="cb23-39"><a href="#cb23-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-40"><a href="#cb23-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-41"><a href="#cb23-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_connect(client, userdata, flags, reason_code, properties):</span>
+<span id="cb23-42"><a href="#cb23-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> reason_code.is_failure:</span>
+<span id="cb23-43"><a href="#cb23-43" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;연결 실패: </span><span class="sc">{</span>reason_code<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-44"><a href="#cb23-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb23-45"><a href="#cb23-45" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;브로커 연결: </span><span class="sc">{</span>reason_code<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-46"><a href="#cb23-46" aria-hidden="true" tabindex="-1"></a>    client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;sensor&quot;</span>)</span>
+<span id="cb23-47"><a href="#cb23-47" aria-hidden="true" tabindex="-1"></a>    client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;status&quot;</span>)</span>
+<span id="cb23-48"><a href="#cb23-48" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;구독: </span><span class="sc">{</span>TOPIC_PREFIX<span class="sc">}</span><span class="ss">sensor, </span><span class="sc">{</span>TOPIC_PREFIX<span class="sc">}</span><span class="ss">status&quot;</span>)</span>
+<span id="cb23-49"><a href="#cb23-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-50"><a href="#cb23-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-51"><a href="#cb23-51" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_message(client, userdata, message):</span>
+<span id="cb23-52"><a href="#cb23-52" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> parse_payload(message.payload)</span>
+<span id="cb23-53"><a href="#cb23-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> data <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb23-54"><a href="#cb23-54" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;건너뜀 </span><span class="sc">{</span>message<span class="sc">.</span>topic<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>message<span class="sc">.</span>payload<span class="sc">!r}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-55"><a href="#cb23-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb23-56"><a href="#cb23-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> message.topic <span class="op">==</span> TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;status&quot;</span>:</span>
+<span id="cb23-57"><a href="#cb23-57" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;노드 상태: </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;state&#39;</span>)<span class="sc">}</span><span class="ss"> (retain=</span><span class="sc">{</span>message<span class="sc">.</span>retain<span class="sc">}</span><span class="ss">)&quot;</span>)</span>
+<span id="cb23-58"><a href="#cb23-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb23-59"><a href="#cb23-59" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> <span class="bu">dict</span>(data)</span>
+<span id="cb23-60"><a href="#cb23-60" aria-hidden="true" tabindex="-1"></a>    row[<span class="st">&quot;received_at&quot;</span>] <span class="op">=</span> datetime.now().strftime(TIME_FORMAT)</span>
+<span id="cb23-61"><a href="#cb23-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb23-62"><a href="#cb23-62" aria-hidden="true" tabindex="-1"></a>        append_row(userdata, row)</span>
+<span id="cb23-63"><a href="#cb23-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span> <span class="im">as</span> e:</span>
+<span id="cb23-64"><a href="#cb23-64" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;저장 실패: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-65"><a href="#cb23-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb23-66"><a href="#cb23-66" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>row[<span class="st">&#39;received_at&#39;</span>]<span class="sc">}</span><span class="ss"> 저장: 온도 </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;temp_c&#39;</span>)<span class="sc">}</span><span class="ss"> &quot;</span></span>
+<span id="cb23-67"><a href="#cb23-67" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f&quot;습도 </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;humidity&#39;</span>)<span class="sc">}</span><span class="ss"> 경보 </span><span class="sc">{</span>data<span class="sc">.</span>get(<span class="st">&#39;alarm&#39;</span>)<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-68"><a href="#cb23-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-69"><a href="#cb23-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-70"><a href="#cb23-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb23-71"><a href="#cb23-71" aria-hidden="true" tabindex="-1"></a>    client <span class="op">=</span> mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id<span class="op">=</span>CLIENT_ID,</span>
+<span id="cb23-72"><a href="#cb23-72" aria-hidden="true" tabindex="-1"></a>                         userdata<span class="op">=</span>CSV_PATH)</span>
+<span id="cb23-73"><a href="#cb23-73" aria-hidden="true" tabindex="-1"></a>    client.on_connect <span class="op">=</span> on_connect</span>
+<span id="cb23-74"><a href="#cb23-74" aria-hidden="true" tabindex="-1"></a>    client.on_message <span class="op">=</span> on_message</span>
+<span id="cb23-75"><a href="#cb23-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb23-76"><a href="#cb23-76" aria-hidden="true" tabindex="-1"></a>        client.<span class="ex">connect</span>(BROKER, PORT)</span>
+<span id="cb23-77"><a href="#cb23-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span> <span class="im">as</span> e:</span>
+<span id="cb23-78"><a href="#cb23-78" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;브로커에 연결하지 못했습니다: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb23-79"><a href="#cb23-79" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb23-80"><a href="#cb23-80" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>CSV_PATH<span class="sc">}</span><span class="ss">에 기록합니다. 끝내려면 Ctrl+C를 누릅니다&quot;</span>)</span>
+<span id="cb23-81"><a href="#cb23-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb23-82"><a href="#cb23-82" aria-hidden="true" tabindex="-1"></a>        client.loop_forever()</span>
+<span id="cb23-83"><a href="#cb23-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">KeyboardInterrupt</span>:</span>
+<span id="cb23-84"><a href="#cb23-84" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Ctrl+C: 기록을 마칩니다&quot;</span>)</span>
+<span id="cb23-85"><a href="#cb23-85" aria-hidden="true" tabindex="-1"></a>    client.disconnect()</span>
+<span id="cb23-86"><a href="#cb23-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-87"><a href="#cb23-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-88"><a href="#cb23-88" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb23-89"><a href="#cb23-89" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<ul>
+<li><code>CSV_PATH</code>를 <code>userdata=</code>로 맡겼으므로 콜백의
+<code>userdata</code>가 파일의 위치입니다. 8.4에서 <code>deque</code>를
+맡긴 것과 같은 방법입니다.</li>
+<li><code>TIME_FORMAT</code>은 4.3에서 배운 <code>strftime()</code>에
+넘길 모양입니다. <code>%S</code>는 초를 두 자리로 적습니다.</li>
+<li>파일에 쓰다가 <code>OSError</code>(8.3)가 나면
+<code>on_message()</code>가 &quot;저장 실패&quot;를 출력하고 넘어갑니다. 다른
+프로그램이 파일을 잡고 있어 쓰지 못해도 그 메시지만 건너뜁니다.</li>
+</ul>
+<p><strong>3. 첫 번째 명령 창에서 실행합니다.</strong> 1분쯤 받은 뒤
+<code>Ctrl+C</code>로 끝냅니다.</p>
+<pre class="text"><code>sensor_log.csv에 기록합니다. 끝내려면 Ctrl+C를 누릅니다
+브로커 연결: Success
+구독: npu/kim01/sensor, npu/kim01/status
+노드 상태: online (retain=True)
+2026-12-11 14:20:05 저장: 온도 24.3 습도 45 경보 False
+2026-12-11 14:20:10 저장: 온도 24.4 습도 45 경보 False
+2026-12-11 14:20:15 저장: 온도 None 습도 None 경보 False
+2026-12-11 14:20:20 저장: 온도 24.4 습도 46 경보 False
+Ctrl+C: 기록을 마칩니다</code></pre>
+<p><code>status</code>는 retained 메시지라서 구독하자마자 노드 상태가
+나옵니다. 온도가 <code>None</code>인 줄은 DHT11의 DATA 선을 잠깐 뽑아
+일부러 만든 것입니다. 여러분도 한 번 해 보고 다시 꽂으세요.</p>
+<p><strong>4. VS Code에서 <code>ch09</code>의
+<code>sensor_log.csv</code>를 엽니다.</strong> 측정에 실패한 줄은 온도와
+습도가 빈 칸입니다.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode csv"><code class="sourceCode csv"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>received_at,<span class="va">temp_c,</span><span class="st">humidity,</span><span class="bu">alarm,</span><span class="pp">alarm_mode,</span><span class="ch">muted,</span><span class="fu">uptime_ms</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>2026-12-11 14:20:05,<span class="va">24.3,</span><span class="st">45,</span><span class="bu">False,</span><span class="pp">auto,</span><span class="ch">False,</span><span class="fu">7012</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>2026-12-11 14:20:10,<span class="va">24.4,</span><span class="st">45,</span><span class="bu">False,</span><span class="pp">auto,</span><span class="ch">False,</span><span class="fu">12012</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>2026-12-11 14:20:15,<span class="va">,</span><span class="st">,</span><span class="bu">False,</span><span class="pp">auto,</span><span class="ch">False,</span><span class="fu">17012</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>2026-12-11 14:20:20,<span class="va">24.4,</span><span class="st">46,</span><span class="bu">False,</span><span class="pp">auto,</span><span class="ch">False,</span><span class="fu">22012</span></span></code></pre></div>
+<p><strong>5. 다시 실행했다가 끝내고, 파일을 다시 봅니다.</strong> 새
+줄이 아래에 이어지고 열 이름은 맨 위에 하나뿐이면 맞습니다.</p>
+<p><strong>6. 결과를 읽습니다.</strong></p>
+<ul>
+<li><code>received_at</code>은 PC가 메시지를 <strong>받은</strong>
+시각입니다. ESP32가 측정한 순간과는 네트워크를 거친 만큼 차이가
+납니다.</li>
+<li><code>status</code> 메시지는 출력만 하고 CSV에는 쓰지
+않았습니다.</li>
+<li><code>Ctrl+C</code>로 끝낼 때 파일을 따로 닫지 않았습니다.
+메시지마다 <code>with</code>로 열고 닫았기 때문입니다.</li>
+<li>기록하는 동안 Excel로 보고 싶으면 파일을 복사해서 복사본을
+엽니다.</li>
+</ul>
+<p><strong>7. (선택) 바꿔 봅니다.</strong> 하나씩 해 보고
+되돌립니다.</p>
+<ul>
+<li>프로그램을 켜 둔 채 ESP32의 USB를 뽑고 기다립니다. 20초 안팎이
+지나면 <code>노드 상태: offline (retain=False)</code>가 나옵니다.
+브로커가 유언 메시지를 대신 발행한 것입니다. 이 상태를 이용하는 방법은
+10.4에서 다룹니다.</li>
+<li>ESP32의 리셋 버튼을 누르고, CSV의 <code>uptime_ms</code>가 어떻게
+바뀌는지 봅니다.</li>
+</ul>
+<h3 id="기록할-때-만나는-문제">기록할 때 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>브로커 연결: Success</code> 뒤에 센서 값이 오지 않는다</td>
+<td>Python과 펌웨어의 <code>LEARNER_ID</code>가 같은지 봅니다. 시리얼
+모니터에 <code>publish skipped: not connected</code>가 나오면 ESP32가
+브로커에 연결되지 않은 것입니다</td>
+</tr>
+<tr>
+<td><code>브로커 연결: Success</code>가 몇 초마다 되풀이된다</td>
+<td>같은 클라이언트 ID를 쓰는 프로그램이 또 실행 중입니다(8.4). 다른
+명령 창을 봅니다</td>
+</tr>
+<tr>
+<td><code>브로커에 연결하지 못했습니다</code>가 나온다</td>
+<td>8.3의 &quot;발행에서 만나는 문제&quot; 표를 봅니다</td>
+</tr>
+<tr>
+<td><code>sensor_log.csv</code>가 보이지 않는다</td>
+<td>명령 창의 현재 폴더에 만들어집니다(6.2). <code>ch09</code>에서
+실행했는지 봅니다</td>
+</tr>
+<tr>
+<td>열 이름이 파일 중간에 또 있다</td>
+<td><code>exists()</code>를 파일을 열기 전에 불렀는지 봅니다</td>
+</tr>
+<tr>
+<td>열을 바꿨더니 줄마다 칸 수가 다르다</td>
+<td>옛 파일에 이어 썼습니다. <code>CSV_PATH</code>를 새 이름으로
+바꿉니다</td>
+</tr>
+<tr>
+<td><code>저장 실패:</code>가 나온다</td>
+<td>그 파일을 열어 둔 다른 프로그램을 닫습니다</td>
+</tr>
+<tr>
+<td>보드가 아직 준비되지 않았다</td>
+<td><code>sensor_logger.py</code>를 켜 두고, 두 번째 명령 창에서
+<code>cd ../ch08</code>을 입력한 뒤 8.3의 <code>publisher.py</code>를
+실행합니다. 가짜 값 다섯 개로 기록을 시험할 수 있습니다. 끝나면
+<code>cd ../ch09</code>로 돌아옵니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="94-npu-esp32-31에서-정한-명령-형식으로-경보와-액추에이터-제어하기-실습">9.4
+npu-esp32 3.1에서 정한 명령 형식으로 경보와 액추에이터 제어하기
+[실습]</h2>
+<h3 id="명령을-보내기-전에-알아-둘-것">명령을 보내기 전에 알아 둘
+것</h3>
+<p>명령도 8.3에서 배운 <code>publish()</code>로 보냅니다. 센서 메시지와
+다른 점은 <strong>적용되었는지 확인해야 한다</strong>는 것입니다.</p>
+<table>
+<thead>
+<tr>
+<th>알아 둘 것</th>
+<th>까닭</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>명령은 사라질 수 있다</td>
+<td>Python이 QoS 1로 보내도 ESP32는 QoS 0으로 구독한다. 8.3에서 배운
+대로 둘 가운데 작은 값인 QoS 0으로 전달된다</td>
+</tr>
+<tr>
+<td>응답(<code>ack</code>)으로 확인한다</td>
+<td>정한 시간 안에 응답이 없으면 적용되지 않은 것으로 보고 알린다</td>
+</tr>
+<tr>
+<td>명령을 보내기 <strong>전에</strong> <code>ack</code>를 구독한다</td>
+<td><code>ack</code>는 retained가 아니다. 구독하기 전에 온 응답은 받을
+수 없다</td>
+</tr>
+<tr>
+<td>명령에는 <code>retain=True</code>를 쓰지 않는다</td>
+<td>브로커에 남아 ESP32가 다시 연결할 때마다 옛 명령을 또
+실행한다(8.3)</td>
+</tr>
+</tbody>
+</table>
+<p>응답이 오지 않으면 같은 명령을 한 번 더 보내 볼 수 있습니다. 이 장의
+명령은 모두 &quot;값을 이것으로 정하라&quot;는 명령이라, 두 번 적용되어도 결과가
+같습니다.</p>
+<h3 id="응답을-기다리는-방법">응답을 기다리는 방법</h3>
+<p>명령을 보낸 코드는 응답을 기다려야 합니다. 그런데 응답은
+<code>on_message</code> 콜백으로 들어옵니다. 둘 사이에 7.3에서 배운 큐를
+둡니다.</p>
+<pre class="text"><code>네트워크 루프 → on_message가 append() → [ deque ] → 기다리는 코드가 popleft()</code></pre>
+<ul>
+<li>네트워크 루프는 8.3처럼 <code>loop_start()</code>로 뒤에서 돌립니다.
+메시지가 오면 <code>on_message</code>가 불립니다.</li>
+<li><code>on_message</code>는 받은 응답을 <code>deque</code>에 넣기만
+합니다.</li>
+<li>명령을 보낸 코드는 <code>deque</code>를 들여다보다가 응답이 있으면
+꺼냅니다.</li>
+</ul>
+<p>뒤에서 도는 네트워크 루프와 우리 코드는 같은 <code>deque</code>를
+함께 씁니다. Python 공식 문서는 <code>deque</code>의 양쪽 끝에 넣고 빼는
+일은 이렇게 함께 써도 안전하다고 설명합니다. 그 원리는 이 교재에서
+다루지 않습니다. <strong>콜백은 <code>append()</code>만, 메인 코드는
+<code>popleft()</code>만</strong> 쓰는 모양을 그대로 따르면 됩니다.</p>
+<p>응답이 영영 오지 않을 수도 있으므로 언제까지 기다릴지도 정합니다.
+&quot;지금부터 5초 뒤&quot;처럼 기다리기를 그만둘 시각을 <strong>마감
+시각</strong>이라고 하겠습니다.</p>
+<p>시각은 <code>time.monotonic()</code>으로 봅니다. 4.3의
+<code>time.perf_counter()</code>처럼 값 하나로는 뜻이 없고 두 값의
+차이만 뜻이 있는 시계입니다. PC의 시계를 고쳐도 영향을 받지 않고 뒤로
+가지 않습니다. 그래서 시간이 얼마나 지났는지 볼 때 알맞습니다.</p>
+<h3 id="실습-응답-기다리기-시험하기">실습: 응답 기다리기 시험하기</h3>
+<p>네트워크 없이 <code>deque</code>에 응답을 직접 넣어 시험합니다.
+<code>ack_check.py</code>를 만들어 실행하세요. <code>alarm</code>의
+응답을 기다리는데 <code>mute</code>의 응답이 먼저 들어 있으면 어떻게
+될까요?</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ack_check.py</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wait_for_ack(acks, cmd_name, timeout):</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;acks에서 cmd_name의 응답을 timeout초까지 기다립니다. 오지 않으면 None.&quot;&quot;&quot;</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    deadline <span class="op">=</span> time.monotonic() <span class="op">+</span> timeout</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> time.monotonic() <span class="op">&lt;</span> deadline:</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> acks:</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>            ack <span class="op">=</span> acks.popleft()</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> ack.get(<span class="st">&quot;cmd&quot;</span>) <span class="op">==</span> cmd_name:</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> ack</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;  다른 응답 건너뜀: </span><span class="sc">{</span>ack<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>        time.sleep(<span class="fl">0.1</span>)</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a>acks <span class="op">=</span> deque()</span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>acks.append({<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;mute&quot;</span>, <span class="st">&quot;ok&quot;</span>: <span class="va">True</span>})</span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>acks.append({<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;ok&quot;</span>: <span class="va">False</span>, <span class="st">&quot;error&quot;</span>: <span class="st">&quot;bad_value&quot;</span>})</span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wait_for_ack(acks, <span class="st">&quot;alarm&quot;</span>, <span class="fl">1.0</span>))</span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a>start <span class="op">=</span> time.monotonic()</span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(wait_for_ack(acks, <span class="st">&quot;alarm&quot;</span>, <span class="fl">0.5</span>))</span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;0.5초 이상 기다림: </span><span class="sc">{</span>time<span class="sc">.</span>monotonic() <span class="op">-</span> start <span class="op">&gt;=</span> <span class="fl">0.5</span><span class="sc">}</span><span class="ss">&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>  다른 응답 건너뜀: {&#39;cmd&#39;: &#39;mute&#39;, &#39;ok&#39;: True}
+{&#39;cmd&#39;: &#39;alarm&#39;, &#39;ok&#39;: False, &#39;error&#39;: &#39;bad_value&#39;}
+None
+0.5초 이상 기다림: True</code></pre>
+<p><code>while</code>이 두 개입니다. 바깥은 <strong>마감 시각이 될
+때까지</strong>, 안쪽은 <strong><code>deque</code>에 응답이 남아 있는
+동안</strong> 되풀이합니다.</p>
+<ul>
+<li>응답에는 번호가 없습니다. 그래서 보낸 명령의 이름과 응답의
+<code>cmd</code>가 같은지로 짝을 맞춥니다. 이름이 다르면 앞서 보낸
+명령의 늦은 응답으로 보고 건너뜁니다.</li>
+<li><code>deque</code>가 비어 있으면 0.1초 쉬고 다시 봅니다. 쉬지 않고
+되풀이하면 PC가 쓸데없이 바빠집니다.</li>
+<li>마감 시각이 지나면 <code>None</code>을 돌려줍니다. 부르는 쪽은 8.2의
+<code>fetch_json()</code>처럼 <code>None</code>인지만 확인하면
+됩니다.</li>
+</ul>
+<h3 id="실습-명령을-보내고-응답-확인하기">실습: 명령을 보내고 응답
+확인하기</h3>
+<p>명령 여섯 개를 차례로 보내며 부저, LED, OLED를 눈으로 확인합니다.
+<code>Enter</code>를 누를 때마다 하나씩 보내므로 보드를 보면서 천천히 할
+수 있습니다.</p>
+<p><strong>1. ESP32를 확인합니다.</strong> OLED의 넷째 줄이
+<code>normal W:ok M:ok</code>이면 됩니다.</p>
+<p><strong>2. <code>control.py</code>를 만듭니다.</strong>
+<code>LEARNER_ID</code>를 자기 ID로 바꿉니다.
+<code>wait_for_ack()</code>는 <code>ack_check.py</code>에서 복사합니다.
+코드가 길지만 하는 일은 함수마다 하나씩입니다.</p>
+<table>
+<thead>
+<tr>
+<th>부분</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COMMANDS</code></td>
+<td>보낼 명령을 (설명, 명령) 튜플로 묶어 둔다</td>
+</tr>
+<tr>
+<td><code>on_connect()</code></td>
+<td><code>ack</code>와 <code>sensor</code>를 구독한다</td>
+</tr>
+<tr>
+<td><code>on_message()</code></td>
+<td>응답은 <code>deque</code>에 넣는다. 센서 메시지는 경보 상태가
+바뀌었을 때만 출력한다</td>
+</tr>
+<tr>
+<td><code>send_command()</code></td>
+<td>명령 하나를 보내고 응답을 기다려 결과를 출력한다</td>
+</tr>
+<tr>
+<td><code>main()</code></td>
+<td>연결을 기다렸다가 명령을 차례로 보낸다</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb29"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># control.py</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> paho.mqtt.client <span class="im">as</span> mqtt</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>BROKER <span class="op">=</span> <span class="st">&quot;test.mosquitto.org&quot;</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>PORT <span class="op">=</span> <span class="dv">1883</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>LEARNER_ID <span class="op">=</span> <span class="st">&quot;kim01&quot;</span>                 <span class="co"># 펌웨어의 LEARNER_ID와 같은 ID로 바꿉니다</span></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>TOPIC_PREFIX <span class="op">=</span> <span class="ss">f&quot;npu/</span><span class="sc">{</span>LEARNER_ID<span class="sc">}</span><span class="ss">/&quot;</span></span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>CLIENT_ID <span class="op">=</span> <span class="ss">f&quot;py</span><span class="sc">{</span>LEARNER_ID<span class="sc">}</span><span class="ss">cmd&quot;</span>     <span class="co"># sensor_logger.py(log)와 다른 ID</span></span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>ACK_TIMEOUT <span class="op">=</span> <span class="fl">5.0</span>                    <span class="co"># 응답을 기다릴 최대 시간(초)</span></span>
+<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>COMMANDS <span class="op">=</span> [</span>
+<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;경보 강제로 켜기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;on&quot;</span>}),</span>
+<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;부저만 끄기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;mute&quot;</span>, <span class="st">&quot;on&quot;</span>: <span class="va">True</span>}),</span>
+<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;부저 다시 쓰기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;mute&quot;</span>, <span class="st">&quot;on&quot;</span>: <span class="va">False</span>}),</span>
+<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;경보 강제로 끄기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;off&quot;</span>}),</span>
+<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;임계값 판정으로 돌아가기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;auto&quot;</span>}),</span>
+<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>    (<span class="st">&quot;키 이름을 틀려 보기&quot;</span>, {<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;on&quot;</span>: <span class="va">True</span>}),</span>
+<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> wait_for_ack(acks, cmd_name, timeout):</span>
+<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;acks에서 cmd_name의 응답을 timeout초까지 기다립니다. 오지 않으면 None.&quot;&quot;&quot;</span></span>
+<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>    deadline <span class="op">=</span> time.monotonic() <span class="op">+</span> timeout</span>
+<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> time.monotonic() <span class="op">&lt;</span> deadline:</span>
+<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> acks:</span>
+<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>            ack <span class="op">=</span> acks.popleft()</span>
+<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> ack.get(<span class="st">&quot;cmd&quot;</span>) <span class="op">==</span> cmd_name:</span>
+<span id="cb29-32"><a href="#cb29-32" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> ack</span>
+<span id="cb29-33"><a href="#cb29-33" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f&quot;  다른 응답 건너뜀: </span><span class="sc">{</span>ack<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-34"><a href="#cb29-34" aria-hidden="true" tabindex="-1"></a>        time.sleep(<span class="fl">0.1</span>)</span>
+<span id="cb29-35"><a href="#cb29-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb29-36"><a href="#cb29-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-37"><a href="#cb29-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-38"><a href="#cb29-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_connect(client, userdata, flags, reason_code, properties):</span>
+<span id="cb29-39"><a href="#cb29-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> reason_code.is_failure:</span>
+<span id="cb29-40"><a href="#cb29-40" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;연결 실패: </span><span class="sc">{</span>reason_code<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-41"><a href="#cb29-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-42"><a href="#cb29-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;브로커 연결: </span><span class="sc">{</span>reason_code<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-43"><a href="#cb29-43" aria-hidden="true" tabindex="-1"></a>    client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;ack&quot;</span>)       <span class="co"># 명령을 보내기 전에 구독합니다</span></span>
+<span id="cb29-44"><a href="#cb29-44" aria-hidden="true" tabindex="-1"></a>    client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;sensor&quot;</span>)</span>
+<span id="cb29-45"><a href="#cb29-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-46"><a href="#cb29-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-47"><a href="#cb29-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> on_message(client, userdata, message):</span>
+<span id="cb29-48"><a href="#cb29-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb29-49"><a href="#cb29-49" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> json.loads(message.payload.decode(<span class="st">&quot;utf-8&quot;</span>))</span>
+<span id="cb29-50"><a href="#cb29-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (<span class="pp">UnicodeDecodeError</span>, json.JSONDecodeError):</span>
+<span id="cb29-51"><a href="#cb29-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-52"><a href="#cb29-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(data, <span class="bu">dict</span>):</span>
+<span id="cb29-53"><a href="#cb29-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-54"><a href="#cb29-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> message.topic <span class="op">==</span> TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;ack&quot;</span>:</span>
+<span id="cb29-55"><a href="#cb29-55" aria-hidden="true" tabindex="-1"></a>        userdata[<span class="st">&quot;acks&quot;</span>].append(data)            <span class="co"># 콜백은 넣기만 합니다</span></span>
+<span id="cb29-56"><a href="#cb29-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-57"><a href="#cb29-57" aria-hidden="true" tabindex="-1"></a>    state <span class="op">=</span> (data.get(<span class="st">&quot;alarm&quot;</span>), data.get(<span class="st">&quot;alarm_mode&quot;</span>), data.get(<span class="st">&quot;muted&quot;</span>))</span>
+<span id="cb29-58"><a href="#cb29-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> state <span class="op">!=</span> userdata[<span class="st">&quot;last_state&quot;</span>]:          <span class="co"># 경보 상태가 바뀐 메시지만 출력</span></span>
+<span id="cb29-59"><a href="#cb29-59" aria-hidden="true" tabindex="-1"></a>        userdata[<span class="st">&quot;last_state&quot;</span>] <span class="op">=</span> state</span>
+<span id="cb29-60"><a href="#cb29-60" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  [센서 메시지] alarm=</span><span class="sc">{</span>state[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> alarm_mode=</span><span class="sc">{</span>state[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> muted=</span><span class="sc">{</span>state[<span class="dv">2</span>]<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-61"><a href="#cb29-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-62"><a href="#cb29-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-63"><a href="#cb29-63" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> send_command(client, acks, command):</span>
+<span id="cb29-64"><a href="#cb29-64" aria-hidden="true" tabindex="-1"></a>    <span class="co">&quot;&quot;&quot;명령을 발행하고 응답을 기다려 결과를 출력합니다.&quot;&quot;&quot;</span></span>
+<span id="cb29-65"><a href="#cb29-65" aria-hidden="true" tabindex="-1"></a>    payload <span class="op">=</span> json.dumps(command)</span>
+<span id="cb29-66"><a href="#cb29-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> acks:                                  <span class="co"># 지난 응답은 버립니다</span></span>
+<span id="cb29-67"><a href="#cb29-67" aria-hidden="true" tabindex="-1"></a>        acks.popleft()</span>
+<span id="cb29-68"><a href="#cb29-68" aria-hidden="true" tabindex="-1"></a>    client.publish(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;cmd&quot;</span>, payload, qos<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb29-69"><a href="#cb29-69" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;  보냄: </span><span class="sc">{</span>payload<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-70"><a href="#cb29-70" aria-hidden="true" tabindex="-1"></a>    ack <span class="op">=</span> wait_for_ack(acks, command.get(<span class="st">&quot;cmd&quot;</span>, <span class="st">&quot;&quot;</span>), ACK_TIMEOUT)</span>
+<span id="cb29-71"><a href="#cb29-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ack <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb29-72"><a href="#cb29-72" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  </span><span class="sc">{</span>ACK_TIMEOUT<span class="sc">}</span><span class="ss">초 안에 응답이 없습니다&quot;</span>)</span>
+<span id="cb29-73"><a href="#cb29-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> ack.get(<span class="st">&quot;ok&quot;</span>):</span>
+<span id="cb29-74"><a href="#cb29-74" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  응답: 적용됨 </span><span class="sc">{</span>ack<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-75"><a href="#cb29-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb29-76"><a href="#cb29-76" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;  응답: 거절됨 (</span><span class="sc">{</span>ack<span class="sc">.</span>get(<span class="st">&#39;error&#39;</span>)<span class="sc">}</span><span class="ss">) </span><span class="sc">{</span>ack<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-77"><a href="#cb29-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-78"><a href="#cb29-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-79"><a href="#cb29-79" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb29-80"><a href="#cb29-80" aria-hidden="true" tabindex="-1"></a>    userdata <span class="op">=</span> {<span class="st">&quot;acks&quot;</span>: deque(), <span class="st">&quot;last_state&quot;</span>: <span class="va">None</span>}</span>
+<span id="cb29-81"><a href="#cb29-81" aria-hidden="true" tabindex="-1"></a>    client <span class="op">=</span> mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id<span class="op">=</span>CLIENT_ID,</span>
+<span id="cb29-82"><a href="#cb29-82" aria-hidden="true" tabindex="-1"></a>                         userdata<span class="op">=</span>userdata)</span>
+<span id="cb29-83"><a href="#cb29-83" aria-hidden="true" tabindex="-1"></a>    client.on_connect <span class="op">=</span> on_connect</span>
+<span id="cb29-84"><a href="#cb29-84" aria-hidden="true" tabindex="-1"></a>    client.on_message <span class="op">=</span> on_message</span>
+<span id="cb29-85"><a href="#cb29-85" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb29-86"><a href="#cb29-86" aria-hidden="true" tabindex="-1"></a>        client.<span class="ex">connect</span>(BROKER, PORT)</span>
+<span id="cb29-87"><a href="#cb29-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span> <span class="im">as</span> e:</span>
+<span id="cb29-88"><a href="#cb29-88" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;브로커에 연결하지 못했습니다: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb29-89"><a href="#cb29-89" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-90"><a href="#cb29-90" aria-hidden="true" tabindex="-1"></a>    client.loop_start()</span>
+<span id="cb29-91"><a href="#cb29-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-92"><a href="#cb29-92" aria-hidden="true" tabindex="-1"></a>    deadline <span class="op">=</span> time.monotonic() <span class="op">+</span> <span class="dv">10</span></span>
+<span id="cb29-93"><a href="#cb29-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="kw">not</span> client.is_connected() <span class="kw">and</span> time.monotonic() <span class="op">&lt;</span> deadline:</span>
+<span id="cb29-94"><a href="#cb29-94" aria-hidden="true" tabindex="-1"></a>        time.sleep(<span class="fl">0.1</span>)</span>
+<span id="cb29-95"><a href="#cb29-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> client.is_connected():</span>
+<span id="cb29-96"><a href="#cb29-96" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;10초 안에 연결되지 않았습니다&quot;</span>)</span>
+<span id="cb29-97"><a href="#cb29-97" aria-hidden="true" tabindex="-1"></a>        client.loop_stop()</span>
+<span id="cb29-98"><a href="#cb29-98" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb29-99"><a href="#cb29-99" aria-hidden="true" tabindex="-1"></a>    time.sleep(<span class="dv">1</span>)                                <span class="co"># 구독 요청이 처리될 시간을 줍니다</span></span>
+<span id="cb29-100"><a href="#cb29-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-101"><a href="#cb29-101" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb29-102"><a href="#cb29-102" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> number, (title, command) <span class="kw">in</span> <span class="bu">enumerate</span>(COMMANDS, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb29-103"><a href="#cb29-103" aria-hidden="true" tabindex="-1"></a>            <span class="bu">input</span>(<span class="ss">f&quot;[</span><span class="sc">{</span>number<span class="sc">}</span><span class="ss">] </span><span class="sc">{</span>title<span class="sc">}</span><span class="ss">: Enter를 누르면 보냅니다 &quot;</span>)</span>
+<span id="cb29-104"><a href="#cb29-104" aria-hidden="true" tabindex="-1"></a>            send_command(client, userdata[<span class="st">&quot;acks&quot;</span>], command)</span>
+<span id="cb29-105"><a href="#cb29-105" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">KeyboardInterrupt</span>:</span>
+<span id="cb29-106"><a href="#cb29-106" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;Ctrl+C: 중간에 마칩니다&quot;</span>)</span>
+<span id="cb29-107"><a href="#cb29-107" aria-hidden="true" tabindex="-1"></a>    client.disconnect()</span>
+<span id="cb29-108"><a href="#cb29-108" aria-hidden="true" tabindex="-1"></a>    client.loop_stop()</span>
+<span id="cb29-109"><a href="#cb29-109" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;명령 보내기를 마쳤습니다&quot;</span>)</span>
+<span id="cb29-110"><a href="#cb29-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-111"><a href="#cb29-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-112"><a href="#cb29-112" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb29-113"><a href="#cb29-113" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div>
+<p>처음 보는 모양을 짚어 봅니다.</p>
+<ul>
+<li><strong><code>userdata</code>에 딕셔너리를 맡겼습니다.</strong>
+콜백이 쓸 것이 두 가지이기 때문입니다. <code>userdata[&quot;acks&quot;]</code>는
+응답을 모으는 <code>deque</code>이고,
+<code>userdata[&quot;last_state&quot;]</code>는 지난번에 본 경보 상태입니다.</li>
+<li><strong>튜플끼리 <code>!=</code>로 비교했습니다.</strong> 세 값
+가운데 하나라도 다르면 <code>True</code>입니다. 그래서 경보 상태가 바뀐
+메시지만 출력합니다.</li>
+<li><strong><code>client.is_connected()</code></strong> 는 브로커가
+접속을 받아 준 뒤에 <code>True</code>가 됩니다. <code>connect()</code>를
+부른 직후에는 아직 <code>False</code>일 수 있습니다. 그래서 최대
+10초까지 <code>True</code>가 되기를 기다립니다.</li>
+<li><strong><code>enumerate(COMMANDS, start=1)</code></strong> 은 원소를
+꺼낼 때마다 1부터 번호를 붙여 줍니다. <code>(번호, 원소)</code> 모양으로
+나오고, 원소도 튜플이므로 <code>number, (title, command)</code>로 한
+번에 나눠 담았습니다.</li>
+</ul>
+<p><strong>3. 첫 번째 명령 창에서 <code>sensor_logger.py</code>를 켜
+둡니다.</strong> 명령을 보내는 동안에도 기록이 이어지는지 보려는
+것입니다.</p>
+<p><strong>4. 두 번째 명령 창에서 <code>control.py</code>를
+실행합니다.</strong> <code>[1]</code> 줄이 나오면 <code>Enter</code>를
+누르고, 보드를 확인한 뒤 다음 <code>Enter</code>를 누릅니다.</p>
+<pre class="text"><code>브로커 연결: Success
+  [센서 메시지] alarm=False alarm_mode=auto muted=False
+[1] 경보 강제로 켜기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;on&quot;}
+  응답: 적용됨 {&#39;cmd&#39;: &#39;alarm&#39;, &#39;ok&#39;: True}
+  [센서 메시지] alarm=True alarm_mode=on muted=False
+[2] 부저만 끄기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: true}
+  응답: 적용됨 {&#39;cmd&#39;: &#39;mute&#39;, &#39;ok&#39;: True}
+  [센서 메시지] alarm=True alarm_mode=on muted=True
+[3] 부저 다시 쓰기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: false}
+  응답: 적용됨 {&#39;cmd&#39;: &#39;mute&#39;, &#39;ok&#39;: True}
+  [센서 메시지] alarm=True alarm_mode=on muted=False
+[4] 경보 강제로 끄기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;off&quot;}
+  응답: 적용됨 {&#39;cmd&#39;: &#39;alarm&#39;, &#39;ok&#39;: True}
+  [센서 메시지] alarm=False alarm_mode=off muted=False
+[5] 임계값 판정으로 돌아가기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;auto&quot;}
+  응답: 적용됨 {&#39;cmd&#39;: &#39;alarm&#39;, &#39;ok&#39;: True}
+  [센서 메시지] alarm=False alarm_mode=auto muted=False
+[6] 키 이름을 틀려 보기: Enter를 누르면 보냅니다
+  보냄: {&quot;cmd&quot;: &quot;alarm&quot;, &quot;on&quot;: true}
+  응답: 거절됨 (bad_value) {&#39;cmd&#39;: &#39;alarm&#39;, &#39;ok&#39;: False, &#39;error&#39;: &#39;bad_value&#39;}
+명령 보내기를 마쳤습니다</code></pre>
+<p><code>[센서 메시지]</code> 줄은 5초마다 오는 센서 메시지에서 나오므로
+<strong>자리가 책과 다를 수 있습니다</strong>. <code>Enter</code>를
+기다리는 동안 오면 그 줄의 끝에 붙어 나옵니다. 책에서는 읽기 좋게 줄을
+나눠 적었습니다. 5초가 지나기 전에 다음 명령을 보내면 그 사이의 상태는
+나오지 않습니다.</p>
+<p><strong>5. 명령마다 보드를 확인합니다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>번호</th>
+<th>부저</th>
+<th>LED</th>
+<th>OLED 셋째 줄</th>
+<th>OLED 넷째 줄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>삑삑 울린다</td>
+<td>켜진다</td>
+<td><code>Mode:on</code></td>
+<td><code>*ALARM*</code>으로 시작</td>
+</tr>
+<tr>
+<td>2</td>
+<td>꺼진다</td>
+<td>켜진 채로 있다</td>
+<td><code>Mode:on MUTE</code></td>
+<td><code>*ALARM*</code>으로 시작</td>
+</tr>
+<tr>
+<td>3</td>
+<td>다시 울린다</td>
+<td>켜진 채로 있다</td>
+<td><code>Mode:on</code></td>
+<td><code>*ALARM*</code>으로 시작</td>
+</tr>
+<tr>
+<td>4</td>
+<td>꺼진다</td>
+<td>꺼진다</td>
+<td><code>Mode:off</code></td>
+<td><code>normal</code>로 시작</td>
+</tr>
+<tr>
+<td>5</td>
+<td>임계값에 따른다</td>
+<td>임계값에 따른다</td>
+<td><code>Mode:auto</code></td>
+<td>임계값에 따른다</td>
+</tr>
+<tr>
+<td>6</td>
+<td>그대로</td>
+<td>그대로</td>
+<td>그대로</td>
+<td>그대로</td>
+</tr>
+</tbody>
+</table>
+<p>온도와 습도가 임계값보다 낮으면 5번 뒤에도 부저와 LED는 꺼져
+있습니다.</p>
+<p><strong>6. 결과를 읽습니다.</strong></p>
+<ul>
+<li><strong>확인은 두 번</strong> 했습니다. <code>ack</code>는 &quot;명령을
+받아 적용했다&quot;는 뜻입니다. 그 뒤에 온 센서 메시지는 &quot;지금 상태가 실제로
+그렇다&quot;는 뜻입니다.</li>
+<li>6번은 9.1에서 조심하라고 한 실수입니다. <code>alarm</code>에
+<code>mode</code> 키가 없어 거절되었습니다. 응답을 보지 않았다면 적용된
+줄 알았을 것입니다.</li>
+<li><code>sensor_log.csv</code>를 열어 보세요. 명령에 따라
+<code>alarm</code>, <code>alarm_mode</code>, <code>muted</code>가 바뀐
+줄이 쌓였습니다. 두 프로그램은 클라이언트 ID가 <code>pykim01log</code>와
+<code>pykim01cmd</code>로 달라서 함께 실행할 수 있습니다.</li>
+</ul>
+<p>첫 번째 명령 창의 <code>sensor_logger.py</code>는
+<code>Ctrl+C</code>로 끝냅니다.</p>
+<h3 id="실습-응답이-없는-경우">실습: 응답이 없는 경우</h3>
+<p><strong>1. ESP32의 USB를 뽑고 <code>control.py</code>를 다시 실행해
+<code>Enter</code>를 누릅니다.</strong> 5초 뒤에 다음 줄이 나옵니다.</p>
+<pre class="text"><code>  보냄: {&quot;cmd&quot;: &quot;alarm&quot;, &quot;mode&quot;: &quot;on&quot;}
+  5.0초 안에 응답이 없습니다</code></pre>
+<p>브로커는 명령을 받았지만, 그것을 받을 ESP32가 없었습니다.
+<strong>보냈다는 것과 적용되었다는 것은 다릅니다.</strong>
+<code>Ctrl+C</code>로 끝냅니다. <code>Ctrl+C: 중간에 마칩니다</code>가
+나옵니다.</p>
+<p><strong>2. USB를 다시 꽂습니다.</strong> OLED에 <code>M:ok</code>가
+나온 뒤 다시 실행해 응답이 오는지 확인합니다. <strong>명령 여섯 개를
+끝까지 보냅니다.</strong> 중간에 멈추면 경보가 켜진 채로 남을 수
+있습니다.</p>
+<p>끊긴 연결까지 다루는 제어 모듈은 10.4에서 만듭니다.</p>
+<h3 id="선택-다른-명령-보내-보기">(선택) 다른 명령 보내 보기</h3>
+<p><code>COMMANDS</code>의 튜플을 바꿔 다음 명령을 보내 보세요. 응답을
+먼저 예상합니다.</p>
+<table>
+<thead>
+<tr>
+<th>명령</th>
+<th>살펴볼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{&quot;cmd&quot;: &quot;set_threshold&quot;, &quot;humidity_high&quot;: 20}</code></td>
+<td>습도가 20 % 이상이면 5초 안에 경보가 켜진다</td>
+</tr>
+<tr>
+<td><code>{&quot;cmd&quot;: &quot;reboot&quot;}</code></td>
+<td><code>error</code>가 무엇인가</td>
+</tr>
+<tr>
+<td><code>{&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: &quot;yes&quot;}</code></td>
+<td><code>error</code>가 무엇인가</td>
+</tr>
+</tbody>
+</table>
+<p>임계값을 바꿨다면 마지막에
+<code>{&quot;cmd&quot;: &quot;set_threshold&quot;, &quot;temp_high_c&quot;: 30, &quot;humidity_high&quot;: 80}</code>을
+보내 되돌립니다. 보드의 리셋 버튼을 눌러도 처음 값으로 돌아갑니다.</p>
+<details>
+<summary>답 확인하기</summary>
+
+<p><code>reboot</code>는 ESP32가 모르는 명령이므로
+<code>unknown_cmd</code>입니다. <code>&quot;yes&quot;</code>는 참·거짓이 아니라
+문자열이므로 <code>bad_value</code>입니다.</p>
+</details>
+
+<h3 id="명령을-보낼-때-만나는-문제">명령을 보낼 때 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모든 명령이 <code>5.0초 안에 응답이 없습니다</code>로 끝난다</td>
+<td>시리얼 모니터에 <code>message on npu/&lt;id&gt;/cmd</code>가
+나오는지 봅니다. 나오지 않으면 두 쪽의 <code>LEARNER_ID</code>와 OLED의
+<code>M:ok</code>를 봅니다. 나오면 <code>on_connect()</code>에서
+<code>ack</code>를 구독했는지 봅니다</td>
+</tr>
+<tr>
+<td>모든 명령에 <code>bad_value</code>가 온다</td>
+<td>9.1의 키 이름을 봅니다. 경보는 <code>mode</code>, 부저 끄기는
+<code>on</code>입니다. <code>on</code>의 값은 문자열이 아니라
+<code>True</code>나 <code>False</code>입니다</td>
+</tr>
+<tr>
+<td><code>10초 안에 연결되지 않았습니다</code>가 나온다</td>
+<td>공개 브로커가 답하지 않았습니다. 잠시 뒤 다시 실행하고, 계속되면
+강사에게 알립니다</td>
+</tr>
+<tr>
+<td>ESP32를 켤 때마다 옛 명령이 실행된다</td>
+<td>명령을 <code>retain=True</code>로 보낸 적이 있습니다. 8.4의
+<code>retain_demo.py</code>에서 토픽을 <code>cmd</code>로,
+<code>CLEAR</code>를 <code>True</code>로 바꿔 실행하면 지워집니다.
+파일이 없으면 8.4의 코드로 만듭니다. 확인했으면 되돌립니다</td>
+</tr>
+<tr>
+<td>내가 보내지 않은 명령이 실행된다</td>
+<td>공개 브로커에서는 누구나 내 <code>cmd</code> 토픽에 발행할 수
+있습니다. 실제 제품에는 로그인과 암호화가 필요합니다</td>
+</tr>
+</tbody>
+</table>
+<h2 id="요약">요약</h2>
+<ul>
+<li>펌웨어는 두 개입니다. <code>http_sensor</code>는 요청이 오면 마지막
+센서 값을 돌려주고, <code>npu_node</code>는 5초마다 센서 값을 발행하고
+명령을 받습니다. 경보를 낼지는 ESP32가 스스로 판단하고, Python은 기록과
+제어를 맡습니다.</li>
+<li>명령은 <code>set_threshold</code>,
+<code>alarm</code>(<code>mode</code> 키),
+<code>mute</code>(<code>on</code> 키) 세 가지입니다. ESP32는 명령마다
+<code>ack</code> 토픽에 <code>ok</code>와 <code>error</code>로 결과를
+알립니다.</li>
+<li>HTTP로 읽을 때는 8.2의 <code>fetch_json()</code>을 그대로 쓰고,
+<code>BASE_URL</code>을 ESP32의 사설 주소로, 경로를
+<code>/sensor</code>로 바꿉니다. PC와 ESP32가 같은 공유기에 있어야 하고,
+AP 격리가 켜져 있으면 막힙니다.</li>
+<li>HTTP는 받는 쪽이 물어보는 폴링이고, MQTT는 새 값이 생기면 브로커가
+보내 주는 푸시입니다.</li>
+<li>센서 메시지는 받은 시각을 더해 CSV에 한 줄씩 덧붙입니다. 파일을
+<strong>열기 전에</strong> <code>exists()</code>로 확인해 열 이름을 한
+번만 씁니다. <code>None</code>은 빈 칸이 됩니다.</li>
+<li>메시지마다 <code>with</code>로 열고 닫으면 버퍼에 남지 않고 바로
+파일에 저장됩니다.</li>
+<li>명령은 사라질 수 있습니다. <code>ack</code>를 먼저 구독하고 명령을
+보낸 뒤, 마감 시각까지 응답을 기다려 확인합니다. 콜백은
+<code>append()</code>만, 메인 코드는 <code>popleft()</code>만
+합니다.</li>
+</ul>
+<p>10장에서는 <code>sensor_logger.py</code>와 <code>control.py</code>를
+하나로 합치고, 온도의 흐름을 보고 판단하는 일을 더합니다.</p>
+<h2 id="확인-문제">확인 문제</h2>
+<p><strong>문제 1.</strong> 다음을 <code>npu_node</code>에 보내면 응답의
+<code>ok</code>와 <code>error</code>는 무엇일까요? 까닭도 말해
+보세요.</p>
+<ol type="1">
+<li><code>{&quot;cmd&quot;: &quot;alarm&quot;, &quot;on&quot;: true}</code></li>
+<li><code>{&quot;cmd&quot;: &quot;mute&quot;, &quot;on&quot;: &quot;true&quot;}</code></li>
+<li><code>{&quot;cmd&quot;: &quot;set_threshold&quot;, &quot;temp_high_c&quot;: 29, &quot;humidity_high&quot;: 120}</code></li>
+<li><code>alarm on</code></li>
+</ol>
+<p><strong>문제 2.</strong> 다음 <code>append_row()</code>로 새 파일에
+기록했더니 열 이름이 한 번도 나오지 않았습니다. 까닭을 말하고 고쳐
+보세요.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> append_row(csv_path, row):</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> <span class="bu">open</span>(csv_path, <span class="st">&quot;a&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>        writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>FIELDNAMES, extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> csv_path.exists():</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>            writer.writeheader()</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>        writer.writerow(row)</span></code></pre></div>
+<p><strong>문제 3.</strong> 다음 프로그램의 출력은 두 줄입니다. 무엇이
+나올까요?</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># quiz9.py</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> {<span class="st">&quot;temp_c&quot;</span>: <span class="va">None</span>, <span class="st">&quot;humidity&quot;</span>: <span class="dv">52</span>, <span class="st">&quot;alarm&quot;</span>: <span class="va">True</span>, <span class="st">&quot;uptime_ms&quot;</span>: <span class="dv">5012</span>}</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;quiz9.csv&quot;</span>, <span class="st">&quot;w&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    writer <span class="op">=</span> csv.DictWriter(f, fieldnames<span class="op">=</span>[<span class="st">&quot;temp_c&quot;</span>, <span class="st">&quot;humidity&quot;</span>, <span class="st">&quot;alarm_mode&quot;</span>],</span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>                            extrasaction<span class="op">=</span><span class="st">&quot;ignore&quot;</span>)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>    writer.writeheader()</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    writer.writerow(message)</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;quiz9.csv&quot;</span>, encoding<span class="op">=</span><span class="st">&quot;utf-8&quot;</span>, newline<span class="op">=</span><span class="st">&quot;&quot;</span>) <span class="im">as</span> f:</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(f.read().strip())</span></code></pre></div>
+<p><strong>문제 4.</strong> 어느 PC에서 <code>sensor_logger.py</code>는
+<code>npu_node</code>의 센서 값을 잘 받았습니다. 그런데 보드에
+<code>http_sensor</code>를 다시 올리고 <code>poll_http.py</code>를
+실행하면 늘 시간 초과가 납니다. PC와 ESP32는 같은 Wi-Fi에 연결되어 있고,
+<code>BASE_URL</code>도 시리얼 모니터의 주소와 같습니다. 무엇을 의심할
+수 있나요? MQTT는 왜 되었을까요?</p>
+<p><strong>문제 5.</strong> 명령을 보내는 코드입니다. 콜백은 모두
+등록했다고 봅니다. 부저는 울리는데 응답은 받지 못합니다. 문제점을 두
+가지 찾고 고치는 방법을 말해 보세요.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>client.<span class="ex">connect</span>(BROKER, PORT)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>client.loop_start()</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>client.publish(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;cmd&quot;</span>, json.dumps({<span class="st">&quot;cmd&quot;</span>: <span class="st">&quot;alarm&quot;</span>, <span class="st">&quot;mode&quot;</span>: <span class="st">&quot;on&quot;</span>}), retain<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="dv">1</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>client.subscribe(TOPIC_PREFIX <span class="op">+</span> <span class="st">&quot;ack&quot;</span>)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="dv">5</span>)</span></code></pre></div>
+<h2 id="부록-완성-기준-펌웨어-npu_node">부록: 완성 기준 펌웨어
+npu_node</h2>
+<p>9.3에서 올리는 펌웨어입니다. 나눠 준 <code>npu_node.ino</code>와
+<strong>맨 아래의 코드</strong>가 같습니다. 파일을 열거나 코드 전체를
+복사해 붙여 넣고, <strong>맨 위의 세 값만 바꿉니다.</strong> 코드를 모두
+읽지 않아도 이 장의 실습을 할 수 있습니다.</p>
+<p>ESP32 과목 3.3을 마친 스케치에 3.4 과제의 요구사항 1~7을
+반영했습니다. 그래서 <strong>ESP32 과목 3.4 과제의 답이기도
+합니다.</strong> 바뀐 곳은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>바뀐 곳</th>
+<th>내용</th>
+<th>3.4 요구사항</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>맨 위의 상수와 전역 변수</td>
+<td>기다리는 시간과 마지막 시도 시각을 더함</td>
+<td>1, 3, 7</td>
+</tr>
+<tr>
+<td><code>connectWifi()</code> → <code>startWifi()</code></td>
+<td><code>WiFi.begin()</code>을 한 번 부르고 최대 10초만 기다림</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>checkWifi()</code> (새 함수)</td>
+<td>Wi-Fi 상태가 바뀔 때만 한 줄 알림</td>
+<td>2, 6</td>
+</tr>
+<tr>
+<td><code>reconnectMqtt()</code> → <code>tryMqttConnect()</code></td>
+<td>연결을 한 번만 시도하고 걸린 시간을 출력. 성공하면
+<code>online</code> 발행과 명령 구독</td>
+<td>3, 4, 7</td>
+</tr>
+<tr>
+<td><code>maintainMqtt()</code> (새 함수)</td>
+<td>Wi-Fi가 연결되어 있고 5초가 지났을 때만 시도</td>
+<td>3, 6</td>
+</tr>
+<tr>
+<td><code>refreshDisplay()</code></td>
+<td>넷째 줄에 경보 상태와 연결 상태를 함께 표시</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>setup()</code></td>
+<td>연결 시간의 제한을 정하고 <code>startWifi()</code>를 부름</td>
+<td>1, 7</td>
+</tr>
+<tr>
+<td><code>loop()</code></td>
+<td><code>checkWifi()</code>와 <code>maintainMqtt()</code>를 부름.
+측정과 경보는 연결과 상관없이 계속</td>
+<td>3, 5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>코드의 주석에 나오는 장과 절 번호(<code>3.4</code> 등)는 이 교재가
+아니라 ESP32 과목의 번호입니다.</li>
+<li>OLED(128x32)에는 네 줄만 들어갑니다. 그래서 연결 상태를 새 줄에 적지
+않고 넷째 줄의 경보 표시와 합쳤습니다.</li>
+<li><code>TCP_CONNECT_TIMEOUT_MS</code>(2000밀리초)와
+<code>MQTT_SOCKET_TIMEOUT_S</code>(5초)는 라이브러리의 기본값(3초,
+15초)보다 줄인 시작값입니다. 권장값이 따로 있는 것은 아닙니다. 연결이
+자주 실패하면 값을 늘립니다.</li>
+<li>경보를 끌 때는 온도가 임계값보다 1.0 °C, 습도가 3 % 내려와야 합니다.
+ESP32 과목 3.3에서 넣은 히스테리시스입니다.</li>
+</ul>
+<pre class="arduino"><code>// 완성 기준 펌웨어 npu_node: 3.3 스케치 + 3.4 요구사항 1~7 (npu-python 9장 부록)
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+#include &lt;DHT.h&gt;
+#include &lt;ArduinoJson.h&gt;
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_GFX.h&gt;
+#include &lt;Adafruit_SSD1306.h&gt;
+
+// ---- 학습자마다 바꾸는 설정 ----
+const char* WIFI_SSID = &quot;교육장 SSID&quot;;
+const char* WIFI_PASSWORD = &quot;교육장 비밀번호&quot;;
+const char* LEARNER_ID = &quot;kim01&quot;;           // 강사가 정해 준 ID (영문 소문자·숫자 12자 이내)
+
+// ---- 브로커와 토픽 (3.1의 표) ----
+const char* MQTT_HOST = &quot;test.mosquitto.org&quot;;
+const uint16_t MQTT_PORT = 1883;
+const char* STATUS_ONLINE = &quot;{\&quot;state\&quot;:\&quot;online\&quot;}&quot;;
+const char* STATUS_OFFLINE = &quot;{\&quot;state\&quot;:\&quot;offline\&quot;}&quot;;
+char clientId[24];        // esp32&lt;ID&gt;
+char topicSensor[40];     // npu/&lt;ID&gt;/sensor
+char topicCmd[40];        // npu/&lt;ID&gt;/cmd
+char topicAck[40];        // npu/&lt;ID&gt;/ack
+char topicStatus[40];     // npu/&lt;ID&gt;/status
+
+// ---- 연결 관리 (3.4) ----
+const unsigned long WIFI_WAIT_MS = 10000;      // setup() 에서 Wi-Fi 를 기다리는 최대 시간
+const unsigned long MQTT_RETRY_MS = 5000;      // MQTT 재연결 시도 간격
+const uint32_t TCP_CONNECT_TIMEOUT_MS = 2000;  // TCP 연결 제한 (기본 3000). 실습 키트에서 확인해 정함
+const uint16_t MQTT_SOCKET_TIMEOUT_S = 5;      // CONNACK 대기 제한 (기본 15초). 실습 키트에서 확인해 정함
+unsigned long lastMqttAttemptMs = 0;           // 마지막 MQTT 시도가 끝난 시각
+bool mqttAttempted = false;                    // false 면 첫 시도를 기다리지 않고 바로 함
+
+// ---- 핀 ----
+const int DHT_PIN = 18;
+const int BUZZER_PIN = 2;
+const int LED_PIN = 4;
+
+WiFiClient wifiClient;
+PubSubClient mqttClient(wifiClient);
+
+const uint32_t TIMER_FREQUENCY_HZ = 1000000;    // 1MHz: 카운터가 1us마다 1씩 증가 (1.5)
+const uint64_t SENSOR_PERIOD_TICKS = 5000000;   // 5000000 / 1000000 = 5초
+DHT dht(DHT_PIN, DHT11);
+hw_timer_t* sensorTimer = nullptr;
+volatile bool sensorFlag = false;   // 타이머 ISR 이 true 로, loop() 가 false 로
+float lastTempC = NAN;              // 마지막 측정값 (실패하면 NAN)
+float lastHumidity = NAN;
+
+const float TEMP_HYSTERESIS_C = 1.0;     // 끌 때는 임계값보다 이만큼 내려와야 함
+const float HUMIDITY_HYSTERESIS = 3.0;
+float tempHighC = 30.0;                  // 온도 임계값 (명령으로 바뀜)
+float humidityHigh = 80.0;               // 습도 임계값 (명령으로 바뀜)
+bool thresholdAlarm = false;             // 임계값 판정 결과
+
+enum class AlarmMode { Auto, On, Off };
+AlarmMode alarmMode = AlarmMode::Auto;      // 명령으로 바뀜
+bool muted = false;                         // true 면 부저만 끔 (명령으로 바뀜)
+const unsigned long BEEP_INTERVAL_MS = 250; // 부저 켜고 끄는 간격
+
+const int I2C_SDA_PIN = 21;
+const int I2C_SCL_PIN = 22;
+const int OLED_WIDTH = 128;
+const int OLED_HEIGHT = 32;               // 128x64 모듈이면 64
+const uint8_t OLED_ADDRESS = 0x3C;        // 2장 스캐너로 찾은 주소
+Adafruit_SSD1306 display(OLED_WIDTH, OLED_HEIGHT, &amp;Wire, -1);   // -1: 리셋 핀 없음
+bool oledReady = false;
+bool displayDirty = true;                 // true 면 loop() 가 화면을 다시 그림
+
+const float TEMP_LIMIT_MIN_C = 0.0;       // 임계값으로 받을 수 있는 범위
+const float TEMP_LIMIT_MAX_C = 50.0;
+const float HUMIDITY_LIMIT_MIN = 0.0;
+const float HUMIDITY_LIMIT_MAX = 100.0;
+bool ackPending = false;                  // 콜백이 true 로, loop() 가 응답을 발행하고 false 로
+char ackCmd[24] = &quot;&quot;;                     // 받은 cmd 의 복사본
+bool ackOk = false;
+const char* ackError = &quot;&quot;;                // 문자열 리터럴만 가리킵니다
+
+void buildTopics() {
+    snprintf(clientId, sizeof(clientId), &quot;esp32%s&quot;, LEARNER_ID);
+    snprintf(topicSensor, sizeof(topicSensor), &quot;npu/%s/sensor&quot;, LEARNER_ID);
+    snprintf(topicCmd, sizeof(topicCmd), &quot;npu/%s/cmd&quot;, LEARNER_ID);
+    snprintf(topicAck, sizeof(topicAck), &quot;npu/%s/ack&quot;, LEARNER_ID);
+    snprintf(topicStatus, sizeof(topicStatus), &quot;npu/%s/status&quot;, LEARNER_ID);
+}
+
+void IRAM_ATTR onSensorTimer() {
+    sensorFlag = true;              // 측정할 때가 됐다는 표시만 합니다
+}
+
+void startSensorTimer() {
+    sensorTimer = timerBegin(TIMER_FREQUENCY_HZ);
+    if (sensorTimer == nullptr) {
+        Serial.println(&quot;timerBegin failed&quot;);
+        return;
+    }
+    timerAttachInterrupt(sensorTimer, onSensorTimer);
+    timerAlarm(sensorTimer, SENSOR_PERIOD_TICKS, true, 0);   // 5초마다 반복
+    Serial.println(&quot;sensor timer started: every 5 s&quot;);
+}
+
+void readSensor() {
+    lastTempC = dht.readTemperature();
+    lastHumidity = dht.readHumidity();    // 2초 안의 두 번째 호출이라 같은 측정 결과를 씁니다
+    if (isnan(lastTempC) || isnan(lastHumidity)) {
+        Serial.println(&quot;DHT11 read failed&quot;);
+        return;
+    }
+    Serial.print(&quot;measure: temp_c=&quot;);
+    Serial.print(lastTempC, 1);
+    Serial.print(&quot; humidity=&quot;);
+    Serial.println(lastHumidity, 1);
+}
+
+void printReading(const char* label) {
+    Serial.print(label);
+    Serial.print(&quot;: temp_c=&quot;);
+    Serial.print(lastTempC, 1);
+    Serial.print(&quot; humidity=&quot;);
+    Serial.println(lastHumidity, 1);
+}
+
+void judgeThreshold() {
+    if (isnan(lastTempC) || isnan(lastHumidity)) {
+        return;                          // 측정 실패: 이전 상태를 유지
+    }
+    if (!thresholdAlarm) {
+        if (lastTempC &gt;= tempHighC || lastHumidity &gt;= humidityHigh) {
+            thresholdAlarm = true;
+            printReading(&quot;ALARM ON&quot;);
+        }
+    } else {
+        if (lastTempC &lt;= tempHighC - TEMP_HYSTERESIS_C &amp;&amp;
+            lastHumidity &lt;= humidityHigh - HUMIDITY_HYSTERESIS) {
+            thresholdAlarm = false;
+            printReading(&quot;ALARM OFF&quot;);
+        }
+    }
+}
+
+bool alarmActive() {
+    if (alarmMode == AlarmMode::On) {
+        return true;
+    }
+    if (alarmMode == AlarmMode::Off) {
+        return false;
+    }
+    return thresholdAlarm;                  // Auto: 판정 결과를 따름
+}
+
+const char* alarmModeName() {
+    switch (alarmMode) {
+        case AlarmMode::On:
+            return &quot;on&quot;;
+        case AlarmMode::Off:
+            return &quot;off&quot;;
+        default:
+            return &quot;auto&quot;;
+    }
+}
+
+void updateAlarmOutputs() {
+    static unsigned long previousMs = 0;
+    static bool beepOn = false;
+    if (!alarmActive()) {
+        digitalWrite(LED_PIN, LOW);
+        digitalWrite(BUZZER_PIN, LOW);
+        beepOn = false;
+        return;
+    }
+    digitalWrite(LED_PIN, HIGH);
+    unsigned long now = millis();
+    if (now - previousMs &gt;= BEEP_INTERVAL_MS) {
+        previousMs = now;
+        beepOn = !beepOn;
+    }
+    if (beepOn &amp;&amp; !muted) {
+        digitalWrite(BUZZER_PIN, HIGH);
+    } else {
+        digitalWrite(BUZZER_PIN, LOW);
+    }
+}
+
+void setupDisplay() {
+    Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN);
+    Wire.beginTransmission(OLED_ADDRESS);
+    if (Wire.endTransmission() != 0) {    // 2장: 0 이면 장치가 응답함
+        Serial.println(&quot;OLED not found&quot;);
+        return;
+    }
+    // SSD1306_SWITCHCAPVCC: 3.3V 로 패널 전압을 만듦, true: 리셋, false: Wire 는 이미 시작함
+    if (!display.begin(SSD1306_SWITCHCAPVCC, OLED_ADDRESS, true, false)) {
+        Serial.println(&quot;OLED begin failed&quot;);
+        return;
+    }
+    oledReady = true;
+    display.clearDisplay();               // begin() 이 그려 둔 로고를 지웁니다
+    display.display();
+    Serial.println(&quot;OLED ready&quot;);
+}
+
+// 3.4: 넷째 줄에 경보 상태와 연결 상태를 함께 표시합니다 (128x32 는 글자 크기 1에서 4줄)
+void refreshDisplay() {
+    if (!oledReady) {
+        return;
+    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(0, 0);
+    display.print(&quot;T:&quot;);
+    display.print(lastTempC, 1);
+    display.print(&quot;C H:&quot;);
+    display.print(lastHumidity, 0);
+    display.println(&quot;%&quot;);
+    display.print(&quot;Limit T:&quot;);
+    display.print(tempHighC, 1);
+    display.print(&quot; H:&quot;);
+    display.println(humidityHigh, 0);
+    display.print(&quot;Mode:&quot;);
+    display.print(alarmModeName());
+    if (muted) {
+        display.print(&quot; MUTE&quot;);
+    }
+    display.println();
+    if (alarmActive()) {
+        display.print(&quot;*ALARM*&quot;);
+    } else {
+        display.print(&quot;normal&quot;);
+    }
+    display.print(&quot; W:&quot;);                 // W: Wi-Fi, M: MQTT (ok 또는 --)
+    display.print(WiFi.status() == WL_CONNECTED ? &quot;ok&quot; : &quot;--&quot;);
+    display.print(&quot; M:&quot;);
+    display.println(mqttClient.connected() ? &quot;ok&quot; : &quot;--&quot;);
+    display.display();                    // 여기서 버퍼를 실제 화면으로 보냅니다
+}
+
+void setAck(const char* cmd, bool ok, const char* error) {
+    snprintf(ackCmd, sizeof(ackCmd), &quot;%s&quot;, cmd);   // payload 안의 글자를 자기 배열로 복사
+    ackOk = ok;
+    ackError = error;
+    ackPending = true;
+    displayDirty = true;
+}
+
+const char* applySetThreshold(JsonDocument&amp; doc) {
+    bool hasTemp = !doc[&quot;temp_high_c&quot;].isNull();        // 키를 보냈는가
+    bool hasHumidity = !doc[&quot;humidity_high&quot;].isNull();
+    if (!hasTemp &amp;&amp; !hasHumidity) {
+        return &quot;bad_value&quot;;                                 // 둘 다 없음
+    }
+    if ((hasTemp &amp;&amp; !doc[&quot;temp_high_c&quot;].is&lt;float&gt;()) ||
+        (hasHumidity &amp;&amp; !doc[&quot;humidity_high&quot;].is&lt;float&gt;())) {
+        return &quot;bad_value&quot;;                                 // 보낸 값이 숫자가 아님
+    }
+    float newTemp = doc[&quot;temp_high_c&quot;] | tempHighC;        // 없으면 지금 값 유지
+    float newHumidity = doc[&quot;humidity_high&quot;] | humidityHigh;
+    if (newTemp &lt; TEMP_LIMIT_MIN_C || newTemp &gt; TEMP_LIMIT_MAX_C ||
+        newHumidity &lt; HUMIDITY_LIMIT_MIN || newHumidity &gt; HUMIDITY_LIMIT_MAX) {
+        return &quot;bad_value&quot;;                                 // 범위를 벗어남: 아무 값도 바꾸지 않음
+    }
+    tempHighC = newTemp;
+    humidityHigh = newHumidity;
+    Serial.print(&quot;threshold set: temp_high_c=&quot;);
+    Serial.print(tempHighC, 1);
+    Serial.print(&quot; humidity_high=&quot;);
+    Serial.println(humidityHigh, 1);
+    return &quot;&quot;;
+}
+
+const char* applyAlarmMode(JsonDocument&amp; doc) {
+    const char* mode = doc[&quot;mode&quot;] | &quot;&quot;;
+    if (strcmp(mode, &quot;auto&quot;) == 0) {
+        alarmMode = AlarmMode::Auto;
+    } else if (strcmp(mode, &quot;on&quot;) == 0) {
+        alarmMode = AlarmMode::On;
+    } else if (strcmp(mode, &quot;off&quot;) == 0) {
+        alarmMode = AlarmMode::Off;
+    } else {
+        return &quot;bad_value&quot;;
+    }
+    Serial.print(&quot;alarm mode: &quot;);
+    Serial.println(alarmModeName());
+    return &quot;&quot;;
+}
+
+const char* applyMute(JsonDocument&amp; doc) {
+    if (!doc[&quot;on&quot;].is&lt;bool&gt;()) {
+        return &quot;bad_value&quot;;
+    }
+    muted = doc[&quot;on&quot;].as&lt;bool&gt;();
+    Serial.print(&quot;mute: &quot;);
+    if (muted) {
+        Serial.println(&quot;on&quot;);
+    } else {
+        Serial.println(&quot;off&quot;);
+    }
+    return &quot;&quot;;
+}
+
+void onMqttMessage(char* topic, byte* payload, unsigned int length) {
+    Serial.print(&quot;message on &quot;);
+    Serial.print(topic);
+    Serial.print(&quot;: &quot;);
+    Serial.write(payload, length);        // 널 문자가 없으므로 길이만큼만 출력
+    Serial.println();
+
+    if (strcmp(topic, topicCmd) != 0) {
+        return;                           // 명령 토픽이 아니면 무시
+    }
+    StaticJsonDocument&lt;256&gt; doc;
+    DeserializationError err = deserializeJson(doc, payload, length);
+    if (err) {
+        Serial.print(&quot;JSON error: &quot;);
+        Serial.println(err.c_str());
+        setAck(&quot;&quot;, false, &quot;invalid_json&quot;);
+        return;
+    }
+    const char* cmd = doc[&quot;cmd&quot;] | &quot;&quot;;
+    const char* error = &quot;unknown_cmd&quot;;
+    if (strcmp(cmd, &quot;set_threshold&quot;) == 0) {
+        error = applySetThreshold(doc);
+    } else if (strcmp(cmd, &quot;alarm&quot;) == 0) {
+        error = applyAlarmMode(doc);
+    } else if (strcmp(cmd, &quot;mute&quot;) == 0) {
+        error = applyMute(doc);
+    }
+    bool ok = (strcmp(error, &quot;&quot;) == 0);
+    setAck(cmd, ok, error);               // 발행은 하지 않고 loop() 에 넘깁니다
+}
+
+double roundOne(float value) {
+    if (isnan(value)) {
+        return value;                   // NAN 은 그대로 두면 JSON 에서 null 이 됩니다
+    }
+    return round(value * 10.0) / 10.0;  // 소수 첫째 자리로 반올림
+}
+
+void publishText(const char* topic, const char* payload) {
+    if (!mqttClient.connected()) {
+        Serial.println(&quot;publish skipped: not connected&quot;);
+        return;
+    }
+    bool ok = mqttClient.publish(topic, payload);
+    Serial.print(&quot;publish &quot;);
+    Serial.print(topic);
+    if (ok) {
+        Serial.println(&quot; ok&quot;);
+    } else {
+        Serial.println(&quot; failed&quot;);
+    }
+}
+
+void publishSensor() {
+    StaticJsonDocument&lt;256&gt; doc;
+    doc[&quot;temp_c&quot;] = roundOne(lastTempC);
+    doc[&quot;humidity&quot;] = roundOne(lastHumidity);
+    doc[&quot;alarm&quot;] = alarmActive();
+    doc[&quot;alarm_mode&quot;] = alarmModeName();
+    doc[&quot;muted&quot;] = muted;
+    doc[&quot;temp_high_c&quot;] = roundOne(tempHighC);
+    doc[&quot;humidity_high&quot;] = roundOne(humidityHigh);
+    doc[&quot;uptime_ms&quot;] = millis();
+
+    char payload[256];
+    size_t length = serializeJson(doc, payload);
+    if (doc.overflowed() || length == 0) {
+        Serial.println(&quot;JSON too big&quot;);
+        return;
+    }
+    Serial.print(&quot;json: &quot;);
+    Serial.println(payload);
+    publishText(topicSensor, payload);
+}
+
+void publishAck() {
+    StaticJsonDocument&lt;128&gt; doc;
+    doc[&quot;cmd&quot;] = ackCmd;
+    doc[&quot;ok&quot;] = ackOk;
+    if (!ackOk) {
+        doc[&quot;error&quot;] = ackError;
+    }
+    char payload[128];
+    size_t length = serializeJson(doc, payload);
+    if (doc.overflowed() || length == 0) {
+        Serial.println(&quot;JSON too big&quot;);
+        return;
+    }
+    Serial.print(&quot;ack: &quot;);
+    Serial.println(payload);
+    publishText(topicAck, payload);
+}
+
+// 3.4 요구사항 1: WiFi.begin() 은 여기서 한 번만, 기다려도 최대 10초
+void startWifi() {
+    Serial.print(&quot;WiFi connecting&quot;);
+    WiFi.mode(WIFI_STA);
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+    unsigned long startMs = millis();
+    while (WiFi.status() != WL_CONNECTED &amp;&amp; millis() - startMs &lt; WIFI_WAIT_MS) {
+        delay(500);                       // setup() 안의 짧은 대기
+        Serial.print(&quot;.&quot;);
+    }
+    Serial.println();                     // 연결 결과는 loop() 의 checkWifi() 가 알립니다
+}
+
+// 3.4 요구사항 2: 상태가 바뀔 때만 한 줄 알립니다. 재연결은 보드 패키지의 자동 재연결에 맡깁니다
+void checkWifi() {
+    static bool wasConnected = false;
+    bool connected = (WiFi.status() == WL_CONNECTED);
+    if (connected == wasConnected) {
+        return;
+    }
+    wasConnected = connected;
+    displayDirty = true;
+    if (connected) {
+        Serial.print(&quot;WiFi connected, IP=&quot;);
+        Serial.println(WiFi.localIP());
+    } else {
+        Serial.print(&quot;WiFi disconnected, status=&quot;);
+        Serial.println((int)WiFi.status());
+    }
+}
+
+// 3.4 요구사항 3, 4, 7: 한 번만 시도하고 걸린 시간을 출력합니다
+bool tryMqttConnect() {
+    Serial.print(&quot;MQTT connecting as &quot;);
+    Serial.println(clientId);
+    unsigned long startMs = millis();
+    // 유언 메시지: 갑자기 끊기면 브로커가 status 토픽에 offline 을 retained 로 발행
+    bool ok = mqttClient.connect(clientId, topicStatus, 0, true, STATUS_OFFLINE);
+    unsigned long elapsedMs = millis() - startMs;
+    if (!ok) {
+        Serial.print(&quot;MQTT failed, state=&quot;);
+        Serial.print(mqttClient.state());
+        Serial.print(&quot;, took &quot;);
+        Serial.print(elapsedMs);
+        Serial.println(&quot; ms, retry in 5 s&quot;);
+        return false;
+    }
+    Serial.print(&quot;MQTT connected, took &quot;);
+    Serial.print(elapsedMs);
+    Serial.println(&quot; ms&quot;);
+    mqttClient.publish(topicStatus, STATUS_ONLINE, true);   // retained 로 online
+    mqttClient.subscribe(topicCmd);
+    Serial.print(&quot;subscribed &quot;);
+    Serial.println(topicCmd);
+    return true;
+}
+
+// 3.4 요구사항 3: Wi-Fi 가 연결됐고 마지막 시도에서 5초가 지났을 때만 시도합니다
+void maintainMqtt() {
+    static bool wasConnected = false;
+    bool connected = mqttClient.connected();
+    if (connected != wasConnected) {
+        wasConnected = connected;
+        displayDirty = true;
+        if (!connected) {
+            Serial.print(&quot;MQTT disconnected, state=&quot;);
+            Serial.println(mqttClient.state());
+        }
+    }
+    if (connected || WiFi.status() != WL_CONNECTED) {
+        return;
+    }
+    if (mqttAttempted &amp;&amp; millis() - lastMqttAttemptMs &lt; MQTT_RETRY_MS) {
+        return;
+    }
+    mqttAttempted = true;
+    if (tryMqttConnect()) {
+        wasConnected = true;
+        displayDirty = true;
+    }
+    lastMqttAttemptMs = millis();         // 성공·실패와 상관없이 시도가 끝난 시각을 기록
+}
+
+void setup() {
+    Serial.begin(115200);
+    delay(1000);
+    pinMode(LED_PIN, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
+    digitalWrite(LED_PIN, LOW);
+    digitalWrite(BUZZER_PIN, LOW);
+    buildTopics();
+    Serial.print(&quot;learner=&quot;);
+    Serial.println(LEARNER_ID);
+
+    dht.begin();
+    startSensorTimer();
+    setupDisplay();
+
+    wifiClient.setConnectionTimeout(TCP_CONNECT_TIMEOUT_MS);   // 3.4 요구사항 7
+    mqttClient.setSocketTimeout(MQTT_SOCKET_TIMEOUT_S);
+    mqttClient.setServer(MQTT_HOST, MQTT_PORT);
+    mqttClient.setCallback(onMqttMessage);
+    startWifi();
+    Serial.println(&quot;setup done&quot;);
+}
+
+void loop() {
+    checkWifi();
+    maintainMqtt();
+    mqttClient.loop();                    // 연결이 없으면 바로 돌아옵니다
+
+    if (sensorFlag) {                     // 연결과 상관없이 측정·판정·경보를 계속 (요구사항 5)
+        sensorFlag = false;
+        readSensor();
+        judgeThreshold();
+        publishSensor();                  // 연결이 없으면 publishText() 가 건너뛰고 알림
+        displayDirty = true;
+    }
+    if (ackPending) {
+        ackPending = false;
+        publishAck();
+    }
+    updateAlarmOutputs();
+    if (displayDirty) {
+        displayDirty = false;
+        refreshDisplay();
+    }
+}</code></pre>
+<p>ESP32 과목 3.4의 시험 T1~T5를 이 펌웨어로 해 볼 수 있습니다. 예를
+들어 T4(<code>MQTT_PORT</code>를 1882로 바꿔 올리기)에서는 시리얼
+모니터에 다음과 비슷한 줄이 약 5초 간격으로 나오고, 그 사이에
+<code>measure:</code> 줄이 계속 이어집니다. <code>state</code> 값과 걸린
+시간은 네트워크에 따라 다릅니다.</p>
+<pre class="text"><code>MQTT connecting as esp32kim01
+MQTT failed, state=-2, took 2003 ms, retry in 5 s
+measure: temp_c=24.4 humidity=45.0
+json: {&quot;temp_c&quot;:24.4,&quot;humidity&quot;:45,&quot;alarm&quot;:false,&quot;alarm_mode&quot;:&quot;auto&quot;,&quot;muted&quot;:false,&quot;temp_high_c&quot;:30,&quot;humidity_high&quot;:80,&quot;uptime_ms&quot;:12012}
+publish skipped: not connected</code></pre>
+<h2 id="참고-문헌">참고 문헌</h2>
+<ul>
+<li>arduino-esp32, libraries/WebServer/src/WebServer.h. <a href="https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/src/WebServer.h">https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/src/WebServer.h</a>
+(태그 3.3.13)</li>
+<li>arduino-esp32, libraries/WebServer/src/WebServer.cpp. <a href="https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/src/WebServer.cpp">https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/src/WebServer.cpp</a>
+(태그 3.3.13)</li>
+<li>arduino-esp32, WebServer 예제 HelloServer.ino. <a href="https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/examples/HelloServer/HelloServer.ino">https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WebServer/examples/HelloServer/HelloServer.ino</a>
+(태그 3.3.13)</li>
+<li>arduino-esp32, libraries/Network/src/NetworkClient.h. <a href="https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/Network/src/NetworkClient.h">https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/Network/src/NetworkClient.h</a>
+(태그 3.3.13)</li>
+<li>arduino-esp32, libraries/WiFi/src/STA.cpp. <a href="https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WiFi/src/STA.cpp">https://raw.githubusercontent.com/espressif/arduino-esp32/3.3.13/libraries/WiFi/src/STA.cpp</a>
+(태그 3.3.13)</li>
+<li>PubSubClient, src/PubSubClient.h. <a href="https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/src/PubSubClient.h">https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/src/PubSubClient.h</a>
+(v2.8)</li>
+<li>PubSubClient, README. <a href="https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/README.md">https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/README.md</a>
+(v2.8)</li>
+<li>PubSubClient 예제, mqtt_reconnect_nonblocking.ino. <a href="https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/examples/mqtt_reconnect_nonblocking/mqtt_reconnect_nonblocking.ino">https://raw.githubusercontent.com/knolleary/pubsubclient/v2.8/examples/mqtt_reconnect_nonblocking/mqtt_reconnect_nonblocking.ino</a>
+(v2.8)</li>
+<li>ArduinoJson 6, serializeJson(). <a href="https://arduinojson.org/v6/api/json/serializejson/">https://arduinojson.org/v6/api/json/serializejson/</a>
+(v6 문서)</li>
+<li>DHT sensor library, DHT.cpp. <a href="https://raw.githubusercontent.com/adafruit/DHT-sensor-library/1.4.7/DHT.cpp">https://raw.githubusercontent.com/adafruit/DHT-sensor-library/1.4.7/DHT.cpp</a>
+(1.4.7)</li>
+<li>Espressif, ESP32 Series Datasheet. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</a>
+(v5.x)</li>
+<li>TP-Link, Brief Introduction of AP Isolation. <a href="https://www.tp-link.com/au/faq-2089.html">https://www.tp-link.com/au/faq-2089.html</a>
+(2026-09-15)</li>
+<li>Cisco Meraki, Wireless Client Isolation. <a href="https://documentation.meraki.com/MR/Firewall_and_Traffic_Shaping/Wireless_Client_Isolation">https://documentation.meraki.com/MR/Firewall_and_Traffic_Shaping/Wireless_Client_Isolation</a>
+(2026-12 열람)</li>
+<li>Microsoft Networking Blog, Aligning on mDNS: ramping down NetBIOS
+name resolution and LLMNR. <a href="https://techcommunity.microsoft.com/blog/networkingblog/aligning-on-mdns-ramping-down-netbios-name-resolution-and-llmnr/3290816">https://techcommunity.microsoft.com/blog/networkingblog/aligning-on-mdns-ramping-down-netbios-name-resolution-and-llmnr/3290816</a>
+(2022-04-22)</li>
+<li>Python 3.12 Documentation, Built-in Functions — open(). <a href="https://docs.python.org/3.12/library/functions.html#open">https://docs.python.org/3.12/library/functions.html#open</a>
+(Python 3.12)</li>
+<li>Python 3.12 Documentation, io — Core tools for working with streams.
+<a href="https://docs.python.org/3.12/library/io.html">https://docs.python.org/3.12/library/io.html</a>
+(Python 3.12)</li>
+<li>Python 3.12 Documentation, csv — CSV File Reading and Writing. <a href="https://docs.python.org/3.12/library/csv.html">https://docs.python.org/3.12/library/csv.html</a>
+(Python 3.12)</li>
+<li>Python 3.12 Documentation, datetime — Basic date and time types. <a href="https://docs.python.org/3.12/library/datetime.html">https://docs.python.org/3.12/library/datetime.html</a>
+(Python 3.12)</li>
+<li>Python 3.12 Documentation, collections — deque. <a href="https://docs.python.org/3.12/library/collections.html">https://docs.python.org/3.12/library/collections.html</a>
+(Python 3.12)</li>
+<li>Python 3.12 Documentation, time — Time access and conversions. <a href="https://docs.python.org/3.12/library/time.html">https://docs.python.org/3.12/library/time.html</a>
+(Python 3.12)</li>
+<li>paho-mqtt 소스, client.py. <a href="https://raw.githubusercontent.com/eclipse-paho/paho.mqtt.python/v2.2.0/src/paho/mqtt/client.py">https://raw.githubusercontent.com/eclipse-paho/paho.mqtt.python/v2.2.0/src/paho/mqtt/client.py</a>
+(v2.2.0)</li>
+<li>Eclipse Paho, paho-mqtt client module. <a href="https://eclipse.dev/paho/files/paho.mqtt.python/html/client.html">https://eclipse.dev/paho/files/paho.mqtt.python/html/client.html</a>
+(2.x 문서, 2026-12 열람)</li>
+<li>Requests, Quickstart. <a href="https://requests.readthedocs.io/en/latest/user/quickstart/">https://requests.readthedocs.io/en/latest/user/quickstart/</a>
+(latest, 2.34.2 기준)</li>
+<li>RFC 1918, Address Allocation for Private Internets. <a href="https://www.rfc-editor.org/rfc/rfc1918.html">https://www.rfc-editor.org/rfc/rfc1918.html</a>
+(1996-02)</li>
+<li>OASIS, MQTT Version 3.1.1. <a href="https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html">https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html</a>
+(OASIS Standard, 2014)</li>
+<li>test.mosquitto.org. <a href="https://test.mosquitto.org/">https://test.mosquitto.org/</a>
+(2026-12-11 열람)</li>
+<li>Adafruit Learn, Adafruit GFX Graphics Library — Graphics Primitives.
+<a href="https://learn.adafruit.com/adafruit-gfx-graphics-library/graphics-primitives">https://learn.adafruit.com/adafruit-gfx-graphics-library/graphics-primitives</a>
+(2026-12 열람)</li>
+</ul>
+</body>
+</html>

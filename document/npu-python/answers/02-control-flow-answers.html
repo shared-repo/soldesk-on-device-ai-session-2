@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 2. 조건문과 반복문 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 2. 조건문과 반복문 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li><code>if</code>를 쓰면 <code>else</code>도 반드시 써야 한다.</li>
+<li><code>for day in range(1, 7):</code>의 블록은 7번 실행된다.</li>
+<li>반복문에서 <code>break</code>를 만나면 셀의 나머지 코드도 모두
+실행하지 않는다.</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li>X. 거짓일 때 할 일이 없으면 <code>else</code>를 쓰지 않아도
+됩니다.</li>
+<li>X. 끝 값 7은 들어가지 않으므로 1부터 6까지 6번 실행됩니다. 7번
+실행하려면 <code>range(1, 8)</code>로 적습니다.</li>
+<li>X. <code>break</code>는 반복문만 끝냅니다. 반복문 다음 줄은 이어서
+실행됩니다.</li>
+</ol>
+<p><strong>문제 2.</strong> 스크린 타임이 240분 이상이면 &quot;4시간 이상&quot;,
+120분 이상 240분 미만이면 &quot;2시간 이상 4시간 미만&quot;, 나머지는 &quot;2시간
+미만&quot;을 출력하려고 합니다. 아래 코드의 출력을 예상하고, 잘못된 곳을
+고치세요. 고친 뒤 어떤 값으로 시험하면 좋을지도 적어 보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>minutes <span class="op">=</span> <span class="dv">320</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> minutes <span class="op">&gt;=</span> <span class="dv">120</span>:</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 이상 4시간 미만&quot;</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> minutes <span class="op">&gt;=</span> <span class="dv">240</span>:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;4시간 이상&quot;</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 미만&quot;</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p><code>2시간 이상 4시간 미만</code>이 나옵니다. 320은 첫 조건에도
+맞으므로 둘째 조건은 확인하지 않습니다. 큰 기준부터 확인하도록 순서를
+바꿉니다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>minutes <span class="op">=</span> <span class="dv">320</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> minutes <span class="op">&gt;=</span> <span class="dv">240</span>:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;4시간 이상&quot;</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> minutes <span class="op">&gt;=</span> <span class="dv">120</span>:</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 이상 4시간 미만&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 미만&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>4시간 이상</code></pre>
+<p>기준이 120과 240이므로 119, 120, 121, 239, 240, 241처럼 기준과 똑같은
+값과 그 앞뒤 값으로 시험합니다.</p>
+<p><strong>문제 3.</strong> 아래 코드를 실행하지 않고 추적표를 채운 뒤,
+출력을 적어 보세요. <code>-1</code>은 기록이 없는 날입니다.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> minutes <span class="kw">in</span> [<span class="dv">150</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">210</span>, <span class="dv">120</span>]:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> minutes <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> minutes</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total, days, total <span class="op">/</span> days)</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th><code>minutes</code></th>
+<th><code>minutes == -1</code></th>
+<th><code>total</code></th>
+<th><code>days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작 전</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>정답과 해설</strong></p>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th><code>minutes</code></th>
+<th><code>minutes == -1</code></th>
+<th><code>total</code></th>
+<th><code>days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작 전</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>150</td>
+<td><code>False</code></td>
+<td>150</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-1</td>
+<td><code>True</code></td>
+<td>150</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>210</td>
+<td><code>False</code></td>
+<td>360</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>120</td>
+<td><code>False</code></td>
+<td>480</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>480 3 160.0</code></pre>
+<p>2회차에서는 <code>continue</code> 때문에 두 변수가 그대로입니다.
+기록이 있는 3일로 나누므로 평균은 160.0분입니다. <code>/</code>의 결과는
+<code>float</code>이라 소수점이 붙습니다.</p>
+<p><strong>문제 4.</strong> 매주 20,000원씩 모아 90,000원 이상이 되는 데
+몇 주가 걸리는지 구하려고 합니다. 아래 셀을 실행했더니 끝나지
+않았습니다. (1) 어떻게 멈출까요? (2) 이유는 무엇이고 어떻게
+고칠까요?</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> saved <span class="op">&lt;</span> <span class="dv">90000</span>:</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>saved <span class="op">+=</span> <span class="dv">20000</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주&quot;</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p>(1) 셀의 멈춤 버튼을 누르고 잠시 기다립니다. 멈추지 않으면
+<strong>Restart</strong>로 커널을 다시 시작합니다.</p>
+<p>(2) <code>saved += 20000</code>을 들여쓰지 않아 블록 밖에 있습니다.
+블록 안에서 <code>saved</code>가 바뀌지 않으므로 조건이 계속 참입니다.
+공백 4칸을 들여써서 블록 안에 넣습니다.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> saved <span class="op">&lt;</span> <span class="dv">90000</span>:</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    saved <span class="op">+=</span> <span class="dv">20000</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>5주</code></pre>
+<p>4주에는 80,000원, 5주에는 100,000원입니다.</p>
+<p><strong>문제 5.</strong> 노트북에 셀이 두 개 있습니다.</p>
+<ul>
+<li>㉮ <code>total = 0</code>과 <code>days = 0</code></li>
+<li>㉯ 스크린 타임 7일 치를 더해 <code>total</code>, <code>days</code>,
+<code>total / days</code>를 출력하는 반복문(평균은 소수점 아래 한
+자리까지 출력)</li>
+</ul>
+<p>㉮와 ㉯를 차례로 실행했더니 합계 1510, 날수 7, 평균 215.7이
+나왔습니다. ㉯만 한 번 더 실행하면 세 값은 각각 어떻게 될까요? 이 문제를
+막으려면 셀을 어떻게 고쳐야 할까요?</p>
+<p><strong>정답과 해설</strong></p>
+<p>합계는 3020, 날수는 14가 되고, 평균은 215.7 그대로입니다. 커널이
+<code>total</code>과 <code>days</code>를 기억하고 있어서 앞의 결과에
+이어서 더하기 때문입니다. 합계와 날수가 함께 두 배가 되므로 평균만 보면
+알아채지 못합니다.</p>
+<p>㉮의 두 줄을 ㉯의 맨 위로 옮겨 한 셀로 만듭니다. 그러면 실행할 때마다
+0부터 시작합니다.</p>
+</body>
+</html>

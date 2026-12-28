@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 2. 조건문과 반복문</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 2. 조건문과 반복문</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#학습-목표" id="toc-학습-목표">학습 목표</a></li>
+<li><a href="#21-조건문-if-elif-else-들여쓰기-규칙-오늘-지출을-예산과-비교하기-실습" id="toc-21-조건문-if-elif-else-들여쓰기-규칙-오늘-지출을-예산과-비교하기-실습">2.1
+조건문: <code>if</code>, <code>elif</code>, <code>else</code>, 들여쓰기
+규칙, 오늘 지출을 예산과 비교하기 [실습]</a></li>
+<li><a href="#22-반복문-for와-값-목록-range-while-break-continue-실습" id="toc-22-반복문-for와-값-목록-range-while-break-continue-실습">2.2
+반복문: <code>for</code>와 값 목록, <code>range</code>,
+<code>while</code>, <code>break</code>, <code>continue</code>
+[실습]</a></li>
+<li><a href="#23-일주일-걸음-수와-스크린-타임-분석하기-합계-평균-달성한-날-글자-막대그래프-실습" id="toc-23-일주일-걸음-수와-스크린-타임-분석하기-합계-평균-달성한-날-글자-막대그래프-실습">2.3
+일주일 걸음 수와 스크린 타임 분석하기: 합계, 평균, 달성한 날, 글자
+막대그래프 [실습]</a></li>
+<li><a href="#요약" id="toc-요약">요약</a></li>
+<li><a href="#확인-문제" id="toc-확인-문제">확인 문제</a></li>
+<li><a href="#선택-심화-과제-최고-기록과-연속-달성" id="toc-선택-심화-과제-최고-기록과-연속-달성">선택 심화 과제: 최고
+기록과 연속 달성</a></li>
+<li><a href="#참고-문헌" id="toc-참고-문헌">참고 문헌</a></li>
+</ul>
+</nav>
+<h2 id="학습-목표">학습 목표</h2>
+<ul>
+<li>들여쓰기로 구분되는 조건문과 반복문으로 프로그램의 흐름을 제어할 수
+있다.</li>
+<li>반복문으로 합계와 횟수를 구해 목표를 달성한 날을 셀 수 있다.</li>
+</ul>
+<p>1장의 코드는 위에서부터 한 줄씩, 한 번만 실행되었습니다. 이 장에서는
+상황에 따라 다른 줄을 실행하는 방법과 같은 일을 여러 번 하는 방법을
+배웁니다. 마지막에는 일주일 치 걸음 수와 스크린 타임을 분석합니다.</p>
+<h3 id="시작하기-전에">시작하기 전에</h3>
+<ol type="1">
+<li>1장에서 만든 <code>npu-python</code> 폴더를 VS Code로 열고, 새 파일
+<code>ch02.ipynb</code>를 만듭니다.</li>
+<li>오른쪽 위의 <strong>Select Kernel</strong>에서
+<code>npu-python-312</code>를 고릅니다.</li>
+<li><code>python</code> 코드 블록 하나를 셀 하나에 입력하고 위에서부터
+차례로 실행합니다. 1장의 변수는 이어서 쓰지 않습니다.</li>
+</ol>
+<p>이 장의 값은 모두 연습용으로 만든 가상의 값입니다.</p>
+<h2 id="21-조건문-if-elif-else-들여쓰기-규칙-오늘-지출을-예산과-비교하기-실습">2.1
+조건문: <code>if</code>, <code>elif</code>, <code>else</code>, 들여쓰기
+규칙, 오늘 지출을 예산과 비교하기 [실습]</h2>
+<p>&quot;예산을 넘었으면 알려 줘&quot;라는 부탁에는 두 가지가 들어 있습니다.
+예산을 넘었는지 <strong>확인하는 일</strong>과, 넘었을 때만
+<strong>알리는 일</strong>입니다. 먼저 확인하는 방법부터 배웁니다.</p>
+<h3 id="비교하면-true나-false가-나옵니다">비교하면 <code>True</code>나
+<code>False</code>가 나옵니다</h3>
+<p>두 값을 비교하는 기호를 <strong>비교 연산자</strong>라고 합니다. 오늘
+지출이 예산보다 많은지 비교해 봅니다.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">32000</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(spending <span class="op">&gt;</span> budget)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(spending <span class="op">&lt;</span> budget)</span></code></pre></div>
+<pre class="text"><code>True
+False</code></pre>
+<p><code>True</code>는 &quot;맞다(참)&quot;, <code>False</code>는
+&quot;아니다(거짓)&quot;라는 뜻입니다. 이 두 값의 자료형을 <code>bool</code>이라고
+합니다. 1장에서 배운 <code>int</code>, <code>float</code>,
+<code>str</code>에 이은 네 번째 자료형입니다. 첫 글자는 대문자로 쓰고
+따옴표는 붙이지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>연산자</th>
+<th>뜻</th>
+<th>예 (<code>spending</code>이 32000일 때)</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>크다</td>
+<td><code>spending &gt; 32000</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>크거나 같다(이상)</td>
+<td><code>spending &gt;= 32000</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>작다</td>
+<td><code>spending &lt; 32000</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>작거나 같다(이하)</td>
+<td><code>spending &lt;= 32000</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>같다</td>
+<td><code>spending == 32000</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>같지 않다</td>
+<td><code>spending != 32000</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>두 가지를 조심하세요.</p>
+<ul>
+<li>같은지 비교할 때는 <code>=</code>를 <strong>두 번</strong> 적습니다.
+<code>=</code> 하나는 1장에서 배운 &quot;오른쪽 값을 왼쪽에 넣기&quot;입니다.</li>
+<li><code>&gt;=</code>와 <code>&lt;=</code>는 등호를
+<strong>뒤에</strong> 적습니다. <code>=&gt;</code>나
+<code>=&lt;</code>는 없습니다.</li>
+</ul>
+<p>문자열도 같은지 비교할 수 있습니다. 숫자와 문자열을 비교하면 어떻게
+되는지도 함께 봅니다.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>category <span class="op">=</span> <span class="st">&quot;카페&quot;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(category <span class="op">==</span> <span class="st">&quot;카페&quot;</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;8000&quot;</span> <span class="op">==</span> <span class="dv">8000</span>)</span></code></pre></div>
+<pre class="text"><code>True
+False</code></pre>
+<p>숫자처럼 보여도 <code>&quot;8000&quot;</code>은 문자열이므로 정수
+<code>8000</code>과 같지 않습니다. 오류가 나지 않으므로 알아채기
+어렵습니다. <code>input()</code>으로 받은 값은 <code>int()</code>로 바꾼
+뒤에 비교하세요.</p>
+<h3 id="if-조건이-참일-때만-실행하기"><code>if</code>: 조건이 참일 때만
+실행하기</h3>
+<p><strong>조건문</strong>은 조건에 따라 실행할 코드를 고르는
+문장입니다. <code>if</code> 뒤에 조건을 적으면, 조건이
+<code>True</code>일 때만 아래의 들여쓴 줄을 실행합니다. 앞 예제의
+<code>spending</code>과 <code>budget</code>을 이어서 씁니다.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산보다 많습니다.&quot;</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;차이: </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;확인을 마쳤습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>예산보다 많습니다.
+차이: 2,000원
+확인을 마쳤습니다.</code></pre>
+<p>모양을 하나씩 살펴봅니다.</p>
+<ul>
+<li><code>if</code> 뒤에 조건을 적고, 줄 끝에
+<strong>콜론</strong>(<code>:</code>)을 붙입니다.</li>
+<li>조건이 참일 때 실행할 줄은 <strong>공백 4칸</strong>을 들여씁니다.
+이렇게 함께 묶인 줄을 <strong>블록</strong>이라고 합니다.</li>
+<li>들여쓰지 않은 마지막 줄은 블록 밖에 있습니다. 조건과 관계없이
+실행됩니다.</li>
+</ul>
+<p>조건이 거짓일 때도 확인합니다.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">28000</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산보다 많습니다.&quot;</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;차이: </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;확인을 마쳤습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>확인을 마쳤습니다.</code></pre>
+<p>블록의 두 줄만 건너뛰었습니다. 조건이 거짓이라고 해서 프로그램이
+끝나는 것은 아닙니다.</p>
+<p><code>if</code>는 그 줄에 왔을 때 조건을 <strong>한 번만</strong>
+확인합니다. 나중에 <code>spending</code>이 바뀌어도 저절로 다시 확인하지
+않습니다.</p>
+<h3 id="들여쓰기-규칙">들여쓰기 규칙</h3>
+<p>Python은 <strong>들여쓰기</strong>로 블록이 어디까지인지 압니다. 보기
+좋으라고 하는 일이 아니라 문법입니다.</p>
+<ul>
+<li>한 단계는 공백 4칸으로 씁니다.</li>
+<li>한 블록의 줄은 모두 똑같이 들여씁니다.</li>
+<li>블록을 끝내려면 다음 줄을 <code>if</code>와 같은 위치로 당겨
+적습니다.</li>
+</ul>
+<p>들여쓰기가 다르면 같은 줄도 다르게 움직입니다. 아래 두 셀은 마지막
+줄의 들여쓰기만 다릅니다. 실행하기 전에 결과를 예상해 보세요.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">28000</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> <span class="dv">30000</span>:</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산을 넘었습니다.&quot;</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;영수증을 확인합니다.&quot;</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;끝&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>끝</code></pre>
+<div class="sourceCode" id="cb11"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">28000</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> <span class="dv">30000</span>:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산을 넘었습니다.&quot;</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;영수증을 확인합니다.&quot;</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;끝&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>영수증을 확인합니다.
+끝</code></pre>
+<p>둘째 셀에서는 &quot;영수증을 확인합니다.&quot;가 블록 밖으로 나와 항상
+실행됩니다. 두 셀 모두 오류는 없습니다. 어느 줄까지 조건에 묶을지는
+여러분이 들여쓰기로 정해야 합니다.</p>
+<p>VS Code에서는 콜론으로 끝나는 줄에서 <code>Enter</code>를 누르면 다음
+줄이 저절로 들여써집니다. 직접 들여쓸 때는 <code>Tab</code> 키를 누르면
+공백 4칸이 들어갑니다. 블록을 끝낼 때는 줄 앞의 공백을 직접 지웁니다.
+설정에 따라 다르게 움직일 수 있으므로 눈으로 확인하세요.</p>
+<h3 id="조건문에서-자주-만나는-오류">조건문에서 자주 만나는 오류</h3>
+<p>일부러 오류를 내는 셀 두 개를 실행해 봅니다. 확인한 뒤에는 두 셀을
+모두 지우세요. 첫째는 블록을 들여쓰지 않은 경우입니다.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;시작&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;예산을 넘었습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>IndentationError: expected an indented block after &#39;if&#39; statement on line 2</code></pre>
+<p><code>IndentationError</code>는 들여쓰기가 잘못되었다는 뜻입니다.
+뒤의 설명은 2번째 줄의 <code>if</code> 다음에 들여쓴 블록이 있어야
+한다고 알려 줍니다. 줄 번호는 셀의 첫 줄부터 셉니다.</p>
+<p>그런데 1번째 줄의 <code>시작</code>도 나오지 않았습니다. 문법이
+틀리면 셀의 코드를 <strong>한 줄도 실행하지 않기</strong>
+때문입니다.</p>
+<p>둘째는 <code>==</code>를 써야 할 곳에 <code>=</code>를 쓴
+경우입니다.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">=</span> budget:</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산과 같습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>SyntaxError: invalid syntax. Maybe you meant &#39;==&#39; or &#39;:=&#39; instead of &#39;=&#39;?</code></pre>
+<p><code>==</code>를 쓰려던 것인지 묻고 있습니다. 함께 나온
+<code>:=</code>는 이 교재에서 쓰지 않으므로 지나가도 됩니다.</p>
+<p>다른 오류는 표로 모았습니다. 지금 외울 필요는 없습니다. 오류를 만났을
+때 돌아와서 찾아보세요.</p>
+<table>
+<thead>
+<tr>
+<th>마지막 줄</th>
+<th>흔한 원인</th>
+<th>고치는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError: expected &#39;:&#39;</code></td>
+<td>줄 끝에 콜론이 없다. 또는 <code>elif</code>를 <code>else if</code>로
+썼다</td>
+<td>콜론을 붙이거나 <code>elif</code>로 고친다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: invalid syntax</code></td>
+<td><code>&gt;=</code>를 <code>=&gt;</code>로 썼다</td>
+<td>등호를 뒤에 적는다</td>
+</tr>
+<tr>
+<td><code>IndentationError: unexpected indent</code></td>
+<td>들여쓸 까닭이 없는 줄을 들여썼다</td>
+<td>줄 앞의 공백을 지운다</td>
+</tr>
+<tr>
+<td><code>IndentationError: unindent does not match any outer indentation level</code></td>
+<td>한 줄만 2칸이나 3칸처럼 폭이 다르다</td>
+<td>공백을 4칸 단위로 맞춘다</td>
+</tr>
+<tr>
+<td><code>TabError: inconsistent use of tabs and spaces in indentation</code></td>
+<td>탭 문자와 공백을 섞었다. 탭 문자는 화면에서 공백처럼 보이는 다른
+글자이며, 다른 곳의 코드를 붙여 넣을 때 섞일 수 있다</td>
+<td>들여쓰기를 지우고 공백으로 다시 넣는다</td>
+</tr>
+<tr>
+<td><code>TypeError: &#39;&gt;&#39; not supported between instances of &#39;str&#39; and &#39;int&#39;</code></td>
+<td>문자열과 정수의 크기를 비교했다</td>
+<td><code>int()</code>로 바꾼 뒤 비교한다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="else-조건이-거짓일-때-실행하기"><code>else</code>: 조건이 거짓일
+때 실행하기</h3>
+<p><code>else</code>는 &quot;그렇지 않으면&quot;이라는 뜻입니다. <code>if</code>의
+조건이 거짓일 때 실행할 블록을 적습니다. 두 블록 가운데
+<strong>하나만</strong> 실행됩니다.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">28000</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산보다 </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원 많습니다.&quot;</span>)</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산에서 </span><span class="sc">{</span>budget <span class="op">-</span> spending<span class="sc">:,}</span><span class="ss">원 남았습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>예산에서 2,000원 남았습니다.</code></pre>
+<p><code>else</code> 뒤에는 조건을 적지 않고 콜론만 붙입니다.
+<code>else</code>는 <code>if</code>와 같은 위치에서 시작합니다. 거짓일
+때 할 일이 없으면 <code>else</code>는 쓰지 않아도 됩니다.</p>
+<blockquote>
+<p><strong>해 보기 (3분)</strong>: <code>spending</code>을
+<code>30000</code>으로 바꿔 실행해 보세요. &quot;예산에서 0원 남았습니다.&quot;가
+나옵니다. 틀린 말은 아니지만 &quot;예산과 같습니다.&quot;라고 알려 주면 더
+분명합니다.</p>
+</blockquote>
+<h3 id="elif-조건을-더-나누기"><code>elif</code>: 조건을 더 나누기</h3>
+<p>경우가 셋 이상이면 <code>if</code>와 <code>else</code> 사이에
+<code>elif</code>를 넣습니다. &quot;그게 아니고 만약&quot;이라는 뜻입니다.
+<code>elif</code>는 필요한 만큼 여러 번 쓸 수 있습니다.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산보다 </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원 많습니다.&quot;</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> spending <span class="op">==</span> budget:</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산과 같습니다.&quot;</span>)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산에서 </span><span class="sc">{</span>budget <span class="op">-</span> spending<span class="sc">:,}</span><span class="ss">원 남았습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>예산과 같습니다.</code></pre>
+<p>조건은 <strong>위에서부터</strong> 하나씩 확인합니다. 처음으로 참이
+된 조건의 블록 하나만 실행하고, 나머지 조건은 확인하지 않습니다. 모두
+거짓이면 <code>else</code>의 블록을 실행합니다.</p>
+<h3 id="실습-기준과-똑같은-값으로-시험하기">실습: 기준과 똑같은 값으로
+시험하기</h3>
+<p>조건문은 값 하나만 넣어 보고 맞다고 할 수 없습니다. 실행되지 않은
+블록이 남아 있기 때문입니다. 특히 <strong>기준과 똑같은 값</strong>에서
+실수가 자주 드러납니다. 이런 값을 경계값이라고 합니다.</p>
+<ol type="1">
+<li>바로 앞 셀의 <code>spending</code>을 아래 표의 값으로 하나씩
+바꿉니다.</li>
+<li>실행하기 전에 어느 블록이 실행될지 말해 봅니다.</li>
+<li>실행해서 표와 비교합니다.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><code>spending</code></th>
+<th>기준과 비교</th>
+<th>출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>28000</code></td>
+<td>기준보다 작은 값</td>
+<td>예산에서 2,000원 남았습니다.</td>
+</tr>
+<tr>
+<td><code>30000</code></td>
+<td>기준과 똑같은 값</td>
+<td>예산과 같습니다.</td>
+</tr>
+<tr>
+<td><code>32000</code></td>
+<td>기준보다 큰 값</td>
+<td>예산보다 2,000원 많습니다.</td>
+</tr>
+</tbody>
+</table>
+<ol start="4" type="1">
+<li><code>spending</code>을 <code>30000</code>으로 되돌리고, 첫 조건의
+<code>&gt;</code>를 <code>&gt;=</code>로 바꿔 실행합니다.</li>
+</ol>
+<pre class="text"><code>예산보다 0원 많습니다.</code></pre>
+<p>첫 조건이 참이 되어 <code>elif</code>는 확인하지도 않았습니다.
+<code>28000</code>과 <code>32000</code>만 넣어 보았다면 이 실수를 찾지
+못했을 것입니다. 확인했으면 <code>&gt;</code>로 되돌립니다.</p>
+<h3 id="실습-조건의-순서-바꿔-보기">실습: 조건의 순서 바꿔 보기</h3>
+<p>지출 한 건을 금액에 따라 세 가지로 나누려고 합니다. 다음 코드는 오류
+없이 실행되지만 결과가 원하는 것과 다릅니다. 실행하기 전에 이유를
+찾아보세요.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> <span class="dv">35000</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> amount <span class="op">&gt;=</span> <span class="dv">10000</span>:</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;10,000원 이상 30,000원 미만&quot;</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> amount <span class="op">&gt;=</span> <span class="dv">30000</span>:</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;30,000원 이상&quot;</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;10,000원 미만&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>10,000원 이상 30,000원 미만</code></pre>
+<p>35,000원은 첫 조건 <code>amount &gt;= 10000</code>에도 맞습니다.
+그래서 첫 블록을 실행하고 끝났습니다. 이 코드에서는 어떤 금액을 넣어도
+&quot;30,000원 이상&quot;이 나오지 않습니다.</p>
+<p>&quot;이상&quot;으로 나눌 때는 <strong>큰 기준부터</strong> 확인합니다.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> <span class="dv">35000</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> amount <span class="op">&gt;=</span> <span class="dv">30000</span>:</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;30,000원 이상&quot;</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> amount <span class="op">&gt;=</span> <span class="dv">10000</span>:</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;10,000원 이상 30,000원 미만&quot;</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;10,000원 미만&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>30,000원 이상</code></pre>
+<p><code>amount</code>에 <code>30000</code>, <code>29900</code>,
+<code>10000</code>, <code>9900</code>을 차례로 넣어 보세요.
+<code>30,000원 이상</code>, <code>10,000원 이상 30,000원 미만</code>,
+<code>10,000원 이상 30,000원 미만</code>, <code>10,000원 미만</code>이
+나오면 맞습니다.</p>
+<p><code>elif</code> 대신 <code>if</code>를 나란히 쓰면 뜻이 달라집니다.
+<code>if</code>마다 따로 확인하므로 여러 블록이 실행될 수 있습니다.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> <span class="dv">35000</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> amount <span class="op">&gt;=</span> <span class="dv">30000</span>:</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;30,000원 이상&quot;</span>)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> amount <span class="op">&gt;=</span> <span class="dv">10000</span>:</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;10,000원 이상&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>30,000원 이상
+10,000원 이상</code></pre>
+<p>여러 경우 가운데 하나만 고를 때는 <code>elif</code>를, 서로 상관없는
+조건을 각각 확인할 때는 <code>if</code>를 여러 번 씁니다.</p>
+<h3 id="조건-합치기-and-or-not">조건 합치기: <code>and</code>,
+<code>or</code>, <code>not</code></h3>
+<p>조건 두 개를 함께 보고 싶을 때가 있습니다. 이때 쓰는
+<code>and</code>, <code>or</code>, <code>not</code>을 <strong>논리
+연산자</strong>라고 합니다.</p>
+<table>
+<thead>
+<tr>
+<th>연산자</th>
+<th>뜻</th>
+<th>예</th>
+<th>참이 되는 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>그리고</td>
+<td><code>A and B</code></td>
+<td>둘 다 참일 때</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>또는</td>
+<td><code>A or B</code></td>
+<td>하나라도 참일 때</td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>아니다</td>
+<td><code>not A</code></td>
+<td>A가 거짓일 때</td>
+</tr>
+</tbody>
+</table>
+<p>카페에서 쓴 돈이면서 5,000원 이상인지 확인합니다.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>category <span class="op">=</span> <span class="st">&quot;카페&quot;</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> <span class="dv">6500</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> category <span class="op">==</span> <span class="st">&quot;카페&quot;</span> <span class="kw">and</span> amount <span class="op">&gt;=</span> <span class="dv">5000</span>:</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;5,000원 이상인 카페 지출입니다.&quot;</span>)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;찾는 지출이 아닙니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>5,000원 이상인 카페 지출입니다.</code></pre>
+<p><code>amount</code>를 <code>4500</code>으로 바꾸면 한쪽이 거짓이므로
+<code>else</code>의 블록이 실행됩니다. 확인했으면
+<strong><code>6500</code>으로 되돌려 다시 실행합니다</strong>. 다음
+셀에서 이 값을 이어서 씁니다.</p>
+<p><code>or</code>와 <code>not</code>은 결과를 바로 출력해 봅니다.
+마지막 줄은 비교 두 개를 이어 쓴 모양으로, &quot;5,000원 이상 10,000원
+미만&quot;이라는 뜻입니다.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(category <span class="op">==</span> <span class="st">&quot;식비&quot;</span> <span class="kw">or</span> category <span class="op">==</span> <span class="st">&quot;카페&quot;</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="kw">not</span> category <span class="op">==</span> <span class="st">&quot;카페&quot;</span>)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">5000</span> <span class="op">&lt;=</span> amount <span class="op">&lt;</span> <span class="dv">10000</span>)</span></code></pre></div>
+<pre class="text"><code>True
+False
+True</code></pre>
+<p>마지막 줄의 <code>5000 &lt;= amount &lt; 10000</code>은
+<code>5000 &lt;= amount and amount &lt; 10000</code>과 같습니다.
+<code>and</code>와 <code>or</code>를 한 줄에 섞을 때는 괄호로 묶어
+순서를 분명하게 적으세요.</p>
+<p><code>or</code>에는 자주 하는 실수가 있습니다. &quot;식비 또는 카페&quot;를
+말하는 순서대로 적은 코드입니다.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>category <span class="op">=</span> <span class="st">&quot;교통&quot;</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> category <span class="op">==</span> <span class="st">&quot;식비&quot;</span> <span class="kw">or</span> <span class="st">&quot;카페&quot;</span>:</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;식비 또는 카페입니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>식비 또는 카페입니다.</code></pre>
+<p>교통인데도 블록이 실행되었습니다. <code>or</code>의 오른쪽에 비교가
+없고 <code>&quot;카페&quot;</code>만 있기 때문입니다. Python은 비어 있지 않은
+문자열을 참으로 취급하므로 이 조건은 항상 참이 됩니다. <code>or</code>의
+양쪽에 비교를 <strong>모두</strong> 적어야 합니다.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> category <span class="op">==</span> <span class="st">&quot;식비&quot;</span> <span class="kw">or</span> category <span class="op">==</span> <span class="st">&quot;카페&quot;</span>:</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;식비 또는 카페입니다.&quot;</span>)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;다른 분류입니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>다른 분류입니다.</code></pre>
+<h3 id="실습-오늘-지출을-예산과-비교하기">실습: 오늘 지출을 예산과
+비교하기</h3>
+<p>하루 지출 세 건을 더해 예산과 비교하고, 예산의 80% 이상이면 따로 알려
+주는 코드를 만듭니다.</p>
+<p><strong>1. 합계와 예산을 먼저 출력합니다.</strong> 조건문을 쓰기 전에
+계산이 맞는지 확인합니다.</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>lunch <span class="op">=</span> <span class="dv">12000</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>coffee <span class="op">=</span> <span class="dv">4500</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>dinner <span class="op">=</span> <span class="dv">15500</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> lunch <span class="op">+</span> coffee <span class="op">+</span> dinner</span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;오늘 지출 </span><span class="sc">{</span>spending<span class="sc">:&gt;8,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;오늘 예산 </span><span class="sc">{</span>budget<span class="sc">:&gt;8,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>오늘 지출   32,000원
+오늘 예산   30,000원</code></pre>
+<p><strong>2. 어떤 경우가 있는지 말로 적습니다.</strong> 위에서부터
+확인할 순서입니다.</p>
+<table>
+<thead>
+<tr>
+<th>순서</th>
+<th>조건</th>
+<th>알릴 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>지출이 예산보다 많다</td>
+<td>얼마나 많은지</td>
+</tr>
+<tr>
+<td>2</td>
+<td>지출이 예산과 같다</td>
+<td>같다는 사실</td>
+</tr>
+<tr>
+<td>3</td>
+<td>지출이 예산의 80% 이상이다</td>
+<td>80% 이상이라는 사실과 남은 금액</td>
+</tr>
+<tr>
+<td>4</td>
+<td>나머지</td>
+<td>남은 금액</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. 새 셀에 완성 코드를 작성합니다.</strong> 표를 보고
+조건문을 먼저 적어 본 뒤 아래 코드와 비교하세요.</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>lunch <span class="op">=</span> <span class="dv">12000</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>coffee <span class="op">=</span> <span class="dv">4500</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>dinner <span class="op">=</span> <span class="dv">15500</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> lunch <span class="op">+</span> coffee <span class="op">+</span> dinner</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;오늘 지출 </span><span class="sc">{</span>spending<span class="sc">:&gt;8,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산보다 </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원 많습니다.&quot;</span>)</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> spending <span class="op">==</span> budget:</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산과 같습니다.&quot;</span>)</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> spending <span class="op">&gt;=</span> budget <span class="op">*</span> <span class="fl">0.8</span>:</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산의 80% 이상입니다. </span><span class="sc">{</span>budget <span class="op">-</span> spending<span class="sc">:,}</span><span class="ss">원 남았습니다.&quot;</span>)</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>budget <span class="op">-</span> spending<span class="sc">:,}</span><span class="ss">원 남았습니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>오늘 지출   32,000원
+예산보다 2,000원 많습니다.</code></pre>
+<p><strong>4. 모든 블록을 시험합니다.</strong> <code>dinner</code>를
+아래 값으로 바꿔 실행하고 결과를 비교합니다. 예산의 80%는
+24,000원입니다.</p>
+<table>
+<thead>
+<tr>
+<th><code>dinner</code></th>
+<th>지출</th>
+<th>둘째 줄 출력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>15500</code></td>
+<td>32,000원</td>
+<td>예산보다 2,000원 많습니다.</td>
+</tr>
+<tr>
+<td><code>13500</code></td>
+<td>30,000원</td>
+<td>예산과 같습니다.</td>
+</tr>
+<tr>
+<td><code>9500</code></td>
+<td>26,000원</td>
+<td>예산의 80% 이상입니다. 4,000원 남았습니다.</td>
+</tr>
+<tr>
+<td><code>7500</code></td>
+<td>24,000원</td>
+<td>예산의 80% 이상입니다. 6,000원 남았습니다.</td>
+</tr>
+<tr>
+<td><code>7400</code></td>
+<td>23,900원</td>
+<td>6,100원 남았습니다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5. 지출을 키보드로 입력받습니다.</strong> 새 셀에 작성합니다.
+1장에서 본 것처럼 입력 칸은 창 위쪽에 뜹니다.</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>spending <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;오늘 지출(원): &quot;</span>))</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> spending <span class="op">&gt;</span> budget:</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;예산보다 </span><span class="sc">{</span>spending <span class="op">-</span> budget<span class="sc">:,}</span><span class="ss">원 많습니다.&quot;</span>)</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> spending <span class="op">==</span> budget:</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;예산과 같습니다.&quot;</span>)</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>budget <span class="op">-</span> spending<span class="sc">:,}</span><span class="ss">원 남았습니다.&quot;</span>)</span></code></pre></div>
+<p><code>27500</code>을 입력했을 때의 출력입니다.</p>
+<pre class="text"><code>2,500원 남았습니다.</code></pre>
+<p><code>int()</code>를 빼면 앞의 표에 있는 <code>TypeError</code>가
+납니다. 한번 빼 보고 마지막 줄을 읽은 뒤 되돌려 놓으세요.</p>
+<h2 id="22-반복문-for와-값-목록-range-while-break-continue-실습">2.2
+반복문: <code>for</code>와 값 목록, <code>range</code>,
+<code>while</code>, <code>break</code>, <code>continue</code>
+[실습]</h2>
+<p>걸음 수 7개를 더하려면 <code>+</code>를 여섯 번 적으면 됩니다. 한
+달이면 30개, 1년이면 365개입니다. <strong>반복문</strong>을 쓰면 할 일을
+한 번만 적고 여러 번 실행할 수 있습니다.</p>
+<h3 id="for-목록에서-하나씩-꺼내기"><code>for</code>: 목록에서 하나씩
+꺼내기</h3>
+<p>값을 쉼표로 나열하고 대괄호 <code>[]</code>로 감싸면 값 목록이
+됩니다. <code>for</code>는 이 목록에서 값을 하나씩 차례로 꺼내며 블록을
+실행합니다.</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]:</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>steps<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;끝&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>8,200보
+10,400보
+6,100보
+끝</code></pre>
+<p><code>for</code> 문은 세 부분으로 되어 있습니다.</p>
+<ul>
+<li><strong>꺼낼 목록</strong>: <code>in</code> 뒤의
+<code>[8200, 10400, 6100]</code>입니다.</li>
+<li><strong>값을 넣을 변수</strong>: <code>for</code> 뒤의
+<code>steps</code>입니다. 이름은 여러분이 정합니다.</li>
+<li><strong>반복할 블록</strong>: 콜론 아래의 들여쓴 줄입니다.</li>
+</ul>
+<p>코드는 이렇게 움직입니다.</p>
+<ol type="1">
+<li><code>steps</code>에 8200을 넣고 블록을 실행합니다.</li>
+<li><code>steps</code>에 10400을 넣고 블록을 실행합니다.</li>
+<li><code>steps</code>에 6100을 넣고 블록을 실행합니다.</li>
+<li>꺼낼 값이 없으므로 블록 밖으로 나가 <code>끝</code>을
+출력합니다.</li>
+</ol>
+<p>반복 한 번을 1회차, 2회차처럼 부르겠습니다. 블록에 줄이 여러 개
+있으면 회차마다 블록 전체를 위에서 아래로 실행합니다. 반복이 끝나도
+<code>steps</code>에는 마지막으로 꺼낸 6100이 남아 있습니다.</p>
+<p>목록에 이름을 붙일 수도 있습니다. 대괄호로 묶은 목록을 Python에서는
+리스트라고 합니다. 이 장에서는 <code>for</code>로 하나씩 꺼내기만 하고,
+자세한 내용은 3장에서 배웁니다.</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>step_records <span class="op">=</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>steps<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>8,200보
+10,400보
+6,100보</code></pre>
+<p>목록 안의 숫자에는 천 단위 쉼표를 넣지 않습니다.
+<code>[8,200]</code>이라고 적으면 8과 200이라는 두 값이 됩니다. 오류가
+나지 않으므로 결과를 꼭 확인하세요.</p>
+<blockquote>
+<p><strong>해 보기 (3분)</strong>: <code>step_records</code>에 여러분이
+정한 값을 두 개 더 넣어 실행해 보세요. 반복할 블록은 고치지 않아도
+됩니다.</p>
+</blockquote>
+<h3 id="합계-구하기">합계 구하기</h3>
+<p>목록의 값을 모두 더해 봅니다. 저금통을 떠올리면 됩니다. 빈 저금통을
+먼저 준비하고, 값을 하나 꺼낼 때마다 넣습니다. 이렇게 합계를 모으는
+변수를 <strong>합계 변수</strong>라고 부르겠습니다.</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]:</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> steps</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;지금까지 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;합계 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>지금까지 8,200보
+지금까지 18,600보
+지금까지 24,700보
+합계 24,700보</code></pre>
+<p><code>total = total + steps</code>는 수학의 등식으로 보면 이상합니다.
+<code>=</code>는 &quot;오른쪽을 계산해 왼쪽에 넣기&quot;라는 점을 떠올리세요.
+지금의 <code>total</code>에 <code>steps</code>를 더하고, 그 결과를 다시
+<code>total</code>에 넣습니다.</p>
+<p>이 계산은 자주 쓰므로 <code>total += steps</code>로 줄여 적을 수
+있습니다. 이제부터는 줄인 모양을 씁니다.</p>
+<h3 id="횟수-세기">횟수 세기</h3>
+<p>값이 몇 개인지 세려면 회차마다 1을 더합니다. 이런 변수를 <strong>횟수
+변수</strong>라고 부르겠습니다. <code>if</code>를 함께 쓰면 조건에 맞는
+것만 셀 수 있습니다. 목표 8,000보 이상인 날을 셉니다.</p>
+<div class="sourceCode" id="cb48"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>goal <span class="op">=</span> <span class="dv">8000</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>goal_days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]:</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">&gt;=</span> goal:</span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>        goal_days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일 가운데 </span><span class="sc">{</span>goal_days<span class="sc">}</span><span class="ss">일 달성&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>3일 가운데 2일 달성</code></pre>
+<p><code>goal_days += 1</code>은 공백 <strong>8칸</strong>을
+들여썼습니다. <code>for</code>의 블록 안에 <code>if</code>가 있고, 그
+<code>if</code>의 블록 안에 있기 때문입니다. <code>days += 1</code>은
+회차마다 실행되고, <code>goal_days += 1</code>은 조건이 참인 회차에만
+실행됩니다.</p>
+<p>안쪽 <code>if</code> 블록만 끝내려면 다음 줄을 공백 4칸으로
+<strong>한 단계만</strong> 당겨 적습니다. 공백 없이 맨 앞에서 시작하면
+<code>for</code>의 블록까지 끝납니다. 위 코드의 마지막
+<code>print()</code>가 그런 줄이라서 반복이 끝난 뒤 한 번만
+실행됩니다.</p>
+<h3 id="실습-추적표로-따라가기">실습: 추적표로 따라가기</h3>
+<p><strong>추적표</strong>는 코드를 한 회차씩 따라가며 변수의 값을 적는
+표입니다. 결과가 예상과 다를 때 어디에서 달라졌는지 찾는 데 씁니다.</p>
+<p><strong>1. 코드를 실행하지 않고 읽습니다.</strong> 셀에 입력만 해
+두세요.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>goal <span class="op">=</span> <span class="dv">8000</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>goal_days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">6100</span>, <span class="dv">8000</span>]:</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> steps</span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">&gt;=</span> goal:</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>        goal_days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total)</span>
+<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(goal_days)</span></code></pre></div>
+<pre class="text"><code>22300
+2</code></pre>
+<p><strong>2. 종이에 표를 그리고 빈칸을 채웁니다.</strong> 위의 출력은
+가리고 하세요.</p>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th><code>steps</code></th>
+<th><code>steps &gt;= goal</code></th>
+<th><code>total</code></th>
+<th><code>goal_days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작 전</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8200</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>6100</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>8000</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. 다음 표와 비교합니다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th><code>steps</code></th>
+<th><code>steps &gt;= goal</code></th>
+<th><code>total</code></th>
+<th><code>goal_days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작 전</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8200</td>
+<td><code>True</code></td>
+<td>8200</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6100</td>
+<td><code>False</code></td>
+<td>14300</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8000</td>
+<td><code>True</code></td>
+<td>22300</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>3회차의 8000은 목표와 똑같은 경계값입니다. <code>&gt;=</code>를
+썼으므로 달성한 날로 셉니다.</p>
+<p><strong>4. 코드를 실행해 마지막 행과 같은지 확인합니다.</strong>
+이어서 <code>for</code> 블록의 맨 끝, 공백 4칸 위치에
+<code>print(steps, total, goal_days)</code>를 넣으면 회차마다 값이
+나옵니다. 확인한 뒤에는 이 줄을 지웁니다.</p>
+<p><strong>5. 일부러 한 줄씩 틀리게 고쳐 봅니다.</strong> 결과를
+예상하고 실행한 다음 되돌려 놓으세요.</p>
+<table>
+<thead>
+<tr>
+<th>고칠 내용</th>
+<th>결과</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>total = 0</code>을 <code>for</code> 블록 안의 첫 줄로
+옮긴다</td>
+<td>합계가 8000</td>
+<td>회차마다 0으로 돌아가 마지막 값만 남는다</td>
+</tr>
+<tr>
+<td><code>print(total)</code>을 <code>for</code> 블록의 맨 끝으로
+옮긴다</td>
+<td>합계가 세 번 나온다</td>
+<td>회차마다 출력한다</td>
+</tr>
+<tr>
+<td><code>steps &gt;= goal</code>을 <code>steps &gt; goal</code>로
+바꾼다</td>
+<td>달성한 날이 1</td>
+<td>목표와 똑같은 8000을 세지 않는다</td>
+</tr>
+</tbody>
+</table>
+<p>시작 값 <code>total = 0</code>을 아예 빠뜨리면 처음에는
+<code>NameError</code>가 납니다. 더할 대상이 아직 없기 때문입니다.
+그런데 앞에서 만든 <code>total</code>을 커널이 기억하고 있으면 오류 없이
+그 값에 이어서 더합니다. 다음 실습에서 이 문제를 직접 확인합니다.</p>
+<h3 id="실습-셀을-다시-실행하면-합계가-커집니다">실습: 셀을 다시
+실행하면 합계가 커집니다</h3>
+<p>1.3에서 커널이 변수를 기억한다는 것을 배웠습니다. 합계를 구할 때는 이
+성질 때문에 틀린 결과가 나올 수 있습니다.</p>
+<p><strong>1. 시작 값과 반복문을 두 셀로 나눠 실행합니다.</strong></p>
+<div class="sourceCode" id="cb52"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>week_total <span class="op">=</span> <span class="dv">0</span></span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]:</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>    week_total <span class="op">+=</span> steps</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week_total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>24,700보</code></pre>
+<p><strong>2. 둘째 셀만 한 번 더 실행합니다.</strong></p>
+<pre class="text"><code>49,400보</code></pre>
+<p>코드는 그대로인데 합계가 두 배가 되었습니다.
+<code>week_total</code>이 24,700인 채로 반복문을 다시 실행했기
+때문입니다. 실행할 때마다 24,700씩 커집니다.</p>
+<p><strong>3. 두 셀을 지우고, 시작 값과 반복문을 한 셀에
+적습니다.</strong> 이 셀은 여러 번 실행해도 결과가 같습니다. 세 번
+실행해 확인하세요.</p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>week_total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>]:</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>    week_total <span class="op">+=</span> steps</span>
+<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week_total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>24,700보</code></pre>
+<blockquote>
+<p><strong>기억할 습관</strong>: 합계 변수와 횟수 변수의 시작 값은
+반복문과 <strong>같은 셀</strong>에 둡니다. 그래도 결과가 이상하면
+1.3에서 배운 대로 커널을 다시 시작하고 모두 실행합니다.</p>
+</blockquote>
+<h3 id="range-정해진-횟수만큼-반복하기"><code>range</code>: 정해진
+횟수만큼 반복하기</h3>
+<p><code>range()</code>는 차례로 이어지는 정수를 만들어 줍니다. 목록을
+직접 적지 않아도 됩니다.</p>
+<div class="sourceCode" id="cb58"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code></pre></div>
+<pre class="text"><code>0
+1
+2
+3
+4</code></pre>
+<p>0부터 시작해 다섯 번 반복합니다. <strong>끝 값 5는 들어가지
+않습니다.</strong></p>
+<table>
+<thead>
+<tr>
+<th>적는 법</th>
+<th>뜻</th>
+<th>꺼내는 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range(5)</code></td>
+<td>0부터 5 앞까지</td>
+<td>0, 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td><code>range(1, 8)</code></td>
+<td>1부터 8 앞까지</td>
+<td>1, 2, 3, 4, 5, 6, 7</td>
+</tr>
+<tr>
+<td><code>range(0, 10, 3)</code></td>
+<td>0부터 10 앞까지 3씩 건너뛰며</td>
+<td>0, 3, 6, 9</td>
+</tr>
+</tbody>
+</table>
+<p>매주 15,000원을 모을 때 4주 동안의 금액을 출력합니다. &quot;1주&quot;부터
+&quot;4주&quot;까지 필요하므로 끝 값은 5로 적습니다.</p>
+<div class="sourceCode" id="cb60"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> week <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">5</span>):</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주: </span><span class="sc">{</span><span class="dv">15000</span> <span class="op">*</span> week<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>1주: 15,000원
+2주: 30,000원
+3주: 45,000원
+4주: 60,000원</code></pre>
+<p><code>range(1, 4)</code>로 적으면 오류 없이 3주까지만 나옵니다. 첫
+줄과 마지막 줄을 눈으로 확인하는 습관을 들이세요.</p>
+<p><code>range()</code>에는 정수만 넣을 수 있습니다.
+<code>range(10 / 2)</code>처럼 <code>/</code>로 나눈 값을 넣으면
+<code>float</code>이라서 <code>TypeError</code>가 납니다. 이럴 때는
+<code>//</code>를 씁니다.</p>
+<blockquote>
+<p><strong>해 보기 (5분)</strong>: <code>range</code>의 숫자만 바꿔 2주,
+4주, 6주, 8주의 금액을 출력해 보세요. 답은
+<code>range(2, 9, 2)</code>입니다. 끝 값은 9나 10 모두 됩니다. 8로
+적으면 왜 안 될까요?</p>
+</blockquote>
+<h3 id="while-조건이-참인-동안-반복하기"><code>while</code>: 조건이 참인
+동안 반복하기</h3>
+<p>매주 15,000원을 모아 100,000원이 되려면 몇 주가 걸릴까요? 몇 번
+반복할지 미리 알 수 없습니다. 이럴 때는 조건이 참인 동안 반복하는
+<code>while</code>을 씁니다.</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> saved <span class="op">&lt;</span> <span class="dv">100000</span>:</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>    saved <span class="op">+=</span> <span class="dv">15000</span></span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주: </span><span class="sc">{</span>saved<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주가 걸립니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>1주: 15,000원
+2주: 30,000원
+3주: 45,000원
+4주: 60,000원
+5주: 75,000원
+6주: 90,000원
+7주: 105,000원
+7주가 걸립니다.</code></pre>
+<p><code>while</code>은 회차를 시작할 때마다 조건을 확인합니다. 참이면
+블록 전체를 실행하고 다시 조건으로 돌아갑니다. 7주째에
+<code>saved</code>가 105,000원이 되었고, 다음 확인에서 조건이 거짓이
+되어 끝났습니다. 처음부터 조건이 거짓이면 블록을 한 번도 실행하지
+않습니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>for</code></th>
+<th><code>while</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>알맞은 때</td>
+<td>꺼낼 값이나 반복 횟수가 정해져 있을 때</td>
+<td>언제 끝날지 조건으로만 알 때</td>
+</tr>
+<tr>
+<td>예</td>
+<td>7일 치 기록을 더한다</td>
+<td>목표 금액이 될 때까지 모은다</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>해 보기 (3분)</strong>: <code>saved &lt; 100000</code>을
+<code>saved &lt; 105000</code>과 <code>saved &lt;= 105000</code>으로
+바꿔 가며 몇 주가 나오는지 예상하고 확인해 보세요. 각각 7주와
+8주입니다.</p>
+</blockquote>
+<h3 id="실습-끝나지-않는-반복-멈추기">실습: 끝나지 않는 반복 멈추기</h3>
+<p><code>while</code>의 블록에서는 조건에 쓰는 변수를 바꿔야 합니다.
+바꾸지 않으면 조건이 계속 참이어서 반복이 끝나지 않습니다. 누구나 만나는
+실수이므로 멈추는 방법을 미리 연습합니다.</p>
+<p><strong>1. 새 셀에서 다음 코드를 실행합니다.</strong> 앞 예제에서
+<code>saved</code>에 더하는 줄을 빠뜨린 코드입니다.</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> saved <span class="op">&lt;</span> <span class="dv">100000</span>:</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;끝&quot;</span>)</span></code></pre></div>
+<p>기다려도 <code>끝</code>이 나오지 않습니다. <code>saved</code>가 계속
+0이기 때문입니다.</p>
+<p><strong>2. 다음 순서로 멈춥니다.</strong> 버튼의 이름과 자리는 VS
+Code 버전과 언어 설정에 따라 다를 수 있습니다.</p>
+<ol type="1">
+<li>셀 왼쪽, 실행 버튼이 있던 자리의 멈춤 버튼(<strong>Stop Cell
+Execution</strong>)을 누릅니다. 위쪽 도구 모음에
+<strong>Interrupt</strong>가 보이면 그 버튼을 눌러도 됩니다.</li>
+<li>10초쯤 기다립니다.</li>
+<li>그래도 멈추지 않으면 도구 모음의 <strong>Restart</strong>로 커널을
+다시 시작합니다. 다시 시작할지 묻는 창이 먼저 나올 수도 있습니다.</li>
+</ol>
+<p>멈추면 다음 오류가 나옵니다.</p>
+<pre class="text"><code>KeyboardInterrupt:</code></pre>
+<p>고장이 아니라 사용자가 실행을 멈췄다는 표시입니다. 멈춤 버튼으로
+멈췄다면 변수는 남아 있습니다. <strong>Restart</strong>를 눌렀다면
+변수가 모두 사라지므로 필요한 셀을 위에서부터 다시 실행해야 합니다.</p>
+<p><strong>3. 고칩니다.</strong> <code>week += 1</code> 아래에 같은
+들여쓰기로 <code>saved += 15000</code>을 넣고 다시 실행합니다.
+<code>끝</code>이 나오면 됩니다. 고치지 않으려면 셀을 지우세요. 남겨
+두면 <strong>Run All</strong>이 이 셀에서 끝나지 않습니다.</p>
+<p><code>.py</code> 파일을 명령 창에서 실행하다가 끝나지 않으면
+<code>Ctrl+C</code>를 누릅니다. Mac에서도 <code>Ctrl</code>을
+씁니다.</p>
+<h3 id="break-반복을-바로-끝내기"><code>break</code>: 반복을 바로
+끝내기</h3>
+<p><code>break</code>를 만나면 남은 회차가 있어도 반복문을 끝냅니다.
+지출을 차례로 더하다가 예산을 넘는 순간 멈춰 봅니다.</p>
+<div class="sourceCode" id="cb66"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">30000</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> amount <span class="kw">in</span> [<span class="dv">12000</span>, <span class="dv">4500</span>, <span class="dv">1500</span>, <span class="dv">15000</span>, <span class="dv">8000</span>]:</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> amount</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>amount<span class="sc">:,}</span><span class="ss">원을 더해 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> total <span class="op">&gt;</span> budget:</span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&quot;예산을 넘어 멈춥니다.&quot;</span>)</span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb66-9"><a href="#cb66-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;반복문 다음 줄입니다.&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>12,000원을 더해 12,000원
+4,500원을 더해 16,500원
+1,500원을 더해 18,000원
+15,000원을 더해 33,000원
+예산을 넘어 멈춥니다.
+반복문 다음 줄입니다.</code></pre>
+<p>마지막 값 8000은 꺼내지 않았습니다. <code>break</code>가 끝내는 것은
+<strong>반복문</strong>이지 프로그램 전체가 아닙니다. 그래서 반복문 다음
+줄은 실행됩니다.</p>
+<p><code>while True:</code>는 조건이 항상 참이므로 스스로 끝나지
+않습니다. 블록 안에 <code>break</code>를 넣어 끝낼 곳을 정합니다. 저금
+예제를 다른 모양으로 적어 봅니다.</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>    saved <span class="op">+=</span> <span class="dv">15000</span></span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> saved <span class="op">&gt;=</span> <span class="dv">100000</span>:</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주, </span><span class="sc">{</span>saved<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>7주, 105,000원</code></pre>
+<p>끝낼 조건을 블록 가운데에 두고 싶을 때 쓰는 모양입니다.
+<code>break</code>가 없거나 조건이 참이 되지 않으면 끝나지 않으므로,
+실행하기 전에 한 번 더 살펴보세요.</p>
+<h3 id="continue-이번-회차만-건너뛰기"><code>continue</code>: 이번
+회차만 건너뛰기</h3>
+<p><code>continue</code>를 만나면 블록의 남은 줄을 건너뛰고 <strong>다음
+회차</strong>로 갑니다. 기록이 없는 날을 빼고 합계를 구해 봅니다.
+여기서는 기록이 없는 날을 <code>-1</code>로 적기로 약속합니다. 걸음 수는
+0보다 작을 수 없으므로 실제 기록과 섞이지 않습니다.</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> [<span class="dv">8200</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">6100</span>]:</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> steps</span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일 합계 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>2일 합계 14,300보</code></pre>
+<p>2회차에서는 <code>total += steps</code>와 <code>days += 1</code>을
+실행하지 않았습니다. 이름만 보면 &quot;계속 실행하라&quot;로 읽히지만, 실제로는
+이번 회차의 남은 일을 건너뜁니다.</p>
+<p>위 셀의 <code>continue</code>를 <code>break</code>로 바꾸면 결과가
+어떻게 될까요? 예상한 뒤 실행해 보세요.</p>
+<pre class="text"><code>1일 합계 8,200보</code></pre>
+<p>2회차에서 반복문이 끝나 6100을 꺼내지 않았습니다. 확인했으면
+<code>continue</code>로 되돌립니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>하는 일</th>
+<th>다음에 실행되는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>break</code></td>
+<td>반복문을 끝낸다</td>
+<td>반복문 다음 줄</td>
+</tr>
+<tr>
+<td><code>continue</code></td>
+<td>이번 회차의 남은 줄을 건너뛴다</td>
+<td>다음 회차</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>주의</strong>: <code>while</code>에서는 조건에 쓰는 변수를
+바꾸는 줄보다 앞에 <code>continue</code>를 두지 마세요. 그 줄까지
+건너뛰어 반복이 끝나지 않을 수 있습니다.</p>
+</blockquote>
+<h3 id="실습-점심값이-예산을-넘는-날-찾기">실습: 점심값이 예산을 넘는 날
+찾기</h3>
+<p>점심값을 하루씩 더하다가 예산 40,000원을 넘는 날에 멈추는 코드를
+만듭니다. 값은 9000, -1, 8500, 12000, 9500, 11000, 7000이고,
+<code>-1</code>은 기록이 없는 날입니다.</p>
+<p><strong>1. 추적표를 먼저 채웁니다.</strong> 마지막 행이 며칠째일지
+예상해 보세요.</p>
+<table>
+<thead>
+<tr>
+<th><code>day</code></th>
+<th><code>lunch</code></th>
+<th>할 일</th>
+<th><code>total</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>9000</td>
+<td>더한다</td>
+<td>9000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-1</td>
+<td>건너뛴다</td>
+<td>9000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8500</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>12000</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>...</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. 코드를 작성합니다.</strong> 직접 적어 본 뒤 완성 코드와
+비교하세요. 기록이 없는 날도 날짜는 지나가므로 <code>day += 1</code>은
+<code>continue</code>보다 앞에 둡니다.</p>
+<div class="sourceCode" id="cb73"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>budget <span class="op">=</span> <span class="dv">40000</span></span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>day <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb73-4"><a href="#cb73-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lunch <span class="kw">in</span> [<span class="dv">9000</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">8500</span>, <span class="dv">12000</span>, <span class="dv">9500</span>, <span class="dv">11000</span>, <span class="dv">7000</span>]:</span>
+<span id="cb73-5"><a href="#cb73-5" aria-hidden="true" tabindex="-1"></a>    day <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb73-6"><a href="#cb73-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> lunch <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb73-7"><a href="#cb73-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">일째: 기록 없음&quot;</span>)</span>
+<span id="cb73-8"><a href="#cb73-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb73-9"><a href="#cb73-9" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> lunch</span>
+<span id="cb73-10"><a href="#cb73-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">일째: 합계 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">원&quot;</span>)</span>
+<span id="cb73-11"><a href="#cb73-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> total <span class="op">&gt;</span> budget:</span>
+<span id="cb73-12"><a href="#cb73-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">일째에 예산을 넘었습니다.&quot;</span>)</span>
+<span id="cb73-13"><a href="#cb73-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span></code></pre></div>
+<pre class="text"><code>1일째: 합계 9,000원
+2일째: 기록 없음
+3일째: 합계 17,500원
+4일째: 합계 29,500원
+5일째: 합계 39,000원
+6일째: 합계 50,000원
+6일째에 예산을 넘었습니다.</code></pre>
+<p><strong>3. 추적표와 비교합니다.</strong> 7일째의 7000은 꺼내지
+않았습니다.</p>
+<p><strong>4. 바꿔 봅니다.</strong> 하나씩 고쳐 실행하고 되돌려
+놓으세요.</p>
+<table>
+<thead>
+<tr>
+<th>고칠 내용</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>budget</code>을 <code>39000</code>으로 바꾼다</td>
+<td>똑같이 6일째에 멈춘다. 5일째의 합계는 예산과 같을 뿐 넘지
+않았다</td>
+</tr>
+<tr>
+<td><code>budget</code>을 <code>100000</code>으로 바꾼다</td>
+<td>멈추지 않고 7일째까지 더해 합계가 57,000원이 된다</td>
+</tr>
+<tr>
+<td><code>day += 1</code>을 <code>continue</code>가 있는 <code>if</code>
+블록 아래로 옮긴다</td>
+<td>기록 없는 날에 날짜가 늘지 않아 &quot;1일째: 기록 없음&quot;이 나오고, 뒤의
+날짜도 하루씩 밀린다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="반복문에서-자주-만나는-문제">반복문에서 자주 만나는 문제</h3>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SyntaxError: expected &#39;:&#39;</code></td>
+<td><code>for</code>나 <code>while</code> 줄 끝에 콜론이 있는지</td>
+</tr>
+<tr>
+<td><code>IndentationError: expected an indented block after &#39;for&#39; statement on line 1</code></td>
+<td><code>for</code> 아래의 줄을 들여썼는지</td>
+</tr>
+<tr>
+<td><code>TypeError: &#39;int&#39; object is not iterable</code></td>
+<td><code>for i in 7:</code>처럼 숫자만 적지 않았는지.
+<code>range(7)</code>로 고친다</td>
+</tr>
+<tr>
+<td><code>SyntaxError: &#39;break&#39; outside loop</code></td>
+<td><code>break</code>가 반복문의 블록 안에 있는지</td>
+</tr>
+<tr>
+<td>셀이 끝나지 않는다</td>
+<td><code>while</code> 조건에 쓰는 변수를 블록에서 바꾸는지</td>
+</tr>
+<tr>
+<td>합계가 마지막 값과 같다</td>
+<td>시작 값을 블록 안에 두지 않았는지, 더하는 줄이 블록 밖에 있지
+않은지</td>
+</tr>
+<tr>
+<td>실행할 때마다 합계가 커진다</td>
+<td>시작 값이 반복문과 같은 셀에 있는지</td>
+</tr>
+</tbody>
+</table>
+<h2 id="23-일주일-걸음-수와-스크린-타임-분석하기-합계-평균-달성한-날-글자-막대그래프-실습">2.3
+일주일 걸음 수와 스크린 타임 분석하기: 합계, 평균, 달성한 날, 글자
+막대그래프 [실습]</h2>
+<p>지금까지 배운 것을 모아 일주일 기록을 분석합니다. 다음은 가상 인물의
+2026년 11월 2일(월)부터 8일(일)까지의 기록입니다. 스크린 타임은 휴대전화
+화면을 본 시간입니다.</p>
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>2일(월)</th>
+<th>3일(화)</th>
+<th>4일(수)</th>
+<th>5일(목)</th>
+<th>6일(금)</th>
+<th>7일(토)</th>
+<th>8일(일)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>걸음 수(보)</td>
+<td>8200</td>
+<td>10400</td>
+<td>6100</td>
+<td>12000</td>
+<td>8000</td>
+<td>4300</td>
+<td>9500</td>
+</tr>
+<tr>
+<td>스크린 타임(분)</td>
+<td>150</td>
+<td>200</td>
+<td>210</td>
+<td>120</td>
+<td>240</td>
+<td>320</td>
+<td>270</td>
+</tr>
+</tbody>
+</table>
+<p>이 인물의 목표는 하루 걸음 수 8,000보 <strong>이상</strong>, 스크린
+타임 200분 <strong>이하</strong>입니다. 스스로 정한 목표이며 건강 기준이
+아닙니다.</p>
+<p>답하려는 질문은 네 가지입니다.</p>
+<ol type="1">
+<li>일주일 합계는 얼마인가?</li>
+<li>하루 평균은 얼마인가?</li>
+<li>목표를 달성한 날은 며칠인가?</li>
+<li>날마다 얼마나 다른가?</li>
+</ol>
+<p>한 번에 완성하지 않고 한 가지씩 더해 갑니다. 단계마다 새 셀을 만들고,
+실행하기 전에 결과를 어림해 보세요.</p>
+<h3 id="실습-1단계-하루씩-출력하기">실습 1단계: 하루씩 출력하기</h3>
+<p>값 목록에는 날짜가 없습니다. 횟수 변수 <code>day</code>를 1씩 늘려
+&quot;1일째&quot;를 붙입니다. 1일째는 11월 2일 월요일입니다.</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>step_records <span class="op">=</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>, <span class="dv">12000</span>, <span class="dv">8000</span>, <span class="dv">4300</span>, <span class="dv">9500</span>]</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>day <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>    day <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">일째 </span><span class="sc">{</span>steps<span class="sc">:&gt;6,}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>1일째  8,200보
+2일째 10,400보
+3일째  6,100보
+4일째 12,000보
+5일째  8,000보
+6일째  4,300보
+7일째  9,500보</code></pre>
+<p>7줄이 나왔는지, 첫 값과 마지막 값이 표와 같은지 확인합니다. 값을 잘못
+옮겨 적으면 뒤의 결과가 모두 달라집니다.</p>
+<h3 id="실습-2단계-합계와-평균-구하기">실습 2단계: 합계와 평균
+구하기</h3>
+<p>평균은 합계를 날수로 나눈 값입니다. 하루에 8,000보쯤이라고 보면
+합계는 56,000보 안팎일 것입니다. 앞 셀의 <code>step_records</code>를
+이어서 씁니다.</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb77-2"><a href="#cb77-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb77-3"><a href="#cb77-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> steps</span>
+<span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>average <span class="op">=</span> total <span class="op">/</span> days</span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;합계 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;평균 </span><span class="sc">{</span>average<span class="sc">:,.1f}</span><span class="ss">보&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>합계 58,500보
+평균 8,357.1보</code></pre>
+<p>어림한 값과 크게 다르지 않습니다. <code>average</code>를 구하는 줄은
+<strong>블록 밖</strong>에 있습니다. 모두 더한 뒤에 한 번만 나누면 되기
+때문입니다.</p>
+<p>날수를 <code>7</code>이라고 직접 적지 않고 세었습니다. 그래서 기록이
+늘어나도 반복문과 계산을 고치지 않아도 됩니다.</p>
+<blockquote>
+<p><strong>조심할 점</strong>: <code>total = 0</code>과
+<code>days = 0</code>을 다른 셀에 두고 반복문 셀을 두 번 실행하면 합계는
+117,000보, 날수는 14일이 됩니다. 그런데 평균은 117,000 ÷ 14이므로
+<strong>그대로 8,357.1보</strong>입니다. 평균만 보면 틀린 것을 알 수
+없습니다. 시작 값을 같은 셀에 두고, 합계와 날수도 함께 확인하세요.</p>
+</blockquote>
+<h3 id="실습-3단계-목표를-달성한-날-세기">실습 3단계: 목표를 달성한 날
+세기</h3>
+<p>목표는 8,000보 <strong>이상</strong>입니다. 표에서 먼저 손으로 세어
+본 뒤 실행하세요.</p>
+<div class="sourceCode" id="cb79"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>goal_steps <span class="op">=</span> <span class="dv">8000</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>goal_days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">&gt;=</span> goal_steps:</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>        goal_days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb79-6"><a href="#cb79-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;달성한 날 </span><span class="sc">{</span>goal_days<span class="sc">}</span><span class="ss">일&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>달성한 날 5일</code></pre>
+<p><code>&gt;=</code>를 <code>&gt;</code>로 바꿔 실행하면 4일이 됩니다.
+5일째의 기록이 목표와 똑같은 8,000보이기 때문입니다. &quot;이상&quot;에는 똑같은
+값이 들어가므로 <code>&gt;=</code>가 맞습니다. 확인했으면
+되돌립니다.</p>
+<h3 id="실습-4단계-글자-막대그래프-그리기">실습 4단계: 글자 막대그래프
+그리기</h3>
+<p>숫자만으로는 날마다 얼마나 다른지 한눈에 보이지 않습니다. 1.4에서
+배운 문자열 반복으로 1,000보마다 <code>■</code>를 하나씩 그립니다.
+목표를 달성한 날에는 <code>O</code>, 아닌 날에는 <code>-</code>를
+붙입니다.</p>
+<div class="sourceCode" id="cb81"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>day <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb81-3"><a href="#cb81-3" aria-hidden="true" tabindex="-1"></a>    day <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb81-4"><a href="#cb81-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">&gt;=</span> goal_steps:</span>
+<span id="cb81-5"><a href="#cb81-5" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> <span class="st">&quot;O&quot;</span></span>
+<span id="cb81-6"><a href="#cb81-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb81-7"><a href="#cb81-7" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> <span class="st">&quot;-&quot;</span></span>
+<span id="cb81-8"><a href="#cb81-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>day<span class="sc">}</span><span class="ss">일째 </span><span class="sc">{</span>steps<span class="sc">:&gt;6,}</span><span class="ss">보 </span><span class="sc">{</span>mark<span class="sc">}</span><span class="ss">&quot;</span>, <span class="st">&quot;■&quot;</span> <span class="op">*</span> (steps <span class="op">//</span> <span class="dv">1000</span>))</span></code></pre></div>
+<pre class="text"><code>1일째  8,200보 O ■■■■■■■■
+2일째 10,400보 O ■■■■■■■■■■
+3일째  6,100보 - ■■■■■■
+4일째 12,000보 O ■■■■■■■■■■■■
+5일째  8,000보 O ■■■■■■■■
+6일째  4,300보 - ■■■■
+7일째  9,500보 O ■■■■■■■■■</code></pre>
+<p><code>if</code>와 <code>else</code>는 <code>mark</code>에 넣을 글자만
+정합니다. <code>print()</code>는 두 블록 밖, <code>for</code> 블록 안에
+있으므로 날마다 한 번씩 실행됩니다.</p>
+<p>막대는 줄의 맨 끝에 두었습니다. 길이가 날마다 다르므로 앞이나
+가운데에 두면 뒤의 글자가 어긋납니다.</p>
+<p><code>//</code>는 나머지를 버립니다. 그래서 8,200보와 8,000보의
+막대는 길이가 같습니다. 막대로는 전체 모양을 보고, 정확한 값은 숫자로
+확인합니다.</p>
+<h3 id="실습-5단계-걸음-수-분석-완성하기">실습 5단계: 걸음 수 분석
+완성하기</h3>
+<p>지금까지의 셀을 하나로 합칩니다. 반복문도 하나면 됩니다. 앞 셀을 보지
+않고 먼저 적어 본 뒤 비교하세요.</p>
+<div class="sourceCode" id="cb83"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>step_records <span class="op">=</span> [<span class="dv">8200</span>, <span class="dv">10400</span>, <span class="dv">6100</span>, <span class="dv">12000</span>, <span class="dv">8000</span>, <span class="dv">4300</span>, <span class="dv">9500</span>]</span>
+<span id="cb83-2"><a href="#cb83-2" aria-hidden="true" tabindex="-1"></a>goal_steps <span class="op">=</span> <span class="dv">8000</span></span>
+<span id="cb83-3"><a href="#cb83-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-4"><a href="#cb83-4" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb83-5"><a href="#cb83-5" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb83-6"><a href="#cb83-6" aria-hidden="true" tabindex="-1"></a>goal_days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb83-7"><a href="#cb83-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;[걸음 수]&quot;</span>)</span>
+<span id="cb83-8"><a href="#cb83-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> steps <span class="kw">in</span> step_records:</span>
+<span id="cb83-9"><a href="#cb83-9" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> steps</span>
+<span id="cb83-10"><a href="#cb83-10" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb83-11"><a href="#cb83-11" aria-hidden="true" tabindex="-1"></a>    mark <span class="op">=</span> <span class="st">&quot;-&quot;</span></span>
+<span id="cb83-12"><a href="#cb83-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> steps <span class="op">&gt;=</span> goal_steps:</span>
+<span id="cb83-13"><a href="#cb83-13" aria-hidden="true" tabindex="-1"></a>        goal_days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb83-14"><a href="#cb83-14" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> <span class="st">&quot;O&quot;</span></span>
+<span id="cb83-15"><a href="#cb83-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일째 </span><span class="sc">{</span>steps<span class="sc">:&gt;6,}</span><span class="ss">보 </span><span class="sc">{</span>mark<span class="sc">}</span><span class="ss">&quot;</span>, <span class="st">&quot;■&quot;</span> <span class="op">*</span> (steps <span class="op">//</span> <span class="dv">1000</span>))</span>
+<span id="cb83-16"><a href="#cb83-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb83-17"><a href="#cb83-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">24</span>)</span>
+<span id="cb83-18"><a href="#cb83-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;합계 </span><span class="sc">{</span>total<span class="sc">:,}</span><span class="ss">보&quot;</span>)</span>
+<span id="cb83-19"><a href="#cb83-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;평균 </span><span class="sc">{</span>total <span class="op">/</span> days<span class="sc">:,.1f}</span><span class="ss">보&quot;</span>)</span>
+<span id="cb83-20"><a href="#cb83-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;달성 </span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일 가운데 </span><span class="sc">{</span>goal_days<span class="sc">}</span><span class="ss">일&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>[걸음 수]
+1일째  8,200보 O ■■■■■■■■
+2일째 10,400보 O ■■■■■■■■■■
+3일째  6,100보 - ■■■■■■
+4일째 12,000보 O ■■■■■■■■■■■■
+5일째  8,000보 O ■■■■■■■■
+6일째  4,300보 - ■■■■
+7일째  9,500보 O ■■■■■■■■■
+------------------------
+합계 58,500보
+평균 8,357.1보
+달성 7일 가운데 5일</code></pre>
+<p>횟수 변수 <code>days</code>는 날수를 세는 일과 &quot;1일째&quot;를 붙이는 일을
+함께 합니다. <code>mark</code>에는 먼저 <code>&quot;-&quot;</code>를 넣고,
+달성했을 때만 <code>&quot;O&quot;</code>로 바꿉니다. 4단계의 <code>if</code>와
+<code>else</code>를 줄인 모양입니다.</p>
+<p>셀을 한 번 더 실행해 보세요. 시작 값이 같은 셀에 있으므로 결과가
+그대로여야 합니다.</p>
+<h3 id="실습-6단계-스크린-타임에-옮기기">실습 6단계: 스크린 타임에
+옮기기</h3>
+<p>같은 방법으로 스크린 타임을 분석합니다. 코드를 복사하기 전에 무엇을
+바꿔야 할지 먼저 찾습니다.</p>
+<table>
+<thead>
+<tr>
+<th>바꿀 곳</th>
+<th>걸음 수</th>
+<th>스크린 타임</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>값 목록</td>
+<td><code>step_records</code></td>
+<td><code>screen_records</code></td>
+</tr>
+<tr>
+<td>목표</td>
+<td>8,000보 이상</td>
+<td>200분 이하</td>
+</tr>
+<tr>
+<td>비교 연산자</td>
+<td><code>&gt;=</code></td>
+<td>?</td>
+</tr>
+<tr>
+<td>막대 하나</td>
+<td>1,000보</td>
+<td>30분</td>
+</tr>
+<tr>
+<td>합계 표시</td>
+<td>보</td>
+<td>시간과 분</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>물음표에 들어갈 연산자를 정합니다.</li>
+<li>새 셀에 5단계 코드를 복사하고, 표를 보며 고칩니다.</li>
+<li>합계 1,510분을 시간과 분으로 바꿉니다. 1장에서 배운
+<code>//</code>와 <code>%</code>를 씁니다. 1시간은 60분입니다.</li>
+<li>실행하고 완성 코드와 비교합니다.</li>
+</ol>
+<div class="sourceCode" id="cb85"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>screen_records <span class="op">=</span> [<span class="dv">150</span>, <span class="dv">200</span>, <span class="dv">210</span>, <span class="dv">120</span>, <span class="dv">240</span>, <span class="dv">320</span>, <span class="dv">270</span>]</span>
+<span id="cb85-2"><a href="#cb85-2" aria-hidden="true" tabindex="-1"></a>goal_minutes <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb85-3"><a href="#cb85-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>goal_days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;[스크린 타임]&quot;</span>)</span>
+<span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> minutes <span class="kw">in</span> screen_records:</span>
+<span id="cb85-9"><a href="#cb85-9" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> minutes</span>
+<span id="cb85-10"><a href="#cb85-10" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb85-11"><a href="#cb85-11" aria-hidden="true" tabindex="-1"></a>    mark <span class="op">=</span> <span class="st">&quot;-&quot;</span></span>
+<span id="cb85-12"><a href="#cb85-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> minutes <span class="op">&lt;=</span> goal_minutes:</span>
+<span id="cb85-13"><a href="#cb85-13" aria-hidden="true" tabindex="-1"></a>        goal_days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb85-14"><a href="#cb85-14" aria-hidden="true" tabindex="-1"></a>        mark <span class="op">=</span> <span class="st">&quot;O&quot;</span></span>
+<span id="cb85-15"><a href="#cb85-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일째 </span><span class="sc">{</span>minutes<span class="sc">:&gt;3}</span><span class="ss">분 </span><span class="sc">{</span>mark<span class="sc">}</span><span class="ss">&quot;</span>, <span class="st">&quot;■&quot;</span> <span class="op">*</span> (minutes <span class="op">//</span> <span class="dv">30</span>))</span>
+<span id="cb85-16"><a href="#cb85-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb85-17"><a href="#cb85-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;-&quot;</span> <span class="op">*</span> <span class="dv">24</span>)</span>
+<span id="cb85-18"><a href="#cb85-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;합계 </span><span class="sc">{</span>total <span class="op">//</span> <span class="dv">60</span><span class="sc">}</span><span class="ss">시간 </span><span class="sc">{</span>total <span class="op">%</span> <span class="dv">60</span><span class="sc">}</span><span class="ss">분&quot;</span>)</span>
+<span id="cb85-19"><a href="#cb85-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;평균 </span><span class="sc">{</span>total <span class="op">/</span> days<span class="sc">:.1f}</span><span class="ss">분&quot;</span>)</span>
+<span id="cb85-20"><a href="#cb85-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;달성 </span><span class="sc">{</span>days<span class="sc">}</span><span class="ss">일 가운데 </span><span class="sc">{</span>goal_days<span class="sc">}</span><span class="ss">일&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>[스크린 타임]
+1일째 150분 O ■■■■■
+2일째 200분 O ■■■■■■
+3일째 210분 - ■■■■■■■
+4일째 120분 O ■■■■
+5일째 240분 - ■■■■■■■■
+6일째 320분 - ■■■■■■■■■■
+7일째 270분 - ■■■■■■■■■
+------------------------
+합계 25시간 10분
+평균 215.7분
+달성 7일 가운데 3일</code></pre>
+<p>달성한 날이 다르게 나왔다면 비교 연산자를 확인하세요.</p>
+<table>
+<thead>
+<tr>
+<th>쓴 조건</th>
+<th>달성한 날</th>
+<th>이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minutes &lt;= goal_minutes</code></td>
+<td>3일</td>
+<td>200분 이하를 셌다. 맞는 결과다</td>
+</tr>
+<tr>
+<td><code>minutes &lt; goal_minutes</code></td>
+<td>2일</td>
+<td>목표와 똑같은 2일째의 200분이 빠졌다</td>
+</tr>
+<tr>
+<td><code>minutes &gt;= goal_minutes</code></td>
+<td>5일</td>
+<td>걸음 수의 조건을 그대로 두어 200분 이상을 셌다</td>
+</tr>
+</tbody>
+</table>
+<p>세 경우 모두 오류는 나지 않습니다. &quot;이상인지 이하인지&quot;, &quot;똑같은 값을
+넣는지&quot;를 말로 먼저 정하고 코드로 옮기세요.</p>
+<h3 id="실습-7단계-결과-읽기">실습 7단계: 결과 읽기</h3>
+<p>두 결과를 나란히 보고 답해 보세요.</p>
+<ol type="1">
+<li>걸음 수가 가장 많은 날과 스크린 타임이 가장 짧은 날은 각각
+며칠째인가요?</li>
+<li>두 목표를 모두 달성한 날은 며칠인가요? <code>O</code> 표시를
+비교하면 됩니다.</li>
+<li>이 기록만 보고 &quot;많이 걸으면 스크린 타임이 줄어든다&quot;고 말할 수
+있을까요?</li>
+</ol>
+<details>
+<summary>답 확인하기</summary>
+
+<ol type="1">
+<li>둘 다 4일째(11월 5일 목요일)입니다. 12,000보와 120분입니다.</li>
+<li>1일째, 2일째, 4일째로 3일입니다.</li>
+<li>말할 수 없습니다. 한 사람의 7일 치 가상 기록이고, 한쪽이 다른 쪽의
+원인인지는 이 값만으로 알 수 없습니다. &quot;4일째에는 걸음 수가 가장 많고
+스크린 타임이 가장 짧았다&quot;처럼 기록에서 확인되는 것만 말합니다.</li>
+</ol>
+</details>
+
+<p><strong>마무리</strong>: 도구 모음의 <strong>Restart</strong>를
+누르고, 이어서 <strong>Run All</strong>을 누릅니다. 중간에 멈추면 일부러
+오류를 낸 셀이나 끝나지 않는 셀이 남아 있는지 확인합니다.
+<code>input()</code>이 있는 셀에서는 창 위쪽에 값을 입력합니다. 끝까지
+실행되면 <code>Ctrl+S</code>(Mac은 <code>Cmd+S</code>)로 저장합니다.</p>
+<h2 id="요약">요약</h2>
+<ul>
+<li>비교 연산자의 결과는 <code>True</code> 또는 <code>False</code>이고,
+자료형은 <code>bool</code>입니다. 같은지 비교할 때는 <code>==</code>를
+씁니다.</li>
+<li><code>if</code>, <code>elif</code>, <code>else</code>는 위에서부터
+조건을 확인해 처음으로 참이 된 블록 하나만 실행합니다. 조건의 순서가
+결과를 바꿀 수 있습니다.</li>
+<li>블록은 콜론 아래에 공백 4칸을 들여써서 만듭니다. 들여쓰기가 다르면
+코드의 뜻이 달라집니다.</li>
+<li><code>for</code>는 값 목록이나 <code>range()</code>에서 하나씩
+꺼내며 반복합니다. <code>range(1, 8)</code>은 1부터 7까지이고, 끝 값은
+들어가지 않습니다.</li>
+<li><code>while</code>은 조건이 참인 동안 반복합니다. 블록에서 조건에
+쓰는 변수를 바꿔야 끝납니다.</li>
+<li><code>break</code>는 반복문을 끝내고, <code>continue</code>는 다음
+회차로 넘어갑니다.</li>
+<li>합계 변수와 횟수 변수는 반복문 앞에서 0으로 시작하고, 반복문과 같은
+셀에 둡니다.</li>
+<li>조건은 기준보다 작은 값, 똑같은 값, 큰 값으로 시험하고, 결과가
+이상하면 추적표로 따라갑니다.</li>
+</ul>
+<h2 id="확인-문제">확인 문제</h2>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li><code>if</code>를 쓰면 <code>else</code>도 반드시 써야 한다.</li>
+<li><code>for day in range(1, 7):</code>의 블록은 7번 실행된다.</li>
+<li>반복문에서 <code>break</code>를 만나면 셀의 나머지 코드도 모두
+실행하지 않는다.</li>
+</ol>
+<p><strong>문제 2.</strong> 스크린 타임이 240분 이상이면 &quot;4시간 이상&quot;,
+120분 이상 240분 미만이면 &quot;2시간 이상 4시간 미만&quot;, 나머지는 &quot;2시간
+미만&quot;을 출력하려고 합니다. 아래 코드의 출력을 예상하고, 잘못된 곳을
+고치세요. 고친 뒤 어떤 값으로 시험하면 좋을지도 적어 보세요.</p>
+<div class="sourceCode" id="cb87"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>minutes <span class="op">=</span> <span class="dv">320</span></span>
+<span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> minutes <span class="op">&gt;=</span> <span class="dv">120</span>:</span>
+<span id="cb87-4"><a href="#cb87-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 이상 4시간 미만&quot;</span>)</span>
+<span id="cb87-5"><a href="#cb87-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> minutes <span class="op">&gt;=</span> <span class="dv">240</span>:</span>
+<span id="cb87-6"><a href="#cb87-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;4시간 이상&quot;</span>)</span>
+<span id="cb87-7"><a href="#cb87-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb87-8"><a href="#cb87-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&quot;2시간 미만&quot;</span>)</span></code></pre></div>
+<p><strong>문제 3.</strong> 아래 코드를 실행하지 않고 추적표를 채운 뒤,
+출력을 적어 보세요. <code>-1</code>은 기록이 없는 날입니다.</p>
+<div class="sourceCode" id="cb88"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a>days <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> minutes <span class="kw">in</span> [<span class="dv">150</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">210</span>, <span class="dv">120</span>]:</span>
+<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> minutes <span class="op">==</span> <span class="op">-</span><span class="dv">1</span>:</span>
+<span id="cb88-5"><a href="#cb88-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb88-6"><a href="#cb88-6" aria-hidden="true" tabindex="-1"></a>    total <span class="op">+=</span> minutes</span>
+<span id="cb88-7"><a href="#cb88-7" aria-hidden="true" tabindex="-1"></a>    days <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb88-8"><a href="#cb88-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(total, days, total <span class="op">/</span> days)</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>회차</th>
+<th><code>minutes</code></th>
+<th><code>minutes == -1</code></th>
+<th><code>total</code></th>
+<th><code>days</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시작 전</td>
+<td>-</td>
+<td>-</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>문제 4.</strong> 매주 20,000원씩 모아 90,000원 이상이 되는 데
+몇 주가 걸리는지 구하려고 합니다. 아래 셀을 실행했더니 끝나지
+않았습니다. (1) 어떻게 멈출까요? (2) 이유는 무엇이고 어떻게
+고칠까요?</p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>saved <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> saved <span class="op">&lt;</span> <span class="dv">90000</span>:</span>
+<span id="cb89-4"><a href="#cb89-4" aria-hidden="true" tabindex="-1"></a>    week <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb89-5"><a href="#cb89-5" aria-hidden="true" tabindex="-1"></a>saved <span class="op">+=</span> <span class="dv">20000</span></span>
+<span id="cb89-6"><a href="#cb89-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>week<span class="sc">}</span><span class="ss">주&quot;</span>)</span></code></pre></div>
+<p><strong>문제 5.</strong> 노트북에 셀이 두 개 있습니다.</p>
+<ul>
+<li>㉮ <code>total = 0</code>과 <code>days = 0</code></li>
+<li>㉯ 스크린 타임 7일 치를 더해 <code>total</code>, <code>days</code>,
+<code>total / days</code>를 출력하는 반복문(평균은 소수점 아래 한
+자리까지 출력)</li>
+</ul>
+<p>㉮와 ㉯를 차례로 실행했더니 합계 1510, 날수 7, 평균 215.7이
+나왔습니다. ㉯만 한 번 더 실행하면 세 값은 각각 어떻게 될까요? 이 문제를
+막으려면 셀을 어떻게 고쳐야 할까요?</p>
+<h2 id="선택-심화-과제-최고-기록과-연속-달성">선택 심화 과제: 최고
+기록과 연속 달성</h2>
+<p>실습을 먼저 마쳤다면 도전해 보세요. 뒤 장은 이 과제를 했다고 전제하지
+않습니다.</p>
+<p><strong>문제.</strong> 2.3의 걸음 수 기록으로 다음 두 가지를 구하는
+코드를 작성하세요. 반복문은 하나만 씁니다.</p>
+<ul>
+<li>걸음 수가 가장 많은 날이 며칠째이고 몇 보인지</li>
+<li>목표 8,000보 이상을 며칠까지 연속으로 달성했는지</li>
+</ul>
+<p><strong>힌트</strong></p>
+<ul>
+<li>지금까지 본 값 가운데 가장 큰 값을 넣을 변수를 0으로 시작합니다. 더
+큰 값이 나오면 그 값으로 바꾸고, 며칠째인지도 함께 적어 둡니다.</li>
+<li>연속 횟수는 변수 두 개로 셉니다. 하나는 &quot;지금 이어지는 횟수&quot;, 다른
+하나는 &quot;가장 길었던 횟수&quot;입니다.</li>
+<li>달성하지 못한 날에는 &quot;지금 이어지는 횟수&quot;만 0으로 되돌립니다.</li>
+<li>먼저 추적표를 그려 보세요.</li>
+</ul>
+<p><strong>예상 출력</strong></p>
+<pre class="text"><code>최고 기록: 4일째 12,000보
+가장 긴 연속 달성: 2일</code></pre>
+<p>목표를 6,000보로 바꾸면 연속 달성은 5일이 됩니다. 결과가 맞는지 표를
+보고 확인하세요.</p>
+<p>본인의 기록으로 바꿔 해 볼 수도 있습니다. 걸음 수와 스크린 타임도
+개인정보이므로 제출하거나 발표하지 않습니다.</p>
+<h2 id="참고-문헌">참고 문헌</h2>
+<ul>
+<li>Tutorial 4. More Control Flow Tools. <a href="https://docs.python.org/3.12/tutorial/controlflow.html">https://docs.python.org/3.12/tutorial/controlflow.html</a>
+(Python 3.12)</li>
+<li>Tutorial 3. An Informal Introduction to Python. <a href="https://docs.python.org/3.12/tutorial/introduction.html">https://docs.python.org/3.12/tutorial/introduction.html</a>
+(Python 3.12)</li>
+<li>Compound statements. <a href="https://docs.python.org/3.12/reference/compound_stmts.html">https://docs.python.org/3.12/reference/compound_stmts.html</a>
+(Python 3.12)</li>
+<li>Simple statements. <a href="https://docs.python.org/3.12/reference/simple_stmts.html">https://docs.python.org/3.12/reference/simple_stmts.html</a>
+(Python 3.12)</li>
+<li>Lexical analysis. <a href="https://docs.python.org/3.12/reference/lexical_analysis.html">https://docs.python.org/3.12/reference/lexical_analysis.html</a>
+(Python 3.12)</li>
+<li>Expressions. <a href="https://docs.python.org/3.12/reference/expressions.html">https://docs.python.org/3.12/reference/expressions.html</a>
+(Python 3.12)</li>
+<li>Built-in Types. <a href="https://docs.python.org/3.12/library/stdtypes.html">https://docs.python.org/3.12/library/stdtypes.html</a>
+(Python 3.12)</li>
+<li>Built-in Exceptions. <a href="https://docs.python.org/3.12/library/exceptions.html">https://docs.python.org/3.12/library/exceptions.html</a>
+(Python 3.12)</li>
+<li>PEP 8. <a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a>
+(상시 갱신)</li>
+<li>VS Code: Basic editing. <a href="https://code.visualstudio.com/docs/editing/codebasics">https://code.visualstudio.com/docs/editing/codebasics</a>
+(2026-12-24 열람)</li>
+<li>VS Code 소스: Python 언어 설정. <a href="https://raw.githubusercontent.com/microsoft/vscode/main/extensions/python/language-configuration.json">https://raw.githubusercontent.com/microsoft/vscode/main/extensions/python/language-configuration.json</a>
+(main 브랜치, 2026-12-24 열람)</li>
+<li>VS Code 소스: 노트북 실행·중단 명령. <a href="https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/contrib/notebook/browser/controller/executeActions.ts">https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/contrib/notebook/browser/controller/executeActions.ts</a>
+(main 브랜치, 2026-12-24 열람)</li>
+<li>vscode-jupyter 소스: package.json. <a href="https://raw.githubusercontent.com/microsoft/vscode-jupyter/main/package.json">https://raw.githubusercontent.com/microsoft/vscode-jupyter/main/package.json</a>
+(main 브랜치, 2026-12-24 열람)</li>
+<li>Jupyter Notebook: Running Code. <a href="https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html">https://jupyter-notebook.readthedocs.io/en/stable/examples/Notebook/Running%20Code.html</a>
+(stable)</li>
+<li>Software Carpentry: For Loops. <a href="https://swcarpentry.github.io/python-novice-gapminder/12-for-loops.html">https://swcarpentry.github.io/python-novice-gapminder/12-for-loops.html</a>
+(2026-12-24 열람)</li>
+<li>Software Carpentry: Conditionals. <a href="https://swcarpentry.github.io/python-novice-gapminder/13-conditionals.html">https://swcarpentry.github.io/python-novice-gapminder/13-conditionals.html</a>
+(2026-12-24 열람)</li>
+<li>Python for Everybody 3장 Conditional execution. <a href="https://www.py4e.com/html3/03-conditional">https://www.py4e.com/html3/03-conditional</a>
+(2026-12-24 열람)</li>
+<li>Python for Everybody 5장 Iteration. <a href="https://www.py4e.com/html3/05-iterations">https://www.py4e.com/html3/05-iterations</a>
+(2026-12-24 열람)</li>
+</ul>
+</body>
+</html>

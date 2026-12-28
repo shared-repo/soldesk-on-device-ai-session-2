@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 7. 헤더 파일과 여러 파일 빌드 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 7. 헤더 파일과 여러 파일 빌드 — 확인 문제
+정답과 해설</h1>
+<p class="subtitle">임베디드·엣지 개발을 위한 C++ 기초 (npu-cpp)</p>
+</header>
+<p>수업에서는 1번과 2번을 풀고, 나머지는 집에서 풀어도 됩니다. 문제에
+나오는 파일은 7.1의 실습 4단계에서 완성한 세 파일입니다.</p>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li><code>main.cpp</code>에 <code>#include &quot;moving_average.h&quot;</code>를
+적으면, 빌드 명령에 <code>main.cpp</code>만 적어도
+<code>moving_average.cpp</code>가 함께 컴파일된다.</li>
+<li>클래스 정의가 든 헤더를 두 소스 파일에서 각각 포함해도 된다.</li>
+<li>헤더에 <code>#pragma once</code>가 있으면, 클래스 밖에 본문을 적은
+함수를 그 헤더에 두고 두 소스 파일에서 포함해도 된다.</li>
+<li><code>moving_average.h</code>를 고치면 <code>main.cpp</code>와
+<code>moving_average.cpp</code>를 모두 다시 컴파일해야 한다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1은 X, 2는 O, 3은 X, 4는 O</p>
+<p><strong>해설:</strong> 1. <code>#include</code>는 헤더의 글자만 옮겨
+넣습니다. 소스 파일은 명령에 모두 적습니다. 2. 클래스 정의는 내용이
+같으면 소스 파일마다 하나씩 있어도 됩니다. 3.
+<code>#pragma once</code>는 한 소스 파일 안에서만 막아 줍니다. 두 조각에
+정의가 하나씩 생겨 <code>multiple definition</code>이 납니다. 4. 두 소스
+파일이 모두 이 헤더를 포함합니다.</p>
+</blockquote>
+<p><strong>문제 2.</strong> 세 학습자가 완성한 세 파일에서 시작해 한
+군데씩 실수하고 다음 메시지를 보았습니다. 각각 컴파일 오류인지 링크
+오류인지 고르고, 무엇을 고칠지 말해 보세요.</p>
+<ol type="1">
+<li><code>main.cpp:6:10: fatal error: moving_averge.h: No such file or directory</code></li>
+<li><code>undefined reference to `MovingAverage::add(double)&#39;</code>
+등이 나왔다. 빌드 명령은
+<code>g++ -std=c++20 -Wall -Wextra -o app main.cpp</code>였다.</li>
+<li><code>multiple definition of `main&#39;</code>이 나왔다. 빌드 명령에는
+두 소스 파일을 모두 적었다.</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1. 컴파일 오류. <code>main.cpp</code>의 6번째
+줄에서 헤더 이름을 <code>moving_average.h</code>로 고친다. 2. 링크 오류.
+명령에 <code>moving_average.cpp</code>를 더한다. 3. 링크 오류.
+<code>moving_average.cpp</code>에 들어간 <code>main</code>을 지운다.</p>
+<p><strong>해설:</strong> 1번에는 파일과 줄 번호가 있습니다. 2번과 3번은
+함수의 정의가 없거나 둘이라서 조각을 묶지 못한 것입니다.
+<code>main</code>은 프로그램에 하나만 있어야 합니다.</p>
+</blockquote>
+<p><strong>문제 3.</strong> 다음 <code>moving_average.cpp</code>는
+컴파일되지 않습니다. 헤더는 완성한 것 그대로입니다. 고칠 곳 두 군데를
+찾아보세요.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// moving_average.cpp</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;moving_average.h&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> add<span class="op">(</span><span class="dt">double</span> temp<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">buffer_</span><span class="op">[</span><span class="va">index_</span><span class="op">]</span> <span class="op">=</span> temp<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">index_</span> <span class="op">=</span> <span class="op">(</span><span class="va">index_</span> <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> SIZE<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span><span class="va">count_</span> <span class="op">&lt;</span> SIZE<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">++</span><span class="va">count_</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> MovingAverage<span class="op">::</span>getAverage<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span><span class="va">count_</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> total <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="va">count_</span><span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        total <span class="op">+=</span> <span class="va">buffer_</span><span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> total <span class="op">/</span> <span class="va">count_</span><span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>정답:</strong> <code>void add(double temp)</code>를
+<code>void MovingAverage::add(double temp)</code>로,
+<code>double MovingAverage::getAverage()</code>를
+<code>double MovingAverage::getAverage() const</code>로 고친다.</p>
+<p><strong>해설:</strong> <code>MovingAverage::</code>가 없으면 클래스와
+상관없는 함수여서 <code>buffer_</code>를 알지 못합니다. 헤더의 선언에는
+<code>const</code>가 있으므로 정의에도 있어야 합니다.</p>
+</blockquote>
+<p><strong>문제 4.</strong> <code>MovingAverage</code>에 지금까지 넣은
+값을 모두 잊는 멤버 함수 <code>reset()</code>을 더하려고 합니다.
+매개변수와 반환값은 없고, <code>index_</code>와 <code>count_</code>를
+0으로 만듭니다. 본문은 소스 파일에 둡니다.</p>
+<ol type="1">
+<li><code>moving_average.h</code>와 <code>moving_average.cpp</code>에
+각각 무엇을 적을까요?</li>
+<li>헤더에 선언만 적고 소스 파일에 정의를 빠뜨린 채,
+<code>main</code>에서 <code>living.reset();</code>을 불렀습니다. 두 소스
+파일을 모두 적어 빌드하면 컴파일 오류와 링크 오류 가운데 무엇이
+날까요?</li>
+</ol>
+<blockquote>
+<p><strong>정답:</strong> 1. 헤더의 <code>public:</code> 아래에
+<code>void reset();</code>을 적고, 소스 파일에는 다음을 적는다. 2. 링크
+오류(<code>undefined reference to `MovingAverage::reset()&#39;</code>)가
+난다.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> MovingAverage<span class="op">::</span>reset<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">index_</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">count_</span> <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>해설:</strong> 멤버를 바꾸는 함수이므로 <code>const</code>를
+붙이지 않습니다. <code>count_</code>가 0이면 <code>getAverage()</code>는
+버퍼를 읽지 않으므로 버퍼의 옛 값은 그대로 두어도 됩니다. 2번에서는
+선언이 있어 컴파일은 지나가고, 링커가 정의를 찾지 못합니다.</p>
+</blockquote>
+</body>
+</html>

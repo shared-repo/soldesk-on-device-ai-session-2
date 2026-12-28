@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ko" xml:lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 1. Python 시작하기 — 확인 문제 정답과 해설</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode, :not(pre) > code.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root { --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --code-bg: #f6f8fa; --accent: #0b5cad; }
+html { font-size: 16px; }
+body {
+font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", sans-serif;
+color: var(--fg); line-height: 1.75; max-width: 54rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+word-break: keep-all; overflow-wrap: break-word;
+}
+header#title-block-header { margin-bottom: 1rem; }
+header .subtitle { color: var(--muted); font-size: 1rem; margin: 0; }
+h1.title { margin-bottom: .3rem; }
+h1 { font-size: 1.9rem; line-height: 1.35; border-bottom: 2px solid var(--fg); padding-bottom: .5rem; margin-top: 0; }
+h2 { font-size: 1.4rem; line-height: 1.4; margin-top: 3rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+a { color: var(--accent); }
+code, pre { font-family: "Consolas", "SF Mono", "Menlo", "D2Coding", "NanumGothicCoding", "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code-bg); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: .9rem 1rem;
+overflow-x: auto; line-height: 1.5; white-space: pre; }
+pre code { font-size: .85rem; }
+div.sourceCode { margin: 1rem 0; }
+blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; margin: 1rem 0; font-size: .93rem; display: block; overflow-x: auto; }
+th, td { border: 1px solid var(--line); padding: .4rem .7rem; vertical-align: top; }
+th { background: var(--code-bg); }
+img { max-width: 100%; }
+math[display="block"] { margin: 1rem 0; overflow-x: auto; }
+nav#TOC { border: 1px solid var(--line); border-radius: 6px; padding: .6rem 1.2rem; margin: 1.5rem 0 2rem; font-size: .93rem; }
+nav#TOC > ul { padding-left: 1rem; margin: .3rem 0; }
+nav#TOC::before { content: "이 장의 차례"; font-weight: bold; }
+.doc-footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media print {
+@page { size: A4; margin: 18mm 16mm 20mm; }
+html { font-size: 10.5pt; }
+body { max-width: none; padding: 0; }
+pre { white-space: pre-wrap; overflow-x: visible; break-inside: auto; }
+pre code { font-size: 8.5pt; }
+h1, h2, h3 { break-after: avoid; }
+table { display: table; break-inside: auto; }
+tr, img { break-inside: avoid; }
+a { color: var(--fg); text-decoration: none; }
+nav#TOC { break-after: page; }
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Chapter 1. Python 시작하기 — 확인 문제 정답과
+해설</h1>
+<p class="subtitle">임베디드·IoT 개발을 위한 Python 기초
+(npu-python)</p>
+</header>
+<p><strong>문제 1.</strong> 다음 설명이 맞으면 O, 틀리면 X를 고르고
+이유를 말해 보세요.</p>
+<ol type="1">
+<li>프로그램이 오류 없이 끝났다면 결과도 항상 맞다.</li>
+<li>가상환경은 한 번 활성화하면 새로 연 명령 창에도 적용된다.</li>
+</ol>
+<p><strong>정답과 해설</strong></p>
+<ol type="1">
+<li>X. 괄호를 빠뜨려 계산 순서가 달라져도 오류는 나지 않습니다. 결과가
+그럴듯한지 확인해야 합니다.</li>
+<li>X. 활성화는 그 명령 창에만 적용됩니다. 새로 열면
+<code>conda activate npu-python-312</code>를 다시 입력합니다.</li>
+</ol>
+<p><strong>문제 2.</strong> 어떤 셀을 실행했더니 마지막 줄이 다음과
+같았습니다. 무엇이 잘못되었고 어떻게 고쳐야 할까요? 변수는
+<code>coffee_price = 4500</code>으로 만들었습니다.</p>
+<pre class="text"><code>NameError: name &#39;cofee_price&#39; is not defined</code></pre>
+<p><strong>정답과 해설</strong></p>
+<p><code>NameError</code>는 정해진 적이 없는 이름을 썼다는 뜻입니다.
+오류 메시지의 이름은 <code>cofee_price</code>로 <code>f</code>가 하나
+빠졌습니다. <code>coffee_price</code>로 고칩니다. 철자가 맞는데도 이
+오류가 나면 변수를 만드는 셀을 실행했는지 확인합니다.</p>
+<p><strong>문제 3.</strong> 30,000원으로 1,600원짜리 버스를 몇 번 타고
+얼마가 남는지 구하려고 합니다. 아래 코드의 출력을 예상해 보세요.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">/</span> <span class="dv">1600</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">//</span> <span class="dv">1600</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">30000</span> <span class="op">%</span> <span class="dv">1600</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<pre class="text"><code>18.75
+18
+1200</code></pre>
+<p><code>/</code>는 소수점까지 나눈 값, <code>//</code>는 몫,
+<code>%</code>는 나머지입니다. 18번 타고 1,200원이 남습니다.</p>
+<p><strong>문제 4.</strong> 노트북에 셀이 위에서부터 ㉮, ㉯, ㉰ 순서로
+있습니다.</p>
+<ul>
+<li>㉮ <code>lunch = 9000</code></li>
+<li>㉯ <code>print(lunch * 5)</code></li>
+<li>㉰ <code>lunch = 10000</code></li>
+</ul>
+<p>(1) ㉮, ㉯, ㉰를 차례로 실행한 뒤 ㉯를 다시 실행하면 무엇이 나올까요?
+(2) 커널을 다시 시작하고 모두 실행하면 ㉯의 결과는 무엇일까요?</p>
+<p><strong>정답과 해설</strong></p>
+<p>(1) <code>50000</code>. 커널은 마지막에 실행한 ㉰의 값 10,000을
+기억합니다.</p>
+<p>(2) <code>45000</code>. 변수가 모두 지워진 뒤 위에서부터 실행하므로,
+㉯를 실행할 때 <code>lunch</code>는 9,000입니다.</p>
+<p><strong>문제 5.</strong> 월 요금을 받아 1년 요금을 출력하려고 합니다.
+<code>10900</code>을 입력했더니 <code>130,800원</code> 대신
+<code>10900</code>이 12번 이어진 결과가 나왔습니다. 이유를 설명하고
+코드를 고치세요. 금액에는 쉼표도 넣으세요.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="bu">input</span>(<span class="st">&quot;월 요금(원): &quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>fee <span class="op">*</span> <span class="dv">12</span><span class="sc">}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<p><strong>정답과 해설</strong></p>
+<p><code>input()</code>이 돌려준 값은 문자열이라서 <code>* 12</code>가
+곱셈이 아니라 반복이 되었습니다. <code>int()</code>로 바꾸고, 포매팅에
+<code>:,</code>를 넣습니다.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fee <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">&quot;월 요금(원): &quot;</span>))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>fee <span class="op">*</span> <span class="dv">12</span><span class="sc">:,}</span><span class="ss">원&quot;</span>)</span></code></pre></div>
+<pre class="text"><code>130,800원</code></pre>
+</body>
+</html>
