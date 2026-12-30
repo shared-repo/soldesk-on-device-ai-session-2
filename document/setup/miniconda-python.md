@@ -69,6 +69,12 @@ Miniconda는 기본으로 `C:\Users\<사용자 이름>\miniconda3`에 설치됩�
 
 > Anaconda Distribution(용량이 큰 쪽)이 아니라 **Miniconda**를 받습니다. 이 과정은 필요한 패키지만 환경마다 설치합니다.
 
+> **여러 명이 동시에 내려받으면 거절될 수 있습니다.** 교육장처럼 같은 네트워크에서 많은 사람이 한꺼번에 설치 파일을 요청하면, Anaconda 서버가 요청을 거절해 내려받기가 실패할 수 있습니다. PC 고장이 아닙니다.
+>
+> - 계속 다시 누르지 말고 몇 분 기다렸다가 다시 시도합니다.
+> - 강사의 안내에 따라 몇 명씩 차례로 내려받습니다.
+> - 그래도 안 되면 강사가 미리 받아 둔 설치 파일을 씁니다.
+
 ### 3.2 설치 프로그램 실행
 
 내려받은 `.exe`를 두 번 클릭하고 다음과 같이 진행합니다.
@@ -88,7 +94,7 @@ Miniconda는 기본으로 `C:\Users\<사용자 이름>\miniconda3`에 설치됩�
 | 옵션 | 선택 | 이유 |
 |---|---|---|
 | Create shortcuts | 켬 | 시작 메뉴에 **Anaconda Prompt**가 생깁니다 |
-| Add Miniconda3 to my PATH environment variable | **끔** | 설치 프로그램도 권하지 않는 옵션입니다. 다른 프로그램과 충돌할 수 있습니다. conda는 Anaconda Prompt에서 씁니다 |
+| Add Miniconda3 to my PATH environment variable | **끔** | 설치 프로그램도 권하지 않는 옵션입니다. 다른 프로그램과 충돌할 수 있습니다. 필요한 경로만 3.4에서 직접 등록합니다 |
 | Register Miniconda3 as my default Python | 켬(기본값) | VS Code 등이 Miniconda를 찾기 쉬워집니다 |
 | Clear the package cache upon completion | 켬 | 설치 뒤 남는 파일을 지워 공간을 아낍니다 |
 
@@ -114,6 +120,30 @@ Python 3.1x.x
 
 > **`base` 환경에는 패키지를 설치하지 않습니다.** conda 문서도 `base`에 pip로 패키지를 넣지 말라고 권합니다. `base`가 망가지면 conda 자체가 동작하지 않을 수 있습니다.
 
+### 3.4 환경 변수 설정: 다른 터미널에서도 conda 쓰기
+
+Anaconda Prompt가 아닌 명령 프롬프트(cmd)나 PowerShell에서 `conda`를 실행하면 "'conda'은(는) 내부 또는 외부 명령…이 아닙니다" 같은 오류가 납니다. 3.2에서 PATH 옵션을 껐으므로 Windows가 conda의 위치를 모르기 때문입니다. 다음과 같이 환경 변수를 등록합니다.
+
+1. **설치 경로를 확인합니다.** Anaconda Prompt에서 `conda info --base`를 입력하면 나옵니다(예: `C:\Users\<사용자 이름>\miniconda3`).
+2. `Win + R` → `sysdm.cpl` 입력 → **고급** 탭 → **환경 변수**를 누릅니다.
+3. 위쪽 **사용자 변수**에서 **새로 만들기**를 누르고 다음을 입력합니다.
+
+   | 항목 | 값 |
+   |---|---|
+   | 변수 이름 | `MINICONDA_HOME` |
+   | 변수 값 | 1단계에서 확인한 설치 경로 |
+
+4. 사용자 변수의 **Path**를 골라 **편집** → **새로 만들기**를 누르고 다음을 추가합니다. 이미 있는 항목은 지우지 않습니다.
+
+   ```text
+   %MINICONDA_HOME%\Scripts
+   ```
+
+5. **확인**을 눌러 창을 모두 닫습니다.
+6. 열려 있던 터미널과 VS Code를 모두 닫고 **새로 연** 다음 `conda --version`을 입력합니다. 버전이 나오면 됩니다.
+
+> **`conda activate`에는 설정이 하나 더 필요합니다.** 위 설정으로 `conda --version`, `conda create` 같은 명령은 실행되지만, `conda activate`는 "Run 'conda init' before 'conda activate'" 오류를 낼 수 있습니다. PowerShell은 `conda init powershell`, cmd는 `conda init cmd.exe`를 한 번 실행하고 터미널을 다시 엽니다(5.4). Anaconda Prompt에서는 이 설정 없이 바로 됩니다.
+
 ---
 
 ## 4. 교재 전용 환경 만들기
@@ -125,18 +155,22 @@ Python 3.1x.x
 Anaconda Prompt에서 입력합니다.
 
 ```console
-conda create -n npu-python-312 python=3.12 pip
+conda create --name npu-python-312 python=3.12 pip -c conda-forge --override-channels
 ```
 
-- `-n npu-python-312`: 환경 이름
+- `--name npu-python-312`: 환경 이름(`-n`으로 줄여 쓸 수 있습니다)
 - `python=3.12`: 이 환경에 Python 3.12를 설치
 - `pip`: 패키지 설치 도구 pip도 함께 설치
+- `-c conda-forge`: `conda-forge` 채널(패키지 저장소)에서 내려받음
+- `--override-channels`: 기본 채널(Anaconda 저장소)은 쓰지 않고 `-c`로 지정한 채널만 씀
+
+> **뒤의 두 옵션을 빼지 않습니다.** 옵션 없이 실행하면 기본 채널에서 패키지를 받는데, 여러 명이 동시에 실행하면 3.1의 설치 파일처럼 서버가 요청을 거절해 환경 만들기가 실패할 수 있습니다.
 
 설치할 패키지 목록이 나오고 `Proceed ([y]/n)?`라고 물으면 `y`를 입력합니다.
 
-### 4.2 처음 한 번: 채널 이용 약관 동의
+### 4.2 기본 채널을 쓸 때만: 채널 이용 약관 동의
 
-처음 `conda create`를 실행하면 기본 채널(Anaconda 저장소)의 이용 약관(Terms of Service)에 동의하는지 물을 수 있습니다.
+4.1의 명령은 기본 채널을 쓰지 않으므로 **보통은 이 단계를 건너뜁니다.** `--override-channels` 없이 conda 명령을 처음 실행하면 기본 채널(Anaconda 저장소)의 이용 약관(Terms of Service)에 동의하는지 물을 수 있습니다.
 
 - `v`: 약관 내용 보기
 - `a`: 수락 (수락해야 기본 채널로 환경을 만들 수 있습니다)
@@ -152,7 +186,7 @@ conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/ms
 
 `msys2` 채널은 Windows에만 있습니다. Mac·Ubuntu에서는 앞의 두 줄만 실행합니다.
 
-> **확인 필요(강사·교육 기관)**: Anaconda 기본 채널은 조직 규모와 용도에 따라 유료 라이선스 조건이 붙을 수 있습니다. 교육 기관이 이 조건에 해당하는지 확인하고, 해당하면 기본 채널 대신 `conda-forge` 채널을 쓰는 방법(Miniforge 설치 또는 채널 설정 변경)으로 이 절을 바꿉니다. 이 과정은 Python 자체만 conda로 설치하고 나머지 패키지는 pip(PyPI)로 설치하므로, 채널을 바꿔도 교재 내용은 달라지지 않습니다.
+> **확인 필요(강사·교육 기관)**: Anaconda 기본 채널은 조직 규모와 용도에 따라 유료 라이선스 조건이 붙을 수 있습니다. 4.1처럼 `conda-forge` 채널만 쓰면 기본 채널에서 패키지를 받지 않습니다. 기본 채널을 쓰거나 Miniconda 설치 파일을 배포하기 전에는 교육 기관이 이 조건에 해당하는지 확인합니다. 이 과정은 Python 자체만 conda로 설치하고 나머지 패키지는 pip(PyPI)로 설치하므로, 채널을 바꿔도 교재 내용은 달라지지 않습니다.
 
 ### 4.3 환경 활성화와 버전 확인
 
@@ -227,7 +261,7 @@ npu-ml, npu-dl, npu-llm, npu-quant, npu-deepx 등 VS Code 노트북을 쓰는 �
 
 ### 5.4 (선택) VS Code 터미널에서 conda 쓰기
 
-Miniconda를 PATH에 넣지 않았으므로, VS Code의 기본 터미널(PowerShell)에서는 `conda`를 찾지 못할 수 있습니다. 두 방법 중 하나를 씁니다.
+VS Code의 기본 터미널(PowerShell)에서 `conda`를 찾지 못하면 먼저 3.4의 환경 변수를 설정합니다. `conda activate`까지 쓰려면 두 방법 중 하나를 씁니다.
 
 - **방법 A (기본)**: conda 명령은 Anaconda Prompt에서 실행하고, VS Code에서는 실행 버튼으로 실행합니다.
 - **방법 B**: Anaconda Prompt에서 아래를 한 번 실행하고, 열린 터미널과 VS Code를 모두 닫았다가 다시 엽니다.
@@ -302,7 +336,7 @@ conda init --all
 | 항목 | Windows | Mac |
 |---|---|---|
 | 명령을 실행하는 곳 | Anaconda Prompt | 터미널(zsh) |
-| 4.2 약관 동의 | `main`, `r`, `msys2` | `main`, `r` |
+| 4.2 약관 동의(기본 채널을 쓸 때만) | `main`, `r`, `msys2` | `main`, `r` |
 | VS Code 명령 팔레트 | `Ctrl+Shift+P` | `Cmd+Shift+P` |
 | VS Code 터미널에서 conda | 5.4 설정 필요 | 7.3 뒤 바로 됨 |
 | 실습 폴더 예 | `C:\npu\python-lab` | `~/npu/python-lab` |
@@ -351,9 +385,11 @@ conda init --all
 
 | 증상 | 원인과 해결 |
 |---|---|
-| PowerShell이나 VS Code 터미널에서 `conda`를 찾을 수 없다 | PATH에 넣지 않았기 때문입니다(정상). Anaconda Prompt에서 실행하거나 5.4의 방법 B를 씁니다 |
-| `conda activate`가 "CondaError: Run 'conda init' before 'conda activate'"를 낸다 | 그 셸에 conda가 연결되지 않았습니다. Windows는 Anaconda Prompt를 쓰고, Mac·Ubuntu는 7.3·8.2를 실행합니다 |
-| 첫 `conda create`가 약관 질문에서 멈추거나 `CondaToSNonInteractiveError`가 난다 | 4.2대로 약관을 수락합니다 |
+| PowerShell이나 VS Code 터미널에서 `conda`를 찾을 수 없다 | conda 경로가 등록되지 않았습니다. 3.4대로 `MINICONDA_HOME`과 Path를 설정하고 터미널을 새로 엽니다. 급하면 Anaconda Prompt에서 실행합니다 |
+| Miniconda 설치 파일 내려받기가 거절되거나 실패한다 | 여러 명이 동시에 요청했기 때문일 수 있습니다. 3.1의 안내대로 기다렸다가 차례로 받거나 강사가 준비한 파일을 씁니다 |
+| `conda create`가 `CondaHTTPError` 등 내려받기 오류로 실패한다 | 기본 채널 서버가 동시 요청을 거절했을 수 있습니다. 4.1처럼 `-c conda-forge --override-channels`를 붙여 다시 실행합니다 |
+| `conda activate`가 "CondaError: Run 'conda init' before 'conda activate'"를 낸다 | 그 셸에 conda가 연결되지 않았습니다. Windows는 Anaconda Prompt를 쓰거나 5.4의 방법 B(cmd는 `conda init cmd.exe`)를 실행하고, Mac·Ubuntu는 7.3·8.2를 실행합니다 |
+| 첫 `conda create`가 약관 질문에서 멈추거나 `CondaToSNonInteractiveError`가 난다 | 기본 채널을 쓰고 있습니다. 4.1처럼 `-c conda-forge --override-channels`를 붙여 실행하거나, 기본 채널을 써야 하면 4.2대로 약관을 수락합니다 |
 | `python --version`이 3.12가 아니다 | 교재 환경이 활성화되지 않았습니다. 프롬프트 앞의 이름을 확인하고 `conda activate <환경 이름>`을 실행합니다 |
 | `pip install`이 `SSL`, `ProxyError`, 시간 초과를 낸다 | 교육장 네트워크(프록시·방화벽) 문제일 수 있습니다. 강사에게 알립니다 |
 | 패키지 설치 중 경로·인코딩 오류(`UnicodeDecodeError` 등)가 난다 | 설치 경로나 실습 폴더 경로에 한글·공백이 있는지 확인합니다(2절). Miniconda를 지우고 `C:\miniconda3`에 다시 설치합니다 |
@@ -374,7 +410,9 @@ conda init --all
 ## 11. 강사용 점검표 (수업 첫날)
 
 - [ ] 모든 교육생이 Anaconda Prompt(Mac·Ubuntu는 터미널)에서 `conda --version`을 출력했다
-- [ ] 약관 수락(4.2)을 마쳤다 — 교육 기관 라이선스 조건을 먼저 확인했다
+- [ ] Miniconda 설치 파일을 미리 받아 두었거나, 차례로 내려받을 순서를 정했다
+- [ ] Windows에서 `MINICONDA_HOME`과 Path를 설정했고(3.4), 새 터미널에서 `conda --version`이 실행된다
+- [ ] `conda create`에 `-c conda-forge --override-channels`를 붙였다. 기본 채널을 쓴다면 라이선스 조건을 확인하고 약관을 수락했다(4.2)
 - [ ] 교재 환경을 만들고 `python --version`이 `Python 3.12.x`다
 - [ ] 교재 첫 장의 버전 확인 명령이 교재 기준 버전을 출력했다
 - [ ] VS Code에서 `.py` 파일을 실행했고, 노트북 교재는 커널을 골라 셀을 실행했다
@@ -385,6 +423,6 @@ conda init --all
 ## 초안 메모 (배포 전 정리)
 
 1. 3.2 설치 화면은 최신 Miniconda 설치 파일로 다시 확인하고 화면 캡처를 넣는다.
-2. 4.2 Anaconda 기본 채널의 라이선스 조건이 교육 기관에 해당하는지 확인한다. 해당하면 conda-forge(Miniforge) 기준으로 3·4절을 바꾼다.
+2. 4.2 Anaconda 기본 채널의 라이선스 조건이 교육 기관에 해당하는지 확인한다. 4.1은 conda-forge만 쓰도록 바꿨으므로, 남은 확인은 Miniconda 설치 파일 자체의 조건이다(해당하면 Miniforge 검토).
 3. 교육장 PC에 Miniconda·VS Code를 미리 설치해 두는지(npu-python 1.2는 "미리 설치되어 있다고 가정") 정하고, 미리 설치한다면 이 매뉴얼은 개인 노트북·복습용으로 위치를 정한다.
 4. 1절의 교재별 안내 위치(장 번호)는 각 교재 본문과 다시 맞춘다.
