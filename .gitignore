@@ -485,3 +485,9 @@ pyrightconfig.json
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/python,c++,visualstudiocode,jupyternotebooks
+
+lab_a_student.ipynb
+lab_b_student.ipynb
+lab_c_student.ipynb
+lab_d_student.ipynb
+lab_e_student.ipynb
